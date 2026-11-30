@@ -1,12 +1,23 @@
-.GradientTextLink {
-    // scss
-    background: linear-gradient( var(--gradient-text-link-deg), var(--xshop-primary), var(--xshop-secondary) 100%);
-    color: var(--xshop-diff);
+@use "../../../../sass/foundation" as *;
 
-    h1{
-        font-size: 24px;
-        margin-bottom: 2rem;
-        margin-top: 2rem;
+.GradientTextLink {
+    background: linear-gradient(var(--gradient-text-link-deg, 45deg), var(--x-primary), var(--x-secondary));
+    color: var(--x-on-primary);
+
+    .text-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-5);
+        max-width: 60rem;
+        margin-inline: auto;
+        text-align: center;
     }
 
+    .text-link__title {
+        color: inherit;
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-base);
+        overflow-wrap: anywhere;
+    }
 }

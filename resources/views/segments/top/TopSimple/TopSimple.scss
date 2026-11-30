@@ -1,24 +1,78 @@
-.TopSimple {
-    // scss
+@use "../../../../sass/foundation" as *;
 
-    text-align: center;
-    .other-link{
-        position: relative;
-        top: -4px;
-        color: var(--xshop-text);
-    }
-    i{
-        font-size: 23px;
-        margin: 3px 3px ;
-    }
-    ul{
-        padding: 0;
-        margin: 0;
-        list-style: none;
+.TopSimple {
+    border-block-end: 1px solid var(--x-border);
+    background: var(--x-bg);
+    color: var(--x-text);
+    font-size: var(--x-fs-sm);
+
+    &__inner {
         display: flex;
-        padding-bottom: 5px;
-        li{
-            margin:0 3px;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-1);
+        padding-block: var(--x-space-1);
+
+        @include up(md) {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+
+    &__contacts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--x-space-1) var(--x-space-4);
+        min-width: 0;
+    }
+
+    &__contact {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--x-space-2);
+        min-height: var(--x-control-h-sm);
+        min-width: 0;
+        border-radius: var(--x-radius-sm);
+        color: inherit;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        @include focus-ring;
+
+        i {
+            font-size: 1.25rem;
+            color: var(--x-primary-ink);
+        }
+
+        @include hover {
+            color: var(--x-primary-ink);
+        }
+    }
+
+    &__social {
+        @include reset-list;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--x-space-1);
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: var(--x-control-h-sm);
+        min-height: var(--x-control-h-sm);
+        border-radius: var(--x-radius-pill);
+        color: inherit;
+        font-size: 1.25rem;
+        text-decoration: none;
+        @include transition(background-color, color);
+        @include focus-ring;
+
+        @include hover {
+            background: var(--x-primary-soft);
+            color: var(--x-primary-ink);
         }
     }
 }

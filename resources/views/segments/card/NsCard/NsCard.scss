@@ -1,15 +1,91 @@
-.NsCard {
-    padding: 2rem 0;
+@use "../../../../sass/foundation" as *;
 
-    .ri-checkbox-circle-line{
-        color: green;
+.NsCard {
+    .ns-card-welcome {
+        margin-block: var(--x-space-3);
+        overflow-wrap: anywhere;
     }
-    .ri-close-circle-line{
-        color: red;
+
+    .ns-card-cta {
+        margin-block-start: var(--x-space-3);
+        white-space: normal;
+        text-align: center;
+        line-height: var(--x-lh-tight);
     }
-    .ri-checkbox-circle-line, .ri-close-circle-line{
-        font-size: 20px;
+
+    .ri-checkbox-circle-line,
+    .ri-close-circle-line {
         position: relative;
-        top: -6px;
+        inset-block-start: -6px;
+        font-size: var(--x-fs-xl);
+    }
+
+    .ri-checkbox-circle-line {
+        color: var(--x-success);
+    }
+
+    .ri-close-circle-line {
+        color: var(--x-danger);
+    }
+
+    #card {
+        .tab:not(.hide) {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .table {
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--x-text);
+            --bs-table-border-color: var(--x-border);
+            min-width: 36rem;
+        }
+
+        .form-control {
+            min-height: var(--x-control-h);
+            border-color: var(--x-border-strong);
+            background: var(--x-surface);
+            color: var(--x-text);
+
+            &:focus {
+                border-color: var(--x-primary);
+                box-shadow: 0 0 0 3px var(--x-primary-soft);
+            }
+        }
+
+        .input-group-text {
+            min-height: var(--x-control-h);
+        }
+
+        .steps {
+            padding-inline: 0;
+        }
+
+        .steps li {
+            font-size: var(--x-fs-sm);
+            overflow-wrap: anywhere;
+        }
+
+        .steps .circle {
+            width: 3.5rem;
+            height: 3.5rem;
+
+            i {
+                font-size: 2.25rem;
+            }
+
+            @include cq-up(md) {
+                width: 5.125rem;
+                height: 5.125rem;
+
+                i {
+                    font-size: 3.4rem;
+                }
+            }
+        }
+
+        aside {
+            margin-block-end: var(--x-space-4);
+        }
     }
 }

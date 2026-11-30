@@ -35,5 +35,6 @@ class UpgradeSeed extends Seeder
             $part->save();
         }
 
+        \Artisan::call('part:sync');
     }
 }

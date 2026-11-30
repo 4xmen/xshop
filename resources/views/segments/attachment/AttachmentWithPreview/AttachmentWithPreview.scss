@@ -1,12 +1,51 @@
+@use "../../../../sass/foundation" as *;
+
 .AttachmentWithPreview {
-    padding: 2rem 0;
-    h1{
-        font-weight: 300;
-        font-size: 30px;
+    .attachment-title {
+        margin-block-end: var(--x-space-4);
+        font-weight: var(--x-fw-bold);
     }
 
-    p{
-        line-height: 2em;
-        text-align: justify;
+    .attachment-subtitle {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--x-space-2);
+        margin: 0 0 var(--x-space-5);
+        padding: var(--x-space-3) var(--x-space-4);
+        border-inline-start: 3px solid var(--x-info);
+        border-radius: var(--x-radius-sm);
+        background: color-mix(in srgb, var(--x-info) 10%, transparent);
+        color: var(--x-text);
+        line-height: var(--x-lh-base);
+
+        i {
+            flex-shrink: 0;
+            color: var(--x-info);
+            font-size: 1.25rem;
+            line-height: 1.4;
+        }
+    }
+
+    .attachment-body {
+        p {
+            text-align: justify;
+        }
+    }
+
+    .attachment-player {
+        margin-block-start: var(--x-space-5);
+        overflow: hidden;
+        border-radius: var(--x-radius);
+    }
+
+    .attachment-download {
+        flex-wrap: wrap;
+        margin-block-start: var(--x-space-5);
+        white-space: normal;
+    }
+
+    .attachment-meta {
+        color: var(--x-muted);
+        font-weight: var(--x-fw-regular);
     }
 }

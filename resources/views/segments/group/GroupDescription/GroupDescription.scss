@@ -1,3 +1,15 @@
 .GroupDescription {
-    // scss
+    .group-description__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        min-width: 0;
+    }
+
+    .group-description__media img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: var(--x-radius);
+    }
 }

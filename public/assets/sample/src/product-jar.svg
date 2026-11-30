@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<defs>
+<radialGradient id="bg" cx="55%" cy="34%" r="80%"><stop offset="0" stop-color="#fbfcfd"/><stop offset="1" stop-color="#e2e7ec"/></radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e8ec"/><stop offset="1" stop-color="#d6dce1"/></linearGradient>
+<linearGradient id="jar" x1="0" x2="1"><stop offset="0" stop-color="#d7dbdd"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f5f6"/><stop offset="1" stop-color="#c4c9cc"/></linearGradient>
+<linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="#026d6f"/><stop offset=".4" stop-color="#16c1c4"/><stop offset="1" stop-color="#025557"/></linearGradient>
+<linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#003f7a"/><stop offset=".35" stop-color="#0a6fcf"/><stop offset=".55" stop-color="#4c9be4"/><stop offset="1" stop-color="#003466"/></linearGradient>
+<linearGradient id="bulb" x1="0" x2="1"><stop offset="0" stop-color="#161819"/><stop offset=".4" stop-color="#4b4f52"/><stop offset="1" stop-color="#111213"/></linearGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1200" height="1200" fill="url(#bg)"/>
+<rect y="860" width="1200" height="340" fill="url(#floor)"/>
+<ellipse cx="560" cy="905" rx="230" ry="34" fill="#1c1c1e" opacity=".22" filter="url(#soft)"/>
+<ellipse cx="850" cy="905" rx="90" ry="20" fill="#1c1c1e" opacity=".22" filter="url(#soft)"/>
+<path d="M360 640 v230 a190 34 0 0 0 380 0 v-230 z" fill="url(#jar)"/>
+<ellipse cx="550" cy="640" rx="190" ry="34" fill="#eef0f1"/>
+<path d="M370 560 v80 a180 32 0 0 0 360 0 v-80 z" fill="url(#lid)"/>
+<ellipse cx="550" cy="560" rx="180" ry="32" fill="#20c9cc"/>
+<ellipse cx="550" cy="560" rx="150" ry="24" fill="#4fd8da" opacity=".5"/>
+<rect x="392" y="672" width="16" height="190" rx="8" fill="#ffffff" opacity=".8"/>
+<rect x="470" y="730" width="160" height="6" rx="3" fill="#02898c" opacity=".55"/>
+<rect x="500" y="752" width="100" height="6" rx="3" fill="#02898c" opacity=".35"/>
+<path d="M790 600 Q790 560 820 556 L880 556 Q910 560 910 600 L910 880 Q910 896 894 896 L806 896 Q790 896 790 880 Z" fill="url(#glass)"/>
+<rect x="826" y="500" width="48" height="60" fill="#1f2224"/>
+<path d="M826 500 Q826 380 850 372 Q874 380 874 500 Z" fill="url(#bulb)"/>
+<rect x="804" y="610" width="10" height="260" rx="5" fill="#ffffff" opacity=".35"/>
+</svg>

@@ -21,7 +21,7 @@ class Slider extends Model
     public function imgUrl()
     {
         if ($this->image == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('optimized/sliders/' . $this->image.'.webp');
@@ -30,7 +30,7 @@ class Slider extends Model
     public function imgOriginalUrl()
     {
         if ($this->image == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('sliders/' . $this->image);
@@ -44,7 +44,7 @@ class Slider extends Model
     public function getDatazAttribute()
     {
         $result = [];
-        foreach (json_decode($this->data) as $item) {
+        foreach (json_decode($this->data ?? '[]') ?: [] as $item) {
             $result[$item->key] = $item->value;
         }
 
@@ -55,7 +55,10 @@ class Slider extends Model
     public static function addData($key, $defaultValue = null)
     {
         foreach (Slider::all() as $item) {
-            $data = json_decode($item->data, true);
+            $data = json_decode($item->data ?? '[]', true) ?: [];
+            if (collect($data)->contains('key', $key)) {
+                continue;
+            }
             $data[] = ['key' => $key, 'value' => $defaultValue];
             $item->data = json_encode($data);
             $item->save();

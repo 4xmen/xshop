@@ -1,0 +1,17 @@
+{
+    "name": "SplitHero",
+    "version": "1.0",
+    "author": "xshop",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Hero slider with the headline and call to action beside the image.",
+    "packages": [],
+    "base": "HeroSlider",
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "split"
+    ]
+}

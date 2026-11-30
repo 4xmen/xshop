@@ -1,0 +1,17 @@
+{
+    "name": "PromoProductShelf",
+    "version": "1.0",
+    "author": "xStack",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Product shelf led by a promo tile with title, text, button and image, followed by a product grid",
+    "packages": [],
+    "base": "ProductShelf",
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "promo"
+    ]
+}

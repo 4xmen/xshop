@@ -1,10 +1,14 @@
-<section class='ParallaxShort live-setting' data-live="{{$data->area_name.'_'.$data->part}}" style="background-image: url('{{asset('upload/images/'.$data->area_name.'.'.$data->part.'.jpg')}}')">
-    <div class="{{gfx()['container']}} pt-5">
-        <h1 class="pt-5">
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h1>
-        <h2>
-            {{getSetting($data->area_name.'_'.$data->part.'_subtitle')}}
-        </h2>
+@php
+    $imagePath = 'upload/images/' . $data->area_name . '.' . $data->part . '.jpg';
+    $image = file_exists(public_path($imagePath)) ? asset($imagePath) : null;
+    $height = partSetting($data, 'height', 'short');
+    $height = in_array($height, ['medium', 'tall'], true) ? $height : 'short';
+    $align = partSetting($data, 'align', 'start') === 'center' ? 'center' : 'start';
+@endphp
+<x-ui.section :data="$data" spacing="flush" class="parallax-short--{{ $height }} parallax-short--{{ $align }}"
+              :style="$image ? '--parallax-short-image: url(\'' . $image . '\')' : null">
+    <div class="parallax-short-body">
+        <x-ui.heading :title="partSetting($data, 'title')" :subtitle="partSetting($data, 'subtitle')"
+                      size="lg" :align="$align"/>
     </div>
-</section>
+</x-ui.section>

@@ -1,37 +1,47 @@
-function startCountdown(unixTimestamp) {
+const pad = (value) => String(value).padStart(2, '0');
 
-    function updateCountdown() {
-        const now = Math.floor(Date.now() / 1000); // Current time in seconds
-        const remainingTime = unixTimestamp - now;
+const mount = (root) => {
+    const input = root.querySelector('#count-down-time-timestamp');
+    const target = parseInt(input?.value, 10);
+    if (Number.isNaN(target)) {
+        return;
+    }
+    const fields = {
+        days: root.querySelector('#dcd'),
+        hours: root.querySelector('#hcd'),
+        minutes: root.querySelector('#mcd'),
+        seconds: root.querySelector('#scd'),
+    };
+    let timer = null;
 
-        if (remainingTime <= 0) {
-            clearInterval(interval);
-        } else {
-            const seconds = remainingTime % 60;
-            const minutes = Math.floor((remainingTime / 60) % 60);
-            const hours = Math.floor((remainingTime / 3600) % 24);
-            const days = Math.floor(remainingTime / 86400);
-
-            document.querySelector('#dcd').innerText = numFixer(days);
-            document.querySelector('#hcd').innerText = numFixer(hours);
-            document.querySelector('#mcd').innerText = numFixer(minutes);
-            document.querySelector('#scd').innerText = numFixer(seconds);
+    const update = () => {
+        const left = Math.max(0, target - Math.floor(Date.now() / 1000));
+        const values = {
+            days: Math.floor(left / 86400),
+            hours: Math.floor((left % 86400) / 3600),
+            minutes: Math.floor((left % 3600) / 60),
+            seconds: left % 60,
+        };
+        Object.keys(fields).forEach((key) => {
+            if (fields[key]) {
+                fields[key].textContent = pad(values[key]);
+            }
+        });
+        if (left === 0 && timer !== null) {
+            clearInterval(timer);
         }
-    }
+        return left;
+    };
 
-    updateCountdown(); // Initial call to display immediately
-    const interval = setInterval(updateCountdown, 1000);
+    if (update() > 0) {
+        timer = setInterval(update, 1000);
+    }
+};
+
+const init = () => document.querySelectorAll('.TimerEvent').forEach(mount);
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
 }
-
-function numFixer(x) {
-    if (x < 10) {
-        return '0' + x;
-    }
-    return x.toString();
-}
-
-window.addEventListener('load', function () {
-    if  (document.querySelector('#count-down-time-timestamp') != null){
-    startCountdown(parseInt(document.querySelector('#count-down-time-timestamp').value));
-    }
-});

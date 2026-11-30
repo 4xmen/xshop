@@ -1,42 +1,67 @@
+@use "../../../../sass/foundation" as *;
+
 .TimerEvent {
-    // scss
-    [class^='col']{
-        position: relative;
-    }
+    .timer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-gap);
+        align-items: start;
 
-    #countdown{
-        position: absolute;
-        inset-inline-end: 1rem;
-        font-size: 25px;
-        width: 50px;
-        text-align: center;
-        top: 1rem;
-    }
-
-    #dcd,#hcd,#mcd,#scd{
-        position: relative;
-        margin-bottom: 2rem;
-        &:after{
-            font-size: 12px;
-            position: absolute;
-            top: 100%;
-            right: 0;
-            left: 0;
+        &--media {
+            @include cq-up(md) {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            }
         }
     }
-    #dcd:after{
-        content: attr(data-text);
-    }
-    #hcd:after{
-        content: attr(data-text);
 
-    }
-    #mcd:after{
-        content: attr(data-text);
+    .timer-media {
+        overflow: hidden;
+        aspect-ratio: 3 / 2;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
 
+        img {
+            @include cover;
+        }
     }
-    #scd:after{
-        content: attr(data-text);
 
+    .timer-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-5);
+    }
+
+    #countdown {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--x-space-2);
+
+        @include cq-up(sm) {
+            gap: var(--x-space-3);
+        }
+    }
+
+    .cd-unit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-1);
+        padding: var(--x-space-3) var(--x-space-1);
+        border-radius: var(--x-radius);
+        background: var(--x-primary-soft);
+        text-align: center;
+    }
+
+    .cd-value {
+        color: var(--x-primary-ink);
+        font-size: var(--x-fs-2xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+        color: var(--x-muted);
+        font-size: var(--x-fs-xs);
     }
 }

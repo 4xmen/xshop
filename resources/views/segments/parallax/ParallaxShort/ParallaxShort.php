@@ -3,51 +3,37 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 use Illuminate\Support\Facades\File;
 
 class ParallaxShort
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_jpg';
-        $setting->value = null;
-        $setting->type = 'FILE';
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part.' Image';
-        $setting->save();
-
-        File::copy(__DIR__.'/../../default-assets/bg.jpg',public_path('upload/images/').$part->area_name . '.' . $part->part.'.jpg');
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_title';
-        $setting->value = 'Title of the parallax';
-        $setting->type = 'TEXT';
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part .' title';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_subtitle';
-        $setting->value = 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis dolor enim reprehenderit.';
-        $setting->type = 'TEXT';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part .' subtitle';
-        $setting->save();
+        PartSetting::add($part, 'jpg', 'FILE', null, __('Image'), 6);
+        $target = public_path('upload/images/') . $part->area_name . '.' . $part->part . '.jpg';
+        if (!File::exists($target)) {
+            File::copy(__DIR__ . '/../../default-assets/bg.jpg', $target);
+        }
+        PartSetting::add($part, 'title', 'TEXT', 'Title of the parallax', __('Title'), 6);
+        PartSetting::add($part, 'subtitle', 'TEXT', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis dolor enim reprehenderit.', __('Subtitle'), 12);
+        PartSetting::select($part, 'height', [
+            'short' => __('Short'),
+            'medium' => __('Medium'),
+            'tall' => __('Tall'),
+        ], 'short', __('Height'), 6);
+        PartSetting::select($part, 'align', [
+            'start' => __('Start'),
+            'center' => __('Center'),
+        ], 'start', __('Align'), 6);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_jpg')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_subtitle')->first()?->delete();
-        File::delete(public_path('upload/images/').$part->area_name . '.' . $part->part.'.jpg');
+        File::delete(public_path('upload/images/') . $part->area_name . '.' . $part->part . '.jpg');
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

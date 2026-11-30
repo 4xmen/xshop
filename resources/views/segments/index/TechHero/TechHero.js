@@ -1,61 +1,44 @@
-import {tns} from "tiny-slider/src/tiny-slider";
-
-var HeroSliderX;
-
-document.addEventListener('DOMContentLoaded', () => {
-    try {
-        if (document.querySelectorAll('.SliderHero').length != 0) {
-
-            document.querySelectorAll('.SliderHero')?.forEach(function (el) {
-                if (el.classList.contains('.tns-slider')) {
-                    console.log('ignore');
-                    return 'ignore';
-                }
-                HeroSliderX = tns({
-                    container: el,
-                    items: 1,
-                    autoplay: true,
-                    autoplayButton: false,
-                    // nextButton: false,
-                    controls: false,
-                    autoplayHoverPause: false,
-                    mouseDrag: true,
-                    slideBy: 1,
-                    autoplayTimeout: 5000,
-                    // speed:10000,
-                });
-
-                el.addEventListener('mouseenter', () => {
-                    HeroSliderX.pause();
-                });
-
-                el.addEventListener('mouseleave', () => {
-                    HeroSliderX.play();
-                });
-                const previews = document.querySelectorAll('.prevw-item');
-
-                function setActivePreview(index) {
-                    previews.forEach((item, i) => {
-                        item.classList.toggle('active', i === index);
-                    });
-                }
-
-                setActivePreview(HeroSliderX.getInfo().displayIndex - 1);
-
-                HeroSliderX.events.on('indexChanged', (info) => {
-                    setActivePreview(info.displayIndex - 1);
-                });
-
-            });
-
-        }
-
-    } catch {
+const mount = (root) => {
+    const slider = root.querySelector('.SliderHero');
+    const previews = Array.from(root.querySelectorAll('.prevw-item[data-index]'));
+    if (!slider || previews.length === 0) {
+        return;
     }
+    if (!slider.xSlider) {
+        window.xMountSliders?.(root);
+    }
+    const instance = slider.xSlider;
 
+    const setActive = (index) => {
+        previews.forEach((item, i) => {
+            const active = i === index;
+            item.classList.toggle('active', active);
+            if (active) {
+                item.setAttribute('aria-current', 'true');
+            } else {
+                item.removeAttribute('aria-current');
+            }
+        });
+    };
 
-});
+    previews.forEach((item) => {
+        item.addEventListener('click', () => {
+            const index = parseInt(item.dataset.index, 10) || 0;
+            instance?.goTo(index);
+            setActive(index);
+        });
+    });
 
-window.nextHeroSlider = function (id){
-    HeroSliderX.goTo(id);
+    if (instance) {
+        setActive(instance.getInfo().displayIndex - 1);
+        instance.events.on('indexChanged', (info) => setActive(info.displayIndex - 1));
+    }
+};
+
+const init = () => document.querySelectorAll('.TechHero').forEach(mount);
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
 }

@@ -1,46 +1,127 @@
+@use "../../../../sass/foundation" as *;
+
 .CompareProducts {
-    padding: 1rem 0;
-    h1{
-        font-size: 25px;
-        font-weight: 300;
-        text-align: center;
+    .compare-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--compare-bg, var(--x-surface));
+        scrollbar-width: thin;
+        @include focus-ring;
     }
 
-    .compare{
-        background: var(--compare-bg);
-        border-radius: var(--xshop-border-radius);
-        h2{
-            font-weight: 300;
+    .compare-table {
+        width: 100%;
+        min-width: max-content;
+        border-collapse: separate;
+        border-spacing: 0;
+        color: var(--x-text);
+        font-size: var(--x-fs-sm);
+
+        th,
+        td {
+            min-width: 11rem;
+            max-width: 16rem;
+            padding: var(--x-space-3);
+            border-block-end: 1px solid var(--x-border);
             text-align: center;
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
-            padding: .5rem;
-            margin-bottom: 0;
-        }
-        img{
-            height: 30vh;
-            width: 100%;
-            object-fit: cover;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
         }
 
-        .top{
-            border-radius: var(--xshop-border-radius);
-            overflow: hidden;
-        }
-
-        ul{
-            padding-top: 1rem;
-        }
-        li{
-            list-style: none;
-            padding: 7px;
-
-            .meta-tag{
-                background: #00000011 ;
-                padding: 3px;
-                border-radius: var(--xshop-border-radius);
+        tbody tr:nth-child(even) {
+            td,
+            th {
+                background-color: var(--x-surface-2);
             }
         }
 
+        tbody th,
+        .compare-corner {
+            position: sticky;
+            inset-inline-start: 0;
+            z-index: 1;
+            min-width: 7.5rem;
+            max-width: 9rem;
+            background: var(--compare-bg, var(--x-surface));
+            color: var(--x-muted);
+            font-weight: var(--x-fw-medium);
+            text-align: start;
+            box-shadow: inset -1px 0 0 var(--x-border);
+
+            @include cq-up(md) {
+                min-width: 11rem;
+            }
+
+            i {
+                margin-inline-end: var(--x-space-1);
+                color: var(--x-subtle);
+            }
+        }
+
+        tfoot td {
+            border-block-end: 0;
+        }
+    }
+
+    .compare {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-2);
+    }
+
+    .top {
+        width: 100%;
+        max-width: 10rem;
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        aspect-ratio: 1 / 1;
+
+        img {
+            @include cover;
+        }
+    }
+
+    .compare-name {
+        margin: 0;
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        @include line-clamp(2);
+
+        a {
+            color: var(--x-text);
+            text-decoration: none;
+            @include focus-ring;
+
+            @include hover {
+                color: var(--x-primary-ink);
+            }
+        }
+    }
+
+    .compare-btn {
+        white-space: normal;
+        line-height: var(--x-lh-tight);
+    }
+
+    .compare-price b {
+        color: var(--x-primary-ink);
+    }
+
+    .compare-none {
+        color: var(--x-subtle);
+    }
+
+    .meta-tag {
+        display: inline-block;
+        margin: 2px;
+        padding: 2px var(--x-space-2);
+        border-radius: var(--x-radius-pill);
+        background: var(--x-surface-2);
     }
 }

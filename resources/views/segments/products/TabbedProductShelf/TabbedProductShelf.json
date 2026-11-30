@@ -1,0 +1,17 @@
+{
+    "name": "TabbedProductShelf",
+    "version": "1.0",
+    "author": "xStack",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Product shelf with a tab bar that switches between newest, discounted, best selling, top rated and most visited products",
+    "packages": [],
+    "base": "ProductShelf",
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "tabs"
+    ]
+}

@@ -57,7 +57,7 @@ class Gallery extends Model implements HasMedia
         if ($this->getMedia()->count() > 0) {
             return $this->getMedia()->first()->getUrl('gthumb');
         } else {
-            return asset('assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
     }
 

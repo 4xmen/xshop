@@ -1,29 +1,90 @@
-#app{
-    padding-bottom: 75px;
-}
-.BottomPanel {
-    // scss
-    position: fixed;
-    z-index: 99;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--xshop-background);
-    ul{
-        width: 100%;
-        padding: 0 1rem;
-        margin: 0;
-        display: flex;
-        flex-direction: row;
-        justify-content: space-evenly;
+@use "../../../../sass/foundation" as *;
 
-        list-style: none;
-        li{
-            text-align: center;
-            margin-bottom: 0;
-            i{
-                font-size: 2.2rem;
-            }
+body:has(.BottomPanel) {
+    --x-float-offset: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+#app:has(.BottomPanel) {
+    padding-block-end: var(--x-float-offset);
+}
+
+@include up(lg) {
+    body:has(.BottomPanel--mobile) {
+        --x-float-offset: 0px;
+    }
+}
+
+.BottomPanel {
+    position: fixed;
+    z-index: var(--x-z-fixed);
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    border-block-start: 1px solid var(--x-border);
+    background: var(--x-surface);
+    box-shadow: var(--x-shadow-md);
+    color: var(--x-text);
+
+    &--mobile {
+        @include up(lg) {
+            display: none;
         }
+    }
+
+    &__list {
+        @include reset-list;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-evenly;
+        width: 100%;
+        max-width: 40rem;
+        margin-inline: auto;
+        padding-inline: var(--x-space-2);
+    }
+
+    &__item {
+        flex: 1 1 0;
+        min-width: 0;
+        margin: 0;
+    }
+
+    &__link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--x-space-1);
+        min-height: 3.75rem;
+        padding: var(--x-space-1);
+        border-radius: var(--x-radius);
+        color: var(--x-muted);
+        font-size: var(--x-fs-xs);
+        font-weight: var(--x-fw-medium);
+        line-height: var(--x-lh-tight);
+        text-align: center;
+        text-decoration: none;
+        @include transition(color, background-color);
+        @include focus-ring;
+
+        i {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        @include hover {
+            color: var(--x-primary-ink);
+        }
+
+        &.is-active {
+            color: var(--x-primary-ink);
+        }
+    }
+
+    &__label {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }

@@ -1,38 +1,79 @@
-.CounterPlus {
-    // scss
-    padding: 2rem 0;
+@use "../../../../sass/foundation" as *;
 
+.CounterPlus {
+    .counter-list {
+        @include reset-list;
+
+        @include cq-up(sm) {
+            --x-cols: 2;
+        }
+        @include cq-up(lg) {
+            --x-cols: 4;
+        }
+    }
 
     .cplus-item {
-        background: var(--counter-plus-item-bg);
-        padding: 1rem;
-        border-radius: var(--xshop-border-radius);
-        color: var(--counter-plus-item-text-color);
-        margin-bottom: 2rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: var(--x-space-1) var(--x-space-3);
+        height: 100%;
+        padding: var(--x-space-4) var(--x-space-5);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--counter-plus-item-bg, var(--x-surface));
+        color: var(--counter-plus-item-text-color, var(--x-text));
+    }
+
+    .counter-icon {
+        font-size: 2rem;
+        line-height: 1;
+    }
+
+    .counter-number {
+        margin: 0;
+        font-size: var(--x-fs-2xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .counter-value {
+        display: inline-block;
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+
+    .counter-title {
+        grid-column: 1 / -1;
+        margin: var(--x-space-2) 0 0;
+        color: inherit;
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-regular);
 
         a {
-            color: var(--counter-plus-item-text-color);
-        }
+            color: inherit;
+            text-decoration: none;
+            @include focus-ring;
 
-        h3{
-            font-weight: 300;
-            font-size: 1.5rem;
-            margin-top: .5rem;
-        }
-    }
-
-    .plus-counter {
-        font-size: 2rem;
-        display: inline-block;
-
-        &:after {
-            content: '+';
+            @include hover {
+                text-decoration: underline;
+            }
         }
     }
 
+    &.counter--band {
+        .cplus-item {
+            grid-template-columns: 1fr;
+            justify-items: center;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            text-align: center;
+        }
 
-    i {
-        font-size: 2rem;
-        display: inline-block;
+        .counter-icon {
+            font-size: 4rem;
+        }
     }
 }

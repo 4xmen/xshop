@@ -1,49 +1,89 @@
+@use "../../../../sass/foundation" as *;
+
 .LifeCategory {
-    // scss
-    .life-grid-item{
-        background: var(--xshop-diff);
-        height: 200px;
+    .life-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: var(--x-gap);
+    }
+
+    .life-grid-item {
         position: relative;
-        border-radius: var(--xshop-border-radius);
+        min-height: 13rem;
         overflow: hidden;
-        margin-bottom: 1.5rem;
-        img{
+        border-radius: var(--x-radius-lg);
+        background: var(--x-primary);
+        isolation: isolate;
+
+        &::before {
+            content: "";
             position: absolute;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            transition: 300ms;
-            opacity: .7;
-
-        }
-        .life-content{
-            position: relative;
-            z-index: 1;
-            height: 100%;
-            color: var(--xshop-diff2);
-            h2{
-                padding: .5rem 1rem;
-                opacity: .85;
-                background: linear-gradient(45deg, var(--xshop-primary) 0%, var(--xshop-secondary) 100%);
-                background-clip: text;
-                color: transparent;
-            }
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(to top, var(--x-overlay), transparent 70%);
         }
 
-        &:hover{
-            img{
-                transform: scale(1.5) rotateZ(7deg)  translate(-5%,-5%);
+        &:focus-within {
+            outline: 2px solid var(--x-focus);
+            outline-offset: 2px;
+        }
+
+        @include pointer-fine {
+            &:hover .life-grid-image {
+                transform: scale(1.08);
             }
         }
     }
 
-    .more{
+    .life-grid-image {
         position: absolute;
-        inset-inline-end: 1rem;
-        bottom: 1rem;
+        inset: 0;
+        z-index: -2;
+        @include cover;
+        @include transition(transform);
+    }
+
+    .life-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--x-space-3);
+        height: 100%;
+        min-height: inherit;
+        padding: var(--x-space-4);
+        color: var(--x-on-overlay);
+    }
+
+    .life-title {
+        margin: 0;
+        margin-block-start: auto;
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-black);
+        line-height: var(--x-lh-tight);
+        @include line-clamp(2);
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+            }
+
+            &:focus-visible {
+                outline: none;
+            }
+        }
+    }
+
+    .more {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--x-space-1);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-bold);
     }
 }

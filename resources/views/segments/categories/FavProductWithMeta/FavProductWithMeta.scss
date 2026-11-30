@@ -1,22 +1,73 @@
+@use "../../../../sass/foundation" as *;
+
 .FavProductWithMeta {
-    // scss
-    i{
-        font-size: 128px;
-        -webkit-text-stroke: 6px var(--xshop-background);
+    .fav-metas {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--x-gap);
+        margin: 0 0 var(--x-space-6);
+        padding: 0;
+        list-style: none;
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        }
     }
 
-    [class^="col-md"]{
-        &:nth-child(1) i{
-            color: darkgoldenrod;
+    .fav-meta {
+        min-inline-size: 0;
+        text-align: center;
+
+        i {
+            display: block;
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 1;
+            -webkit-text-stroke: 6px var(--x-bg);
+            color: var(--x-primary-ink);
         }
-        &:nth-child(2) i{
-            color: forestgreen;
+
+        &:nth-child(1) i {
+            color: var(--x-warning);
         }
-        &:nth-child(3) i{
-            color: dodgerblue;
+
+        &:nth-child(2) i {
+            color: var(--x-success);
         }
-        &:nth-child(4) i{
-            color: red;
+
+        &:nth-child(3) i {
+            color: var(--x-info);
+        }
+
+        &:nth-child(4) i {
+            color: var(--x-danger);
+        }
+    }
+
+    .fav-meta-label {
+        margin: var(--x-space-2) 0 var(--x-space-1);
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-medium);
+    }
+
+    .fav-meta-value {
+        color: var(--x-muted);
+        overflow-wrap: anywhere;
+
+        > * {
+            margin: 0;
+        }
+    }
+
+    .fav-image {
+        display: block;
+        border-radius: var(--x-radius);
+        @include focus-ring;
+
+        img {
+            display: block;
+            inline-size: 100%;
+            block-size: auto;
+            border-radius: inherit;
         }
     }
 }

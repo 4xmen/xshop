@@ -4,39 +4,33 @@ namespace Resources\Views\Segments;
 
 use App\Models\Group;
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class PostIndexImage
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_group';
-        $setting->value = Group::first()->id;
-        $setting->size = 6;
-        $setting->type = 'GROUP';
-//        $setting->data = json_encode(['xmin' => 2, 'xmax' => 90]);
-        $setting->title =  $part->area_name . ' ' . $part->part. ' group';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_btn';
-        $setting->value = __("Find more");
-        $setting->size = 6;
-        $setting->type = 'TEXT';
-//        $setting->data = json_encode(['xmin' => 2, 'xmax' => 90]);
-        $setting->title =  $part->area_name . ' ' . $part->part. ' button text';
-        $setting->save();
+        PartSetting::add($part, 'group', 'GROUP', Group::first()?->id, __('Group'), 6);
+        PartSetting::add($part, 'btn', 'TEXT', __('Find more'), __('Button text'), 6);
+        PartSetting::add($part, 'title', 'TEXT', '', __('Title'), 6);
+        PartSetting::add($part, 'limit', 'NUMBER', 4, __('Items count'), 6, ['xmin' => 1, 'xmax' => 12]);
+        PartSetting::select($part, 'layout', [
+            'grid' => __('Grid'),
+            'overlay' => __('Overlay cards'),
+            'list' => __('List'),
+            'slider' => __('Slider'),
+        ], 'grid', __('Layout'), 6);
+        PartSetting::select($part, 'variant', [
+            'default' => __('Default'),
+            'surface' => __('Surface'),
+        ], 'default', __('Background'), 6);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_group')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_btn')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

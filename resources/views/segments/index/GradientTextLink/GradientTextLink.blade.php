@@ -1,10 +1,17 @@
-<section class='GradientTextLink py-4  live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}} py-4 text-center">
-        <h1>
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h1>
-        <a class="btn btn-outline-invert" href="{{getSetting($data->area_name.'_'.$data->part.'_link')}}">
-            {{getSetting($data->area_name.'_'.$data->part.'_btn')}}
-        </a>
+@php
+    $title = partSetting($data, 'title');
+    $btn = partSetting($data, 'btn');
+    $link = partSetting($data, 'link');
+@endphp
+<x-ui.section :data="$data">
+    <div class="text-link">
+        @if(filled($title))
+            <h2 class="x-title x-title--sm text-link__title">{{ $title }}</h2>
+        @endif
+        @if(filled($btn) && filled($link))
+            <x-ui.button :href="$link" variant="light" size="lg">
+                {{ $btn }}
+            </x-ui.button>
+        @endif
     </div>
-</section>
+</x-ui.section>

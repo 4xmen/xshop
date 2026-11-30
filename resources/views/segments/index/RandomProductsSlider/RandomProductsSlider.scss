@@ -1,51 +1,50 @@
+@use "../../../../sass/foundation" as *;
+
 .RandomProductsSlider {
-    padding-top: 1rem;
-    padding-bottom: 4rem;
-    // scss
-    h2 {
-        font-weight: 200;
+    .random-item {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 1;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        color: var(--x-on-overlay);
+        text-decoration: none;
+        @include focus-ring;
+
+        img {
+            @include cover;
+        }
     }
 
-    .random-slider {
-        .item {
-            position: relative;
+    .random-name {
+        position: absolute;
+        inset-inline: var(--x-space-3);
+        inset-block-end: var(--x-space-3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--x-space-3);
+        border-radius: var(--x-radius);
+        background: var(--x-overlay);
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-medium);
+        text-align: center;
+        backdrop-filter: blur(7px);
+        @include transition(opacity, transform, inset);
+    }
 
-            img {
-                width: 100%;
-                height: 300px;
-                object-fit: cover;
-                border-radius: var(--xshop-border-radius);
-            }
+    @include pointer-fine {
+        .random-name {
+            inset-block-start: var(--x-space-3);
+            opacity: 0;
+            transform: scale(0.96);
+        }
 
-            h3 {
-                font-size: 19px;
-                font-weight: 300;
-                padding: 1rem;
-                text-align: center;
-                position: absolute;
-                left: 1rem;
-                right: 1rem;
-                top: 1rem;
-                bottom: 1rem;
-                background: #00000075;
-                color: #ffffff;
-                backdrop-filter: grayscale(.6) blur(7px);
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                transform: skewY(90deg);
-                opacity: 0;
-                transition: 400ms;
-                border-radius: var(--xshop-border-radius);
-                box-sizing: border-box;
-            }
-
-            &:hover {
-                h3 {
-                    transform: skewY(0);
-                    opacity: 1;
-                }
-            }
+        .random-item:hover .random-name,
+        .random-item:focus-visible .random-name {
+            opacity: 1;
+            transform: none;
         }
     }
 }

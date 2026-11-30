@@ -1,0 +1,204 @@
+@use "../foundation" as *;
+
+:root {
+    --bs-body-color: var(--x-text);
+    --bs-body-bg: var(--x-bg);
+    --bs-secondary-color: var(--x-muted);
+    --bs-tertiary-color: var(--x-subtle);
+    --bs-border-color: var(--x-border-strong);
+    --bs-border-radius: var(--x-radius);
+    --bs-border-radius-sm: var(--x-radius-sm);
+    --bs-border-radius-lg: var(--x-radius-lg);
+    --bs-border-radius-pill: var(--x-radius-pill);
+    --bs-link-color: var(--x-primary-ink);
+    --bs-link-hover-color: var(--x-primary-strong);
+    --bs-focus-ring-color: var(--x-primary-soft);
+    --bs-box-shadow: var(--x-shadow-md);
+    --bs-box-shadow-sm: var(--x-shadow-sm);
+    --bs-box-shadow-lg: var(--x-shadow-lg);
+}
+
+.btn {
+    --bs-btn-padding-x: var(--x-space-5);
+    --bs-btn-padding-y: var(--x-space-2);
+    --bs-btn-font-size: var(--x-fs-sm);
+    --bs-btn-font-weight: var(--x-fw-bold);
+    --bs-btn-line-height: 1.2;
+    --bs-btn-border-radius: var(--x-radius);
+    --bs-btn-focus-box-shadow: 0 0 0 0.2rem var(--x-primary-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--x-space-2);
+    min-height: var(--x-control-h);
+    @include transition(background-color, color, border-color, box-shadow);
+    @include focus-ring;
+}
+
+.btn-sm {
+    --bs-btn-padding-x: var(--x-space-4);
+    --bs-btn-font-size: var(--x-fs-sm);
+    min-height: var(--x-control-h-sm);
+}
+
+.btn-lg {
+    --bs-btn-padding-x: var(--x-space-6);
+    --bs-btn-font-size: var(--x-fs-base);
+    min-height: var(--x-control-h-lg);
+}
+
+.btn-primary {
+    --bs-btn-color: var(--x-on-primary);
+    --bs-btn-bg: var(--x-primary);
+    --bs-btn-border-color: var(--x-primary);
+    --bs-btn-hover-color: var(--x-on-primary);
+    --bs-btn-hover-bg: var(--x-primary-strong);
+    --bs-btn-hover-border-color: var(--x-primary-strong);
+    --bs-btn-active-color: var(--x-on-primary);
+    --bs-btn-active-bg: var(--x-primary-strong);
+    --bs-btn-active-border-color: var(--x-primary-strong);
+    --bs-btn-disabled-color: var(--x-on-primary);
+    --bs-btn-disabled-bg: var(--x-primary);
+    --bs-btn-disabled-border-color: var(--x-primary);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--x-on-secondary);
+    --bs-btn-bg: var(--x-secondary);
+    --bs-btn-border-color: var(--x-secondary);
+    --bs-btn-hover-color: var(--x-on-secondary);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--x-secondary) 82%, var(--x-black));
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--x-secondary) 82%, var(--x-black));
+    --bs-btn-active-color: var(--x-on-secondary);
+    --bs-btn-active-bg: color-mix(in srgb, var(--x-secondary) 82%, var(--x-black));
+    --bs-btn-active-border-color: color-mix(in srgb, var(--x-secondary) 82%, var(--x-black));
+    --bs-btn-disabled-color: var(--x-on-secondary);
+    --bs-btn-disabled-bg: var(--x-secondary);
+    --bs-btn-disabled-border-color: var(--x-secondary);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--x-primary-ink);
+    --bs-btn-border-color: var(--x-primary-ink);
+    --bs-btn-hover-color: var(--x-on-primary);
+    --bs-btn-hover-bg: var(--x-primary);
+    --bs-btn-hover-border-color: var(--x-primary);
+    --bs-btn-active-color: var(--x-on-primary);
+    --bs-btn-active-bg: var(--x-primary-strong);
+    --bs-btn-active-border-color: var(--x-primary-strong);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--x-secondary-ink);
+    --bs-btn-border-color: var(--x-secondary-ink);
+    --bs-btn-hover-color: var(--x-on-secondary);
+    --bs-btn-hover-bg: var(--x-secondary);
+    --bs-btn-hover-border-color: var(--x-secondary);
+    --bs-btn-active-color: var(--x-on-secondary);
+    --bs-btn-active-bg: var(--x-secondary);
+    --bs-btn-active-border-color: var(--x-secondary);
+}
+
+.form-control,
+.form-select {
+    min-height: var(--x-control-h);
+    border-color: var(--x-border-strong);
+    border-radius: var(--x-radius);
+    background-color: var(--x-surface);
+    color: var(--x-text);
+    font-size: var(--x-fs-base);
+
+    &::placeholder {
+        color: var(--x-subtle);
+    }
+
+    &:focus {
+        border-color: var(--x-primary-ink);
+        box-shadow: 0 0 0 0.2rem var(--x-primary-soft);
+    }
+}
+
+.form-control-sm,
+.form-select-sm {
+    min-height: var(--x-control-h-sm);
+    font-size: var(--x-fs-sm);
+}
+
+.form-label {
+    font-size: var(--x-fs-sm);
+    font-weight: var(--x-fw-medium);
+}
+
+.form-check-input:checked {
+    border-color: var(--x-primary);
+    background-color: var(--x-primary);
+}
+
+.form-check-input:focus {
+    border-color: var(--x-primary-ink);
+    box-shadow: 0 0 0 0.2rem var(--x-primary-soft);
+}
+
+.page-link {
+    --bs-pagination-color: var(--x-primary-ink);
+    --bs-pagination-hover-color: var(--x-primary-strong);
+    --bs-pagination-active-bg: var(--x-primary);
+    --bs-pagination-active-border-color: var(--x-primary);
+    --bs-pagination-active-color: var(--x-on-primary);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.2rem var(--x-primary-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--x-tap);
+    min-height: var(--x-tap);
+}
+
+.pagination {
+    --bs-pagination-active-bg: var(--x-primary);
+    --bs-pagination-active-border-color: var(--x-primary);
+    --bs-pagination-active-color: var(--x-on-primary);
+    flex-wrap: wrap;
+    gap: var(--x-space-1);
+}
+
+.badge.bg-primary,
+.text-bg-primary {
+    background-color: var(--x-primary) !important;
+    color: var(--x-on-primary) !important;
+}
+
+.custom-tooltip {
+    --bs-tooltip-bg: var(--x-primary);
+    --bs-tooltip-color: var(--x-on-primary);
+    --bs-tooltip-font-size: var(--x-fs-xs);
+}
+
+.accordion {
+    --bs-accordion-color: var(--x-text);
+    --bs-accordion-bg: transparent;
+    --bs-accordion-border-color: var(--x-border);
+    --bs-accordion-border-radius: var(--x-radius);
+    --bs-accordion-inner-border-radius: var(--x-radius);
+    --bs-accordion-btn-color: var(--x-text);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem var(--x-primary-soft);
+    --bs-accordion-active-color: var(--x-primary-ink);
+    --bs-accordion-active-bg: transparent;
+}
+
+.accordion-button {
+    min-height: var(--x-tap);
+    font-weight: var(--x-fw-medium);
+}
+
+.breadcrumb {
+    --bs-breadcrumb-divider-color: var(--x-subtle);
+    --bs-breadcrumb-item-active-color: var(--x-muted);
+    align-items: center;
+    font-size: var(--x-fs-sm);
+}
+
+.breadcrumb-item a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+}

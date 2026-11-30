@@ -1,0 +1,9 @@
+<x-ui.section :data="$data" :variant="getSetting($data->area_name.'_'.$data->part.'_variant') ?: 'default'">
+    <x-ui.heading
+        :title="getSetting($data->area_name.'_'.$data->part.'_title')"
+        :subtitle="getSetting($data->area_name.'_'.$data->part.'_subtitle')"
+    />
+    <div class="x-grid">
+        <x-ui.empty :message="__('Nothing to show yet')"/>
+    </div>
+</x-ui.section>

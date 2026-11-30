@@ -3,82 +3,40 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 use Illuminate\Support\Facades\File;
 
 class ImageContent
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_jpg';
-        $setting->value = null;
-        $setting->type = 'FILE';
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part.' Image';
-        $setting->save();
-
-        File::copy(__DIR__.'/../../default-assets/bg.jpg',public_path('upload/images/').$part->area_name . '.' . $part->part.'.jpg');
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_title';
-        $setting->value = 'Title of the parallax';
-        $setting->type = 'TEXT';
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part .' title';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_subtitle';
-        $setting->value = '<p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis dolor enim reprehenderit.</p>';
-        $setting->type = 'EDITOR';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part .' subtitle';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_btn';
-        $setting->value = 'Products';
-        $setting->type = 'TEXT';
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' button text';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_link';
-        $setting->value = '/';
-        $setting->type = 'TEXT';
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' button link';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_color';
-        $setting->value = '#ffffff';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'image-content-color']);
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .'  color';
-        $setting->save();
+        PartSetting::add($part, 'jpg', 'FILE', null, __('Image'), 6);
+        $target = public_path('upload/images/') . $part->area_name . '.' . $part->part . '.jpg';
+        if (!File::exists($target)) {
+            File::copy(__DIR__ . '/../../default-assets/bg.jpg', $target);
+        }
+        PartSetting::add($part, 'title', 'TEXT', 'Title of the parallax', __('Title'), 6);
+        PartSetting::add($part, 'subtitle', 'EDITOR', '<p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis dolor enim reprehenderit.</p>', __('Subtitle'), 12);
+        PartSetting::add($part, 'btn', 'TEXT', __('Products'), __('Button text'), 4);
+        PartSetting::add($part, 'link', 'TEXT', '/', __('Button link'), 4);
+        PartSetting::add($part, 'color', 'COLOR', '#ffffff', __('Text color'), 4, ['name' => 'image-content-color']);
+        PartSetting::select($part, 'align', [
+            'center' => __('Center'),
+            'start' => __('Start'),
+        ], 'center', __('Align'), 6);
+        PartSetting::select($part, 'height', [
+            'medium' => __('Medium'),
+            'compact' => __('Compact'),
+            'tall' => __('Tall'),
+        ], 'medium', __('Height'), 6);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_jpg')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_subtitle')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_btn')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_link')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_color')->first()?->delete();
-        File::delete(public_path('upload/images/').$part->area_name . '.' . $part->part.'.jpg');
+        File::delete(public_path('upload/images/') . $part->area_name . '.' . $part->part . '.jpg');
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

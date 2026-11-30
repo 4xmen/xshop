@@ -3,43 +3,22 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Category;
-use App\Models\Group;
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class CategoriesFavImageLinks
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_title';
-        $setting->value = 'Brands';
-        $setting->size = 6;
-        $setting->type = 'TEXT';
-//        $setting->data = json_encode(['xmin' => 2, 'xmax' => 90]);
-        $setting->title =  $part->area_name . ' ' . $part->part. ' title';
-        $setting->save();
-
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_category';
-        $setting->value = Category::first()->id;
-        $setting->size = 6;
-        $setting->type = 'CATEGORY';
-//        $setting->data = json_encode(['xmin' => 2, 'xmax' => 90]);
-        $setting->title =  $part->area_name . ' ' . $part->part. ' category';
-        $setting->save();
-
+        PartSetting::add($part, 'title', 'TEXT', 'Brands', __('Title'), 6);
+        PartSetting::add($part, 'category', 'CATEGORY', Category::first()?->id, __('Category'), 6);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_category')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

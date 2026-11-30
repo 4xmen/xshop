@@ -1,10 +1,20 @@
 {
     "name": "DefaultProductGrid",
-    "version": "1.0",
+    "version": "2.1",
     "author": "xStack",
     "email": "xshop@xstack.ir",
     "license": "GPL-3.0-or-later",
-    "url": "https:\/\/xstack.ir",
-    "author_url": "https:\/\/4xmen.ir",
-    "packages": []
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Product card used by every product list: square image well with badges, wishlist and compare, category, two-line title, bottom-aligned price block with discount percent, and add-to-cart.",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "default",
+        "horizontal",
+        "minimal",
+        "boxed",
+        "editorial"
+    ]
 }

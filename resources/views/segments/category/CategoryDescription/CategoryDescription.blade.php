@@ -1,16 +1,17 @@
-<section class="CategoryDescription live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
-        <div class="{{gfx()['container']}} py-3">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <h1>
-                        {{$category->name}}
-                    </h1>
-                    {{$category->description}}
-                </div>
-                <div class="col-md-6">
-                    <img src=" {{$category->imgUrl()}}" alt="{{$category->name}}" class="img-fluid">
-                </div>
+<x-ui.section :data="$data">
+    @isset($category)
+        <div class="cat-desc">
+            <div class="cat-desc-text">
+                <x-ui.heading :title="$category->name" :level="1"/>
+                @if(filled($category->description))
+                    <div class="cat-desc-body">{{ $category->description }}</div>
+                @endif
+            </div>
+            <div class="cat-desc-media">
+                <x-ui.image :src="$category->imgUrl()" :alt="$category->name" width="800" height="600" :lazy="false"/>
             </div>
         </div>
-
-</section>
+    @else
+        <x-ui.empty icon="ri-folder-3-line" :message="__('No categories yet')"/>
+    @endisset
+</x-ui.section>

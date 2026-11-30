@@ -1,84 +1,91 @@
+@use "../../../../sass/foundation" as *;
+
 .AraMainGroups {
-    // scss
-    padding: 3rem 0;
+    .ara-row {
+        columns: 2;
+        column-gap: var(--x-gap);
 
-    h1{
-        font-size: 27px;
-        margin-bottom: 1rem;
-        font-weight: 400;
+        @include cq-up(lg) {
+            columns: 3;
+        }
     }
 
-    .ara-row{
-        column-count: 3;
-    }
+    .ara-group {
+        display: grid;
+        height: auto;
+        margin-block-end: var(--x-gap);
+        break-inside: avoid;
 
-    .ara-group{
-        overflow: hidden;
-        margin-bottom: 1rem;
-        position: relative;
-        border-radius: var(--xshop-border-radius);
-
-
-        img{
-            transition: 400ms;
-            border-radius: var(--xshop-border-radius);
+        > * {
+            grid-area: 1 / 1;
         }
 
-        .ara-data{
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 1rem;
-            color: white;
-            background: linear-gradient(0deg, rgb(30, 30, 30) 0%, rgba(0,212,255,0) 100%);
-            transition: 400ms;
-            z-index: 9;
-
-
-            &:before{
-                content: ' ';
-                width: 0;
-                bottom: 1rem;
-                inset-inline-start: 1rem;
-                height: 2px;
-                background: var(--xshop-primary);
-                z-index: 9;
-                position: absolute;
-                transition: 400ms;
-            }
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            min-height: 8rem;
+            background: var(--x-surface-2);
+            object-fit: cover;
+            @include transition(transform);
         }
 
-        &:hover{
-            img{
-                transform: scale(1.2);
+        @include hover {
+            img {
+                transform: scale(1.08);
             }
-            .ara-data{
-                padding-top: 2rem;
-                &:before{
-                    width: 70%;
-                }
+
+            .ara-data::before {
+                width: 70%;
             }
         }
     }
 
-    /*-1000px width*/
-    @media (max-width: 1000px) {
-        .ara-row{
-            column-count: 2 !important;
-        }
-    }
-}
+    .ara-data {
+        z-index: 1;
+        align-self: end;
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-1);
+        padding: var(--x-space-6) var(--x-space-4) var(--x-space-5);
+        background: linear-gradient(to top, color-mix(in srgb, var(--x-black) 80%, transparent) 50%, transparent);
+        color: var(--x-on-overlay);
 
-/*-600px width*/
-@media (max-width: 600px) {
-    .AraMainGroups{
-        h3{
-            font-size: 17px;
-            font-weight: 700;
+        &::before {
+            content: "";
+            order: 3;
+            width: 2rem;
+            height: 2px;
+            margin-block-start: var(--x-space-2);
+            background: var(--x-primary);
+            @include transition(width);
         }
-        p{
+
+        .x-card__title {
+            color: inherit;
+            font-size: var(--x-fs-base);
+
+            @include cq-up(md) {
+                font-size: var(--x-fs-lg);
+            }
+        }
+
+        p {
+            margin: 0;
+            color: color-mix(in srgb, var(--x-on-overlay) 85%, transparent);
+            font-size: var(--x-fs-sm);
+            @include line-clamp(2);
             display: none;
+
+            @include cq-up(md) {
+                display: -webkit-box;
+            }
         }
+    }
+
+    .ara-more {
+        display: flex;
+        justify-content: center;
+        margin-block-start: var(--x-space-5);
     }
 }

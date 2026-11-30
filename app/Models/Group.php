@@ -83,7 +83,7 @@ class Group extends Model
     public function imgUrl()
     {
         if ($this->image == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('optimized/groups/' . $this->image.'.webp');
@@ -92,7 +92,7 @@ class Group extends Model
     public function imgOriginalUrl()
     {
         if ($this->image == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('groups/' . $this->image);
@@ -101,7 +101,7 @@ class Group extends Model
     public function bgUrl()
     {
         if ($this->bg == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('optimized/groups/'  . $this->bg.'.webp');
@@ -110,7 +110,7 @@ class Group extends Model
     public function bgOriginalUrl()
     {
         if ($this->bg == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('groups/' . $this->bg);

@@ -1,0 +1,17 @@
+{
+    "name": "MinimalHeader",
+    "version": "1.0",
+    "author": "xshop",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Minimal header: logo, search, cart and a menu button that opens the drawer",
+    "packages": [],
+    "base": "SiteHeader",
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "minimal"
+    ]
+}

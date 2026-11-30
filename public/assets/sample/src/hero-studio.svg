@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f7f7"/><stop offset="1" stop-color="#e6eaea"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e6e6"/><stop offset="1" stop-color="#d3d9d9"/></linearGradient>
+<linearGradient id="arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeeee"/><stop offset="1" stop-color="#b6e3e4"/></linearGradient>
+<linearGradient id="ped" x1="0" x2="1"><stop offset="0" stop-color="#d2d7d7"/><stop offset=".42" stop-color="#f8f9f9"/><stop offset="1" stop-color="#c6cdcd"/></linearGradient>
+<linearGradient id="pedDark" x1="0" x2="1"><stop offset="0" stop-color="#1d2022"/><stop offset=".42" stop-color="#4b5053"/><stop offset="1" stop-color="#17191b"/></linearGradient>
+<linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#026e70"/><stop offset=".3" stop-color="#03a7aa"/><stop offset=".52" stop-color="#3fd3d5"/><stop offset=".7" stop-color="#04aeb1"/><stop offset="1" stop-color="#025c5e"/></linearGradient>
+<linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#1b1d1f"/><stop offset=".38" stop-color="#55595c"/><stop offset="1" stop-color="#141617"/></linearGradient>
+<linearGradient id="jar" x1="0" x2="1"><stop offset="0" stop-color="#d7dbdd"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c9cc"/></linearGradient>
+<linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="#003f7a"/><stop offset=".4" stop-color="#2a85d8"/><stop offset="1" stop-color="#00356a"/></linearGradient>
+<radialGradient id="sphere" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#5fe0e2"/><stop offset=".6" stop-color="#03b2b5"/><stop offset="1" stop-color="#026668"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6b55"/><stop offset="1" stop-color="#173d30"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#wall)"/>
+<rect y="870" width="1920" height="210" fill="url(#floor)"/>
+<g transform="translate(-60 234) scale(0.76)">
+<path d="M1180 -40 L1500 -40 L960 900 L640 900 Z" fill="url(#light)" opacity=".7" filter="url(#blur)"/>
+<path d="M520 860 V420 A300 300 0 0 1 1120 420 V860 Z" fill="url(#arch)"/>
+<ellipse cx="515" cy="992" rx="110" ry="18" fill="#1c1c1e" opacity=".18" filter="url(#soft)"/>
+<path d="M425 840 L605 840 L585 985 Q583 995 573 995 L457 995 Q447 995 445 985 Z" fill="url(#ped)"/>
+<ellipse cx="515" cy="840" rx="90" ry="14" fill="#5a4636"/>
+<g transform="translate(470 512)">
+<path d="M40 330 C-10 200 10 80 70 0 C110 90 110 220 40 330 Z" fill="url(#leaf)"/>
+<path d="M60 330 C40 230 90 140 170 90 C180 190 140 280 60 330 Z" fill="url(#leaf)" opacity=".85"/>
+<path d="M30 330 C-40 260 -80 180 -60 100 C10 150 40 240 30 330 Z" fill="url(#leaf)" opacity=".7"/>
+</g>
+<ellipse cx="820" cy="1000" rx="240" ry="34" fill="#1c1c1e" opacity=".2" filter="url(#soft)"/>
+<path d="M600 640 v330 a220 40 0 0 0 440 0 v-330 z" fill="url(#ped)"/>
+<ellipse cx="820" cy="640" rx="220" ry="40" fill="#f5f7f7"/>
+<ellipse cx="1170" cy="1006" rx="190" ry="28" fill="#1c1c1e" opacity=".24" filter="url(#soft)"/>
+<path d="M1000 820 v160 a170 32 0 0 0 340 0 v-160 z" fill="url(#pedDark)"/>
+<ellipse cx="1170" cy="820" rx="170" ry="32" fill="#3a3e41"/>
+<ellipse cx="830" cy="632" rx="96" ry="14" fill="#1c1c1e" opacity=".3" filter="url(#soft)"/>
+<path d="M745 330 Q745 282 790 276 L870 276 Q915 282 915 330 L915 608 Q915 632 891 632 L769 632 Q745 632 745 608 Z" fill="url(#body)"/>
+<rect x="792" y="214" width="76" height="68" fill="#036f71"/>
+<rect x="778" y="140" width="104" height="88" rx="14" fill="url(#cap)"/>
+<rect x="768" y="304" width="12" height="300" rx="6" fill="#ffffff" opacity=".38"/>
+<ellipse cx="1176" cy="812" rx="120" ry="16" fill="#1c1c1e" opacity=".35" filter="url(#soft)"/>
+<path d="M1050 700 v105 a120 22 0 0 0 240 0 v-105 z" fill="url(#jar)"/>
+<ellipse cx="1170" cy="700" rx="120" ry="22" fill="#eef0f1"/>
+<path d="M1058 650 v50 a112 20 0 0 0 224 0 v-50 z" fill="url(#lid)"/>
+<ellipse cx="1170" cy="650" rx="112" ry="20" fill="#3d93e0"/>
+<ellipse cx="1440" cy="1010" rx="110" ry="18" fill="#1c1c1e" opacity=".22" filter="url(#soft)"/>
+<circle cx="1440" cy="928" r="88" fill="url(#sphere)"/>
+</g>
+</svg>

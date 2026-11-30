@@ -1,22 +1,26 @@
-let isHidePreloader = false;
-const hidePreloader= function (){
-    if (!isHidePreloader){
-        document.querySelector('#website-preloader').style.opacity = 0;
-        setTimeout(()=>{
-            document.querySelector('#website-preloader').remove();
-        },510);
-        isHidePreloader = true;
+let preloaderHidden = false;
+
+const hidePreloader = () => {
+    if (preloaderHidden) {
+        return;
     }
+    preloaderHidden = true;
+    const preloader = document.querySelector('#website-preloader');
+    if (!preloader) {
+        return;
+    }
+    preloader.classList.add('is-done');
+    preloader.style.opacity = '0';
+    preloader.style.pointerEvents = 'none';
+    setTimeout(() => {
+        document.querySelector('#website-preloader')?.remove();
+    }, 510);
 };
 
-window.addEventListener('load',function () {
+if (document.readyState === 'complete') {
     hidePreloader();
-});
+} else {
+    window.addEventListener('load', hidePreloader, {once: true});
+}
 
-// if field and didn't load after 10s
-setTimeout(()=>{
-    hidePreloader();
-},10000);
-
-
-
+setTimeout(hidePreloader, 10000);

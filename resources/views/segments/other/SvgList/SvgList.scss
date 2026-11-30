@@ -1,17 +1,62 @@
+@use "../../../../sass/foundation" as *;
+
 .SvgList {
-    // scss
-    text-align: center;
-    img{
+    .svg-list-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-3);
+        padding: var(--x-space-4) var(--x-space-2);
+        border-radius: var(--x-radius);
+        text-align: center;
+        @include transition(background-color, transform);
+
+        &:focus-within {
+            outline: 2px solid var(--x-focus);
+            outline-offset: 2px;
+        }
+
+        @include pointer-fine {
+            &:hover {
+                background: var(--x-primary-soft);
+                transform: translateY(-2px);
+            }
+        }
+    }
+
+    .svg-list-icon {
         width: 60%;
-        display: block;
-        margin: auto;
-        max-width: 128px;
+        max-width: 8rem;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
     }
-    h3{
-        font-size: 13pt;
-        margin: 1rem auto;
-    }
-    a{
-        color: var(--xshop-text);
+
+    .svg-list-title {
+        margin: 0;
+        color: var(--x-text);
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+
+        @include cq-up(md) {
+            font-size: var(--x-fs-lg);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+            }
+
+            &:focus-visible {
+                outline: none;
+            }
+        }
     }
 }

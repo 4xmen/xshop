@@ -1,171 +1,110 @@
-#CurveCategories {
+@use "../../../../sass/foundation" as *;
+
+.CurveCategories {
+    --curve-bg: var(--curve-slider-bg, var(--x-secondary-soft));
     position: relative;
-    background: var(--curve-slider-bg);
+    overflow: hidden;
+    background: var(--curve-bg);
 
-
-    h1{
+    .curve-cat-edge {
         position: relative;
-        z-index: 33;
-        margin-bottom: 1rem;
-        font-size: 30px;
-        font-weight: 300;
-    }
-    #curve-cat-top, #curve-cat-bottom {
-        height: 10rem;
-        position: relative;
-        background: transparent;
+        z-index: 2;
+        block-size: 6rem;
         overflow: hidden;
+        pointer-events: none;
 
-    }
-
-    #curve-cat-top {
-
-        margin-bottom: -4.5rem;
-
-        z-index: 15;
-
-        &:before {
-            content: " ";
+        &::before {
+            content: "";
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 700%;
-            background: var(--xshop-background);
+            inset-inline: 0;
+            block-size: 700%;
             border-radius: 50%;
+            background: var(--x-bg);
             transform: scaleX(1.75);
         }
 
+        &--top {
+            margin-block-end: -3rem;
+
+            &::before {
+                inset-block-end: 0;
+            }
+        }
+
+        &--bottom {
+            margin-block-start: -2rem;
+
+            &::before {
+                inset-block-start: 0;
+            }
+        }
+
+        @include cq-up(md) {
+            block-size: 10rem;
+
+            &--top {
+                margin-block-end: -4.5rem;
+            }
+
+            &--bottom {
+                margin-block-start: -2.5rem;
+            }
+        }
     }
 
-    #curve-cat-bottom {
-        margin-top: -2.5rem;
-        z-index: 10;
-
-        &:before {
-            content: " ";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 700%;
-            background: var(--xshop-background);
-            border-radius: 50%;
-            transform: scaleX(1.75);
-        }
+    .curve-cat-body {
+        position: relative;
+        z-index: 3;
     }
 
-    #curve-slider-cat-container {
-        height: 35vh;
+    .x-head {
+        position: relative;
+        z-index: 3;
+    }
 
-        #curve-slider-cat{
-            //width: 100vw;
-            //left: 0;
-            //right: 0;
-        }
-
-        .slider-content {
-            transform: translateX(25%);
-        }
-
-        &:before, &:after {
-            content: ' ';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 45%;
-            z-index: 9;
-            pointer-events: none;
-        }
-
-        &:before {
-            background: linear-gradient(90deg, var(--curve-slider-bg) 20%, rgba(0, 0, 0, 0) 100%);
-            left: 0;
-        }
-
-        &:after {
-            background: linear-gradient(-90deg, var(--curve-slider-bg) 20%, rgba(0, 0, 0, 0) 100%);
-            right: 0;
-        }
-
-
-        .sld-btn,.tns-nav{
-            z-index: 70;
-            position: absolute;
-            top: 75%;
-            cursor: pointer;
-            i{
-                font-size: 35px;
-            }
-        }
-
-        #crc-nxt{
-            right:calc(50% - 120px);
-            transform: translateX(-50%);
-        }
-        #crc-prv{
-            left:calc(50% - 120px);
-            transform: translateX(50%);
-        }
-
-        .tns-nav{
-            display: flex !important;
-            width: 150px;
-            left:calc(50% - 75px);
-            height: 50px;
-
-            align-items: center;
-            justify-content: space-evenly;
-            button{
-                display: inline-block;
-                margin: 3px;
-                width: 10px;
-                height: 10px;
-                border-radius: var(--xshop-border-radius);
-                background: #00000044;
-                border: 0;
-            }
-
-            .tns-nav-active{
-
-                background: var(--xshop-primary);
-            }
-        }
+    .x-empty {
+        background: var(--x-surface);
     }
 
     .curve-cat-item {
-        height: 35vh;
         position: relative;
+        display: block;
+        aspect-ratio: 4 / 5;
+        max-block-size: 24rem;
+        overflow: hidden;
+        margin-inline: auto;
+        border-radius: var(--x-radius);
+        @include focus-ring;
+
         img {
-            height: 100%;
-            width: 100%;
-            object-fit: cover;
+            @include cover;
         }
-
-        h4{
-            position: absolute;
-            bottom: 45%;
-            left: 0;
-            right: 0;
-            width: 100%;
-            text-align: center;
-            z-index: 33;
-            background: var(--xshop-background);
-            padding: .5rem;
-            transition: 300ms;
-            font-weight: 400;
-            opacity: 0;
-        }
-
-        &:hover{
-            h4{
-                opacity: 1;
-            }
-        }
-
-
-
     }
 
+    .curve-cat-name {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        padding: var(--x-space-2) var(--x-space-3);
+        background: color-mix(in srgb, var(--x-surface) 88%, transparent);
+        color: var(--x-text);
+        font-weight: var(--x-fw-medium);
+        text-align: center;
+        @include transition(opacity, transform);
 
+        @include pointer-fine {
+            opacity: 0;
+            transform: translateY(100%);
+        }
+    }
+
+    .curve-cat-item:hover .curve-cat-name,
+    .curve-cat-item:focus-visible .curve-cat-name {
+        opacity: 1;
+        transform: none;
+    }
+
+    .x-slider .tns-nav {
+        margin-block-start: var(--x-space-4);
+    }
 }

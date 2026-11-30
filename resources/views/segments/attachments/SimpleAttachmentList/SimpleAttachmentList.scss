@@ -1,12 +1,74 @@
+@use "../../../../sass/foundation" as *;
+
 .SimpleAttachmentList {
-    // scss\
-    padding: 2rem 0;
+    .attach-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--x-surface);
+    }
+
     .attach-table {
-        border-radius: var(--xshop-border-radius);
-        overflow: hidden;
-        span{
-            color: var(--xshop-secondary);
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--x-fs-sm);
+
+        th,
+        td {
+            padding: var(--x-space-3);
+            border-block-end: 1px solid var(--x-border);
+            text-align: start;
+            vertical-align: middle;
         }
 
+        thead th {
+            background: var(--x-surface-2);
+            color: var(--x-muted);
+            font-size: var(--x-fs-xs);
+            font-weight: var(--x-fw-bold);
+            white-space: nowrap;
+        }
+
+        tbody tr:last-child > * {
+            border-block-end: 0;
+        }
+
+        tbody th {
+            font-weight: var(--x-fw-medium);
+        }
+
+        tbody tr {
+            @include transition(background-color);
+
+            @include hover {
+                background: var(--x-primary-soft);
+            }
+        }
+    }
+
+    .attach-col-file {
+        display: none;
+
+        @include cq-up(md) {
+            display: table-cell;
+        }
+    }
+
+    .attach-premium {
+        color: var(--x-success);
+    }
+
+    .attach-ext {
+        color: var(--x-secondary-ink);
+    }
+
+    .attach-size {
+        white-space: nowrap;
+    }
+
+    .attach-action {
+        width: 1%;
+        text-align: end;
     }
 }

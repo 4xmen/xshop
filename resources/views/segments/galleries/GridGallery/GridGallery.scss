@@ -1,45 +1,78 @@
+@use "../../../../sass/foundation" as *;
+
 .GridGallery {
-    margin-top: 3rem;
-    // scss
-    .gallery-grid{
-        display: block;
-        position: relative;
-        overflow: hidden;
-        height: 25vh;
-        width: 100%;
-        border-radius: var(--xshop-border-radius);
-        img{
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: var(--xshop-border-radius);
-        }
-        h4{
-            transition: 400ms;
-            position: absolute;
-            left: 10%;
-            right: 10%;
-            top: 10%;
-            bottom: 10%;
-            background: #ffffff77;
-            z-index: 3;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(5px);
-            opacity: 0;
-            color: var(--xshop-text);
-            border-radius: var(--xshop-border-radius);
+    .gallery-grid-list--grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-gap);
+
+        @include cq-up(sm) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        &:hover{
-            h4{
-                opacity: 1;
+        @include cq-up(md) {
+            grid-template-columns: repeat(var(--gallery-grid-count, 3), minmax(0, 1fr));
+        }
+    }
+
+    .gallery-grid {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: clamp(12rem, 25vh, 18rem);
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        isolation: isolate;
+
+        &:focus-within {
+            outline: 2px solid var(--x-focus);
+            outline-offset: 2px;
+        }
+
+        @include pointer-fine {
+            &:hover .gallery-grid-image {
+                transform: scale(1.06);
+            }
+
+            &:hover .gallery-grid-title {
+                padding-block-start: var(--x-space-7);
+            }
+        }
+    }
+
+    .gallery-grid-image {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        @include cover;
+        @include transition(transform);
+    }
+
+    .gallery-grid-title {
+        margin: 0;
+        padding: var(--x-space-6) var(--x-space-4) var(--x-space-4);
+        background: linear-gradient(to top, var(--x-overlay), transparent);
+        color: var(--x-on-overlay);
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        @include transition(padding);
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            @include line-clamp(2);
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+            }
+
+            &:focus-visible {
+                outline: none;
             }
         }
     }

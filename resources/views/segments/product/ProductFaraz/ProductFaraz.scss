@@ -1,144 +1,382 @@
-@use "../../../../sass/client-custom/app_variables";
-@use "sass:color";
+@use "../../../../sass/foundation" as *;
+
 .ProductFaraz {
-    // scss
+    .faraz-breadcrumb {
+        flex-wrap: wrap;
+        margin-block-end: var(--x-space-4);
+        font-size: var(--x-fs-sm);
+        overflow-wrap: anywhere;
 
+        a {
+            color: var(--x-muted);
+            text-decoration: none;
+            @include focus-ring;
+        }
+    }
 
+    .faraz-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-4);
+        align-items: start;
+
+        @include cq-up(lg) {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+        }
+    }
+
+    .faraz-main,
+    .faraz-side {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        min-width: 0;
+    }
+
+    .faraz-side {
+        @include cq-up(lg) {
+            position: sticky;
+            inset-block-start: var(--x-space-4);
+        }
+    }
 
     .faraz-box {
-        background: var(--faraz-bg);
-        color: var(--faraz-color);
-        border-radius: var(--xshop-border-radius);
-        padding: 1rem;
         display: block;
+        padding: var(--x-space-4);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--faraz-bg, var(--x-surface));
+        color: var(--faraz-color, var(--x-text));
 
-        h3{
-            font-size: 20px;
-
-            span{
-                display: inline-block;
-                padding: .3rem;
-                border-bottom: 2px solid var(--xshop-secondary);
-            }
-
+        @include cq-up(md) {
+            padding: var(--x-space-5);
         }
     }
 
-    .faraz-main-image {
-        width: 150px;
-        margin: 0 1rem;
-        border-radius: var(--xshop-border-radius);
-        position: relative;
-        top: -3rem;
-    }
+    .faraz-heading {
+        margin-block: var(--x-space-5) var(--x-space-3);
+        color: inherit;
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-bold);
 
-    .faraz-rate{
-        background: rgba(255, 196, 0, 0.65);
-        border-radius: var(--xshop-border-radius);
-        padding: .4rem;
-        display: inline-block;
-        color: #000000;
-    }
-    .faraz-detail {
-        position: relative;
-
-        .faraz-list-item {
-            padding: .35rem 0;
+        &:first-child {
+            margin-block-start: 0;
         }
 
-        .faraz-float-btn {
-            padding: 0;
-            margin: 0;
-            list-style: none;
-            position: absolute;
-            bottom: 1rem;
-            inset-inline-end: .5rem;
-            display: flex;
-
-            li{
-                margin: 0 .5rem;
-                background: #00000077;
-                border-radius: var(--xshop-border-radius);
-                a{
-                    display: block;
-                    width: 50px;
-                    padding: .5rem;
-                    text-align: center;
-                    color: white;
-
-                }
-
-            }
-        }
-    }
-
-    h1 {
-        font-size: 22px;
-    }
-
-    .a-little-bottom{
-        display: inline-block;
-        position: relative;
-        top: 2px;
-    }
-
-    .faraz-single-comment{
-        margin-bottom: 3px;
-        padding: 10px 1rem;
-        p{
-            padding: 1rem;
-            margin: 0;
-        }
-
-        .tag{
-            background: var(--xshop-secondary);
-            color: var(--xshop-diff);
-            border-radius: var(--xshop-border-radius);
+        span {
             display: inline-block;
-            padding: 2px 1rem;
-            opacity: .2;
-            transition: 470ms;
+            padding-block-end: var(--x-space-1);
+            border-block-end: 2px solid var(--x-secondary);
         }
-        border: 1px solid rgba(app_variables.$xshop-text,.3);
-        border-radius: var(--xshop-border-radius);
+    }
 
-        &:hover{
-            .tag{
-                opacity: 1;
+    .faraz-detail {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-4);
+
+        @include cq-up(sm) {
+            grid-template-columns: 10rem minmax(0, 1fr);
+        }
+
+        @include cq-up(md) {
+            grid-template-columns: 13rem minmax(0, 1fr);
+        }
+    }
+
+    .faraz-media {
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        aspect-ratio: 1 / 1;
+
+        a {
+            display: block;
+            height: 100%;
+            cursor: zoom-in;
+            @include focus-ring;
+        }
+
+        img {
+            @include cover;
+        }
+    }
+
+    .faraz-summary {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+        min-width: 0;
+    }
+
+    .faraz-title {
+        margin: 0;
+        color: inherit;
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        overflow-wrap: anywhere;
+    }
+
+    .faraz-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
+        margin: 0;
+        font-size: var(--x-fs-sm);
+    }
+
+    .faraz-list-item {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--x-space-1) var(--x-space-2);
+
+        dt {
+            font-weight: var(--x-fw-regular);
+            opacity: 0.75;
+
+            &::after {
+                content: ":";
             }
         }
 
-        .comment-reply{
-            margin: -5px -.7rem;
+        dd {
+            margin: 0;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        a {
+            color: var(--x-primary-ink);
+            text-decoration: none;
         }
     }
 
-    #comment-form{
-        border-radius: var(--xshop-border-radius);
-        margin-top: 1rem;
-        margin-bottom: 1rem;
-        background: #ffffff44;
-        padding: 1rem;
+    .faraz-float-btn {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--x-space-2);
+        margin-block-start: auto;
+        @include reset-list;
     }
 
-    .comment-as{
-        font-weight: 700;
-        color: var(--xshop-primary);
+    .fav-btn[data-is-fav="1"] {
+        color: var(--x-danger);
     }
 
-    .on-reply{
-        background: var(--xshop-secondary);
-        color: var(--xshop-diff);
+    .faraz-excerpt {
+        margin-block: 0 var(--x-space-2);
+        line-height: var(--x-lh-base);
     }
 
-    .read-more{
-        max-height: 0;
-        overflow: hidden;
-        transition: 400ms;
+    .read-more {
+        max-height: 60vh;
+        overflow-y: auto;
+        margin-block-start: var(--x-space-3);
+        color: inherit;
     }
 
-    #faraz-more{
-        display: block;
-        padding: 1rem 0;
+    .faraz-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .faraz-meta {
+        --bs-table-bg: transparent;
+        --bs-table-color: currentColor;
+        --bs-table-striped-color: currentColor;
+        --bs-table-striped-bg: var(--x-surface-2);
+        --bs-table-border-color: var(--x-border);
+        margin: 0;
+        min-width: 16rem;
+
+        i {
+            margin-inline-end: var(--x-space-2);
+            opacity: 0.6;
+        }
+    }
+
+    .faraz-rate-form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+
+        hr {
+            margin: 0;
+            border-color: var(--x-border);
+        }
+    }
+
+    .faraz-comments {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
+        margin-block-start: var(--x-space-4);
+    }
+
+    .faraz-single-comment {
+        padding: var(--x-space-3) var(--x-space-4);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        @include transition(background-color, color);
+
+        .faraz-single-comment {
+            margin-block-start: var(--x-space-2);
+        }
+
+        p {
+            margin: var(--x-space-2) 0 0;
+            line-height: var(--x-lh-base);
+            overflow-wrap: anywhere;
+        }
+
+        .tag {
+            padding: 0 var(--x-space-2);
+            border-radius: var(--x-radius-pill);
+            background: var(--x-secondary-soft);
+            color: inherit;
+            font-size: var(--x-fs-xs);
+        }
+
+        &.on-reply {
+            border-color: var(--x-secondary);
+            background: var(--x-secondary-soft);
+        }
+    }
+
+    .faraz-comment-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--x-space-2);
+
+        .comment-reply {
+            margin-inline-start: auto;
+        }
+    }
+
+    #comment-form {
+        margin-block: var(--x-space-4);
+        padding: var(--x-space-4);
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+    }
+
+    .faraz-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-3);
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .faraz-field--full,
+    .comment-as {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        margin-block-end: var(--x-space-1);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-medium);
+    }
+
+    .form-control {
+        min-height: var(--x-control-h);
+        border-color: var(--x-border-strong);
+        border-radius: var(--x-radius-sm);
+        background: var(--x-surface);
+        color: var(--x-text);
+
+        &:focus {
+            border-color: var(--x-primary);
+            box-shadow: 0 0 0 3px var(--x-primary-soft);
+        }
+    }
+
+    .faraz-submit {
+        display: flex;
+        justify-content: center;
+        margin-block-start: var(--x-space-3);
+
+        .x-btn {
+            min-width: 50%;
+        }
+    }
+
+    .comment-as {
+        color: var(--x-primary-ink);
+        font-weight: var(--x-fw-bold);
+    }
+
+    .faraz-buy {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+    }
+
+    .faraz-rate {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: var(--x-space-2);
+        padding: var(--x-space-1) var(--x-space-3);
+        border-radius: var(--x-radius-pill);
+        background: color-mix(in srgb, var(--x-warning) 18%, transparent);
+        color: var(--x-text);
+        font-size: var(--x-fs-sm);
+        text-decoration: none;
+        @include focus-ring;
+
+        i {
+            color: var(--x-warning);
+        }
+    }
+
+    .price {
+        justify-content: flex-end;
+        font-size: var(--x-fs-xl);
+
+        #price {
+            color: var(--x-primary-ink);
+            font-weight: var(--x-fw-black);
+        }
+    }
+
+    .faraz-side-text {
+        padding-block-start: var(--x-space-3);
+        border-block-start: 1px solid var(--x-border);
+        color: inherit;
+        font-size: var(--x-fs-sm);
+    }
+
+    .faraz-jump {
+        display: none;
+        flex-direction: column;
+        gap: var(--x-space-3);
+
+        @include cq-up(lg) {
+            display: flex;
+        }
+    }
+
+    .faraz-jump__link {
+        display: flex;
+        align-items: center;
+        gap: var(--x-space-2);
+        text-decoration: none;
+        @include transition(border-color, color);
+        @include focus-ring;
+
+        span {
+            flex: 1;
+        }
+
+        @include hover {
+            border-color: var(--x-primary);
+            color: var(--x-primary-ink);
+        }
     }
 }

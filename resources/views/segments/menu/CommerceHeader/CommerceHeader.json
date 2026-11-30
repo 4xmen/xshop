@@ -1,0 +1,17 @@
+{
+    "name": "CommerceHeader",
+    "version": "1.0",
+    "author": "xshop",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Two-row commerce header: logo, a wide search field, account and cart, with a slim category navigation row below",
+    "packages": [],
+    "base": "SiteHeader",
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "commerce"
+    ]
+}

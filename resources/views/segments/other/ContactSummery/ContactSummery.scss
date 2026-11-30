@@ -1,38 +1,80 @@
+@use "../../../../sass/foundation" as *;
+
 .ContactSummery {
-    // scss
-    h1,h2{
-        font-size: 18pt;
-        margin-bottom: 1rem;
+    .contact-summery-intro {
+        margin-block-end: var(--x-space-6);
     }
 
-    img{
-        border-radius: var(--xshop-border-radius);
+    .contact-summery-media {
+        --x-ratio: 3 / 2;
+        border-radius: var(--x-radius-lg);
     }
 
-    li{
-        overflow: hidden;
-        padding: .5rem;
+    .contact-summery-text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        min-width: 0;
     }
-    p{
-        text-align:justify;
-    }
-    i{
-        color: var(--xshop-primary);
-        font-size: 20px;
-        margin: 0 1rem;
-        position: relative;
-        top: -5px;
-    }
-    a{
-        color: var(--xshop-text);
-    }
-    .summery-detail{
-        position: relative;
 
-        .btn{
-            position: absolute;
-            inset-inline-end: 2rem;
-            bottom: 1rem;
+    .summery-detail {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        padding: var(--x-space-5);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius-lg);
+        background: var(--x-surface);
+
+        @include cq-up(md) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: end;
+            padding: var(--x-space-6);
+
+            .x-title {
+                grid-column: 1 / -1;
+            }
         }
+    }
+
+    .contact-summery-list {
+        display: grid;
+        gap: var(--x-space-3);
+        @include reset-list;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: var(--x-space-3);
+            min-width: 0;
+        }
+
+        .x-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            font-size: 1.25rem;
+        }
+
+        a,
+        span:not(.x-icon) {
+            min-width: 0;
+            color: var(--x-text);
+            overflow-wrap: anywhere;
+            text-decoration: none;
+        }
+
+        a {
+            @include focus-ring;
+
+            @include hover {
+                color: var(--x-primary-ink);
+            }
+        }
+    }
+
+    .contact-summery-btn {
+        justify-self: end;
+        align-self: flex-start;
     }
 }

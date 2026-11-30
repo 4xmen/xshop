@@ -3,54 +3,25 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 use Illuminate\Support\Facades\File;
 
 class LoginPatternBg
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
+        PartSetting::add($part, 'color1', 'COLOR', gfx()['primary'], __('Gradient color 1'), 6, ['name' => 'login-bg-color-1']);
+        PartSetting::add($part, 'color2', 'COLOR', gfx()['secondary'], __('Gradient color 2'), 6, ['name' => 'login-bg-color-2']);
+        PartSetting::add($part, 'png', 'FILE', null, __('Background pattern image'), 12);
 
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_color1';
-        $setting->value = gfx()['primary'];
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'login-bg-color-1']);
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part .' second gradiant color 1';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_color2';
-        $setting->value = gfx()['secondary'];
-        $setting->data = json_encode(['name' => 'login-bg-color-2']);
-        $setting->type = 'COLOR';
-        $setting->size = 6;
-
-        $setting->title =  $part->area_name . ' ' . $part->part .' second gradiant color 2';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_png';
-        $setting->value = null;
-        $setting->type = 'FILE';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part.' background pattern image';
-        $setting->save();
-
-        File::copy(__DIR__.'/../../default-assets/pattern.png',public_path('upload/images/').$part->area_name . '.' . $part->part.'.png');
+        File::copy(__DIR__ . '/../../default-assets/pattern.png', public_path('upload/images/') . $part->area_name . '.' . $part->part . '.png');
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_png')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_color1')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_color2')->first()?->delete();
-
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

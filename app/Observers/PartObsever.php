@@ -3,71 +3,66 @@
 namespace App\Observers;
 
 use App\Models\Part;
+use App\Support\PartSetting;
+use App\Services\ComponentRegistry;
 
 class PartObsever
 {
-    /**
-     * Handle the Part "created" event.
-     */
     public function created(Part $part): void
     {
-        // run on add for new
-        $className= ucfirst($part->part);
-        $handle = "\\Resources\\Views\\Segments\\$className";
-        $handle::onAdd($part);
+        if ($this->hasSibling($part, $part->part)) {
+            return;
+        }
+        $this->call($part->part, 'onAdd', $part);
     }
 
-    /**
-     * Handle the Part "updated" event.
-     */
     public function updated(Part $part): void
     {
-        // remove old part  add new part
-
-        if ($part->isDirty('part')){
-            $p = clone $part;
-            $p->part = $part->getOriginal('part');
-            $classNameOld = ucfirst($part->getOriginal('part'));
-            $handleOld = "\\Resources\\Views\\Segments\\$classNameOld";
-            $handleOld::onRemove($p);
-
-            $className = $part->part;
-            $className= ucfirst($part->part);
-            $handle = "\\Resources\\Views\\Segments\\$className";
-            if (method_exists($handle,'onAdd')) {
-                $handle::onAdd($part);
-            }
+        if (!$part->wasChanged('part')) {
+            return;
         }
 
+        $oldName = $part->getOriginal('part');
+        if (!$this->hasSibling($part, $oldName)) {
+            $old = clone $part;
+            $old->part = $oldName;
+            $this->call($oldName, 'onRemove', $old);
+        }
+
+        if (!$this->hasSibling($part, $part->part)) {
+            $this->call($part->part, 'onAdd', $part);
+        }
     }
 
-
-    /**
-     * Handle the Part "deleted" event.
-     */
     public function deleted(Part $part): void
     {
-        // remove part
-        $className= ucfirst($part->part);
-        $handle = "\\Resources\\Views\\Segments\\$className";
-        if (method_exists($handle,'onRemove')){
-            $handle::onRemove($part);
+        if ($this->hasSibling($part, $part->part)) {
+            return;
+        }
+        $this->call($part->part, 'onRemove', $part);
+    }
+
+    private function call(?string $name, string $method, Part $part): void
+    {
+        $handler = ComponentRegistry::handler($name);
+        if ($handler !== null && method_exists($handler, $method)) {
+            $handler::$method($part);
+        }
+
+        if ($method === 'onRemove' && $name) {
+            PartSetting::removeAll($part);
         }
     }
 
-    /**
-     * Handle the Part "restored" event.
-     */
-    public function restored(Part $part): void
+    private function hasSibling(Part $part, ?string $name): bool
     {
-        //
-    }
+        $query = Part::where('part', $name)->where('id', '!=', $part->id);
+        if ($part->area_id) {
+            $query->where('area_id', $part->area_id);
+        } else {
+            $query->whereNull('area_id')->where('custom', $part->custom);
+        }
 
-    /**
-     * Handle the Part "force deleted" event.
-     */
-    public function forceDeleted(Part $part): void
-    {
-        //
+        return $query->exists();
     }
 }

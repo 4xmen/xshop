@@ -1,46 +1,43 @@
-<section class='SimpleAttachmentList live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
-    @if(count($data['attachs']) > 0)
-        <h2 class="my-3">
-            {{__("Attachments")}}
-        </h2>
-        <table class="table table-striped attach-table table-hover">
-            <tr>
-                <th>
-                    {{__("Name")}}
-                </th>
-                <th>
-                    {{__("File name")}}
-                </th>
-                <th>
-                    {{__("Size")}}
-                </th>
-                <th>
-                    -
-                </th>
-            </tr>
-            @foreach($data['attachs'] as $attach)
-                <tr>
-                    <th>
-                        @if($attach->is_premium)
-                            <i class="ri-verified-badge-line text-success"></i>
-                        @endif
-                        {{$attach->title}}
-                    </th>
-                    <th>
-                        {{$attach->title}} <span> [ {{$attach->ext}} ] </span>
-                    </th>
-                    <th>
-                        {{formatFileSize($attach->size)}}
-                    </th>
-                    <th>
-                        <a href="{{$attach->tempUrl()}}" class="btn btn-sm btn-outline-primary">
-                            <i class="ri-download-2-line"></i>
-                        </a>
-                    </th>
-                </tr>
-            @endforeach
-        </table>
+@php
+    $attachs = collect($data?->attachs ?? []);
+@endphp
+<x-ui.section :data="$data" :spacing="$attachs->isEmpty() ? 'flush' : 'tight'">
+    @if($attachs->isNotEmpty())
+        <x-ui.heading :title="__('Attachments')"/>
+        <div class="attach-table-wrap">
+            <table class="attach-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ __('Name') }}</th>
+                        <th scope="col" class="attach-col-file">{{ __('File name') }}</th>
+                        <th scope="col">{{ __('Size') }}</th>
+                        <th scope="col"><span class="x-sr-only">{{ __('Download') }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($attachs as $attach)
+                        <tr>
+                            <th scope="row">
+                                @if($attach->is_premium)
+                                    <i class="ri-verified-badge-line attach-premium" aria-hidden="true"></i>
+                                    <span class="x-sr-only">{{ __('Premium') }}</span>
+                                @endif
+                                {{ $attach->title }}
+                            </th>
+                            <td class="attach-col-file">
+                                {{ $attach->title }} <span class="attach-ext">[ {{ $attach->ext }} ]</span>
+                            </td>
+                            <td class="attach-size">{{ formatFileSize($attach->size) }}</td>
+                            <td class="attach-action">
+                                <a href="{{ $attach->tempUrl() }}" class="x-btn x-btn--outline x-btn--sm x-btn--icon attach-download"
+                                   aria-label="{{ __('Download') }} {{ $attach->title }}">
+                                    <i class="ri-download-2-line" aria-hidden="true"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     @endif
-    </div>
-</section>
+</x-ui.section>

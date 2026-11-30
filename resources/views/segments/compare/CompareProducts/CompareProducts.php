@@ -3,29 +3,20 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class CompareProducts
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_color';
-        $setting->value = '#ffffff';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'compare-bg']);
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part .' main color';
-        $setting->save();
+        PartSetting::add($part, 'color', 'COLOR', '#ffffff', __('Table background color'), 12, ['name' => 'compare-bg']);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_color')->first()?->delete();
-
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

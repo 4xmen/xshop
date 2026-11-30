@@ -4,133 +4,31 @@ namespace Resources\Views\Segments;
 
 use App\Models\Category;
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class TreeGridProducts
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_title';
-        $setting->value = 'Favorite products';
-        $setting->type = 'TEXT';
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' main title';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_color';
-        $setting->value = '#273763';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'three-main-bg-color']);
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' main color';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_category';
-        $setting->value = Category::first()->id;
-        $setting->type = 'CATEGORY';
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' main category';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_badgex';
-        $setting->value = '22%';
-        $setting->type = 'TEXT';
-        $setting->size = 3;
-        $setting->title =  $part->area_name . ' ' . $part->part .' Second badge text';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_gradx1';
-        $setting->value = '#FF7D33';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'three-main-bg-gx1']);
-        $setting->size = 3;
-        $setting->title =  $part->area_name . ' ' . $part->part .' second gradiant color 1';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_gradx2';
-        $setting->value = '#FF971D';
-        $setting->data = json_encode(['name' => 'three-main-bg-gx2']);
-        $setting->type = 'COLOR';
-        $setting->size = 3;
-
-        $setting->title =  $part->area_name . ' ' . $part->part .' second gradiant color 2';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_categoryx';
-        $setting->value = Category::first()->id;
-        $setting->type = 'CATEGORY';
-        $setting->size = 3;
-        $setting->title =  $part->area_name . ' ' . $part->part .' second category';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_badgey';
-        $setting->value = 'Sale';
-        $setting->type = 'TEXT';
-        $setting->size = 3;
-        $setting->title =  $part->area_name . ' ' . $part->part .' third badge text';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_grady1';
-        $setting->value = '#3368ff';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'three-main-bg-gy1']);
-        $setting->size = 3;
-        $setting->title =  $part->area_name . ' ' . $part->part .' third gradiant color 1';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_grady2';
-        $setting->value = '#430392';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'three-main-bg-gy2']);
-        $setting->size = 3;
-        $setting->title =  $part->area_name . ' ' . $part->part .' third gradiant color 2';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_categoryy';
-        $setting->value = Category::first()->id;
-        $setting->type = 'CATEGORY';
-        $setting->size = 3;
-        $setting->title =  $part->area_name . ' ' . $part->part .' third category';
-        $setting->save();
+        $category = Category::first()?->id;
+        PartSetting::add($part, 'title', 'TEXT', 'Favorite products', __('Title'), 4);
+        PartSetting::add($part, 'color', 'COLOR', '#273763', __('Background color'), 4, ['name' => 'three-main-bg-color']);
+        PartSetting::add($part, 'category', 'CATEGORY', $category, __('Category'), 4);
+        PartSetting::add($part, 'badgex', 'TEXT', '22%', __('Second badge text'), 3);
+        PartSetting::add($part, 'gradx1', 'COLOR', '#FF7D33', __('Second gradient color 1'), 3, ['name' => 'three-main-bg-gx1']);
+        PartSetting::add($part, 'gradx2', 'COLOR', '#FF971D', __('Second gradient color 2'), 3, ['name' => 'three-main-bg-gx2']);
+        PartSetting::add($part, 'categoryx', 'CATEGORY', $category, __('Second category'), 3);
+        PartSetting::add($part, 'badgey', 'TEXT', 'Sale', __('Third badge text'), 3);
+        PartSetting::add($part, 'grady1', 'COLOR', '#3368ff', __('Third gradient color 1'), 3, ['name' => 'three-main-bg-gy1']);
+        PartSetting::add($part, 'grady2', 'COLOR', '#430392', __('Third gradient color 2'), 3, ['name' => 'three-main-bg-gy2']);
+        PartSetting::add($part, 'categoryy', 'CATEGORY', $category, __('Third category'), 3);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_category')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_color')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_badgex')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_gradx1')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_gradx2')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_categoryx')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_badgey')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_grady1')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_grady2')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_categoryy')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

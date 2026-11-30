@@ -1,13 +1,69 @@
+@use "../../../../sass/foundation" as *;
+
 .DefaultCreator {
-    // scss
-    h1{
-        font-size: 27px;
+    .creator-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-5);
+        align-items: center;
+
+        @include cq-up(md) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            gap: var(--x-space-6);
+        }
     }
-    h2{
-        font-size: 22px;
+
+    .creator-media {
+        width: 100%;
+        max-width: 18rem;
+        margin-inline: auto;
+        overflow: hidden;
+        padding: var(--x-space-4);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius-lg);
+        background: var(--x-surface);
+        aspect-ratio: 1 / 1;
+
+        @include cq-up(md) {
+            max-width: none;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
     }
-    p{
+
+    .creator-info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+        min-width: 0;
+    }
+
+    .creator-name {
+        margin: 0;
+        color: var(--x-text);
+        font-size: var(--x-fs-2xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        overflow-wrap: anywhere;
+    }
+
+    .creator-subtitle {
+        margin: 0;
+        color: var(--x-primary-ink);
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-medium);
+    }
+
+    .creator-desc {
+        margin: 0;
+        color: var(--x-muted);
+        line-height: var(--x-lh-base);
         text-align: justify;
-        line-height: 1.7em;
+        overflow-wrap: anywhere;
     }
 }

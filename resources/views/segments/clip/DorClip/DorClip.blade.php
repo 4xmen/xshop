@@ -1,15 +1,31 @@
-<section class='DorClip content live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
-        <h1>
-            {{$title}}
-        </h1>
-        <div id="video-preview-botz">
-            <video controls src="{{$clip->fileUrl()}}" poster="{{$clip->imgUrl()}}" preload="none"></video>
-        </div>
-        <mp4player
-            asset="{{$clip->fileUrl()}}" cover="{{$clip->imgUrl()}}"></mp4player>
-        <div class="text-muted clip-body ps-4 border-end-0 mt-4">
-            {!! $clip->body !!}
-        </div>
-    </div>
-</section>
+@php
+    $clip = $clip ?? null;
+    $heading = $title ?? $clip?->title;
+    $file = $clip?->fileUrl();
+@endphp
+<x-ui.section :data="$data" class="content">
+    @if(filled($heading))
+        @php($hTag = pageHeading())<{{ $hTag }} class="x-title x-title--lg dor-clip-title">{{ $heading }}</{{ $hTag }}>
+    @endif
+    @if(!$clip)
+        <x-ui.empty icon="ri-film-line" :message="__('No clips yet')"/>
+    @else
+        @if(filled($file))
+            <div class="dor-clip-player">
+                <div id="video-preview-botz" class="x-media">
+                    <video controls playsinline preload="metadata" src="{{ $file }}" poster="{{ $clip->imgUrl() }}"></video>
+                </div>
+                <mp4player asset="{{ $file }}" cover="{{ $clip->imgUrl() }}"></mp4player>
+            </div>
+        @else
+            <div class="x-media dor-clip-cover">
+                <x-ui.image :src="$clip->imgOriginalUrl()" :alt="$clip->title" width="1280" height="720" :lazy="false"/>
+            </div>
+        @endif
+        @if(filled($clip->body))
+            <div class="x-prose clip-body">
+                {!! $clip->body !!}
+            </div>
+        @endif
+    @endif
+</x-ui.section>

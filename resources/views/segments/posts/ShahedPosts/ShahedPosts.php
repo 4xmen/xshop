@@ -3,26 +3,20 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class ShahedPosts
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_title';
-        $setting->value = 'The latest blog posts';
-        $setting->type = 'TEXT';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part .' title';
-        $setting->save();
+        PartSetting::add($part, 'title', 'TEXT', 'The latest blog posts', __('Title'), 12);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

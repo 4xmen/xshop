@@ -1,20 +1,19 @@
-<section class="DefaultCreator live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
-    <div class="{{gfx()['container']}}">
-        <div class="row">
-            <div class="col-md-4 pt-2">
-                <img src="{{$creator->imgUrl()}}" class="img-fluid" alt="{{$creator->name}}">
-            </div>
-            <div class="col-md-8 pt-3">
-                <h1>
-                    {{$creator->name}}
-                </h1>
-                <h2>
-                    {{$creator->subtitle}}
-                </h2>
-                <p>
-                    {{$creator->description}}
-                </p>
-            </div>
+@php
+    $titleTag = pageHeading();
+@endphp
+<x-ui.section :data="$data" class="content" spacing="tight">
+    <div class="creator-layout">
+        <div class="creator-media">
+            <x-ui.image :src="$creator->imgUrl()" :alt="$creator->name" width="600" height="600" :lazy="false"/>
+        </div>
+        <div class="creator-info">
+            <{{ $titleTag }} class="creator-name">{{ $creator->name }}</{{ $titleTag }}>
+            @if(filled($creator->subtitle))
+                <p class="creator-subtitle">{{ $creator->subtitle }}</p>
+            @endif
+            @if(filled($creator->description))
+                <p class="creator-desc">{{ $creator->description }}</p>
+            @endif
         </div>
     </div>
-</section>
+</x-ui.section>

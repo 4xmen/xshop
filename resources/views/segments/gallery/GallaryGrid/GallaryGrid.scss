@@ -1,7 +1,131 @@
+@use "../../../../sass/foundation" as *;
 
 .GallaryGrid {
-    // scss
-    img{
-        border-radius: var(--xshop-border-radius);
+    .gallary-grid-title {
+        margin-block-end: var(--x-space-4);
+        font-weight: var(--x-fw-bold);
+    }
+
+    .gallary-grid-description {
+        margin-block-end: var(--x-space-5);
+    }
+
+    .gallery-image {
+        display: block;
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        @include focus-ring;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            object-fit: cover;
+            @include transition(transform);
+        }
+
+        @include hover {
+            img {
+                transform: scale(1.05);
+            }
+        }
+    }
+
+    .gallary-grid-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--x-gap);
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        @include cq-up(lg) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .gallery-image {
+            aspect-ratio: var(--gallary-grid-ratio, 1);
+        }
+    }
+
+    &.gallary-grid--featured .gallary-grid-list {
+        grid-auto-flow: row dense;
+
+        .gallery-image:first-child {
+            grid-column: 1 / -1;
+            aspect-ratio: 16 / 9;
+        }
+
+        @include cq-up(md) {
+            .gallery-image:first-child {
+                grid-column: span 2;
+                grid-row: span 2;
+                aspect-ratio: auto;
+            }
+        }
+    }
+
+    .gallary-showcase {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+    }
+
+    .gallary-showcase-main {
+        aspect-ratio: 16 / 9;
+        max-height: 80vh;
+
+        img {
+            object-fit: contain;
+            background: var(--x-surface-2);
+        }
+    }
+
+    .gallary-showcase-thumbs {
+        display: flex;
+        gap: var(--x-space-2);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding-block-end: var(--x-space-2);
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+        @include reset-list;
+
+        li {
+            flex: 0 0 auto;
+            scroll-snap-align: start;
+        }
+    }
+
+    .gallary-showcase-thumb {
+        display: block;
+        width: 7rem;
+        aspect-ratio: 4 / 3;
+        padding: 0;
+        overflow: hidden;
+        border: 2px solid transparent;
+        border-radius: var(--x-radius-sm);
+        background: var(--x-surface-2);
+        cursor: pointer;
+        opacity: 0.7;
+        @include transition(opacity, border-color);
+        @include focus-ring;
+
+        @include cq-up(md) {
+            width: 9rem;
+        }
+
+        img {
+            @include cover;
+        }
+
+        &[aria-current="true"],
+        &:hover {
+            border-color: var(--x-primary);
+            opacity: 1;
+        }
     }
 }

@@ -1,27 +1,23 @@
-/* width */
 ::-webkit-scrollbar {
     width: 4px;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
-    background: var(--xshop-background);
+    background: var(--x-bg);
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
-    background: var(--xshop-primary);
+    background: var(--x-primary);
 }
 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--xshop-secondary);
+    background: var(--x-secondary);
 }
 
 
 ::selection {
-    color: var(--xshop-diff);
-    background-color: var(--xshop-primary);
+    color: var(--x-on-primary);
+    background-color: var(--x-primary);
 }
 
 
@@ -30,21 +26,25 @@ html {
 }
 
 body {
-    background: var(--xshop-background);
-    color: var(--xshop-text);
+    background: var(--x-bg);
+    color: var(--x-text);
+    font-feature-settings: var(--x-font-features);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
 html, body {
     overscroll-behavior-x: none;
     max-width: 100% !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     zoom: 0;
     position: relative;
 }
 
 main{
     -webkit-overflow-scrolling: touch;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     width: 100%;
 }
 
@@ -55,7 +55,7 @@ section {
 
 
 #share-modal{
-    background: #00000033;
+    background: var(--x-overlay);
     backdrop-filter: blur(7px);
     right: 0;
     top: 0;
@@ -68,8 +68,8 @@ section {
     display: none;
 
     #share-box{
-        background: var(--xshop-background);
-        border-radius: var(--xshop-border-radius);
+        background: var(--x-bg);
+        border-radius: var(--x-radius);
         max-width: 80%;
         width: 550px;
         min-height: 150px;
@@ -116,8 +116,8 @@ section {
     position: fixed;
     inset-inline-start: 0;
     top: 5%;
-    background: #21252BFF;
-    color: white;
+    background: var(--x-text);
+    color: var(--x-bg);
     z-index: 999;
     padding: 10px;
     width: 50px;
@@ -169,7 +169,7 @@ section {
     .t-answer, .t-message {
         width: 45%;
         padding: 1rem;
-        border-radius: var(--xshop-border-radius);
+        border-radius: var(--x-radius);
 
         .t-time {
             opacity: .5;
@@ -180,21 +180,21 @@ section {
     }
 
     .t-message {
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        background: var(--x-primary);
+        color: var(--x-on-primary);
     }
 
     .t-answer {
-        background: var(--xshop-secondary);
-        color: var(--xshop-diff2);
+        background: var(--x-secondary);
+        color: var(--x-on-secondary);
     }
 }
 
 #customizable{
     position: absolute;
-    background: var(--xshop-primary);
-    border: var(--xshop-diff) 1px solid;
-    color: var(--xshop-diff);
+    background: var(--x-primary);
+    border: var(--x-on-primary) 1px solid;
+    color: var(--x-on-primary);
     top: -300px;
     transition: 500ms;
     right: 50px;
@@ -203,7 +203,7 @@ section {
     z-index: 99988;
     padding: 1rem;
     cursor: pointer;
-    border-radius: 7px;
+    border-radius: var(--x-radius);
 }
 
 #customize-modal{
@@ -213,16 +213,16 @@ section {
     right: 0;
     bottom: 0;
     top: 0;
-    background: #ffffff33;
+    background: color-mix(in srgb, var(--x-white) 20%, transparent);
     backdrop-filter: blur(14px);
 }
 
 #customize-modal iframe{
     width: 90%;
     height: 90vh;
-    border: silver 1px solid;
+    border: 1px solid var(--x-border-strong);
     margin: 5vh auto;
-    border-radius: 7px;
+    border-radius: var(--x-radius);
     display: block;
 }
 
@@ -231,14 +231,7 @@ section {
     height: 25px;
     margin: auto;
     border-radius: 50%;
-}
-
-
-.color-bullet {
-    border-radius: 50%;
-    width: 25px;
-    height: 25px;
-    border: 1px solid gray;
+    border: 1px solid var(--x-border-strong);
 }
 
 .tag-page {
@@ -251,8 +244,8 @@ section {
     }
 
     .tab-control a.active {
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
+        background: var(--x-primary);
+        color: var(--x-on-primary);
     }
 
     .tab-content {
@@ -263,7 +256,7 @@ section {
 .tab-content {
     display: none;
     padding: 1rem;
-    background: var(--karen-tab-bg-color, #ffffff);
+    background: var(--karen-tab-bg-color, var(--x-surface));
 
     &.active {
         display: block;
@@ -278,9 +271,9 @@ section {
     object-fit: cover;
 }
 
-.old-price{
-    text-decoration: red line-through;
-    color: gray;
+.old-price {
+    text-decoration: line-through var(--x-danger);
+    color: var(--x-muted);
 }
 
 

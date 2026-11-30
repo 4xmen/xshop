@@ -1,50 +1,66 @@
+@use "../../../../sass/foundation" as *;
+
 .SimpleHeader {
-
-    overflow: hidden;
-
     position: relative;
-    background: var(--xshop-background);
-    border-bottom: 2px solid var(--xshop-primary);;
-    .container, .container-fluid {
-        padding: 3rem;
-        position: relative;
+    overflow: hidden;
+    border-block-end: 2px solid var(--x-primary);
+    background: var(--x-bg);
+    color: var(--x-text);
 
-        h1{
-            color: var(--xshop-primary);
-            font-weight: 200;
-        }
-
-        h2{
-            opacity: .3;
-            position: absolute;
-            top: 35%;
-            inset-inline-end: 10%;
-            font-weight: 300;
-            overflow: hidden;
-            width: 50%;
-        }
-    }
-
-    &:after {
-        content:' ';
-        width: 25vw;
-        height: 25vw;
-        background: var(--xshop-primary);
+    &::after {
+        content: "";
         position: absolute;
-        top: -10vw;
-        border-radius: 50%;
+        inset-block-start: calc(min(25vw, 18rem) * -0.4);
         inset-inline-end: 10%;
-        opacity: .3;
+        width: min(25vw, 18rem);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--x-primary);
+        opacity: 0.3;
+        pointer-events: none;
+
+        @include down(lg) {
+            width: 10rem;
+            inset-block-start: -4rem;
+        }
     }
-}
 
+    &__inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
+        padding-block: var(--x-space-6);
 
-/*-1000px width*/
-@media (max-width: 1000px) {
-    .SimpleHeader{
-        &:after{
-            height: 24vh;
-            width: 25vh;
+        @include up(md) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--x-space-5);
+            padding-block: var(--x-space-7);
+        }
+    }
+
+    &__title {
+        margin: 0;
+        min-width: 0;
+        color: var(--x-primary-ink);
+        font-size: var(--x-fs-3xl);
+        font-weight: var(--x-fw-regular);
+        line-height: var(--x-lh-tight);
+        overflow-wrap: anywhere;
+    }
+
+    &__subtitle {
+        margin: 0;
+        color: var(--x-muted);
+        font-size: var(--x-fs-lg);
+        @include line-clamp(2);
+
+        @include up(md) {
+            flex: 0 1 50%;
+            text-align: end;
         }
     }
 }

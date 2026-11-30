@@ -1,12 +1,15 @@
-document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.comment-reply')?.forEach(function (el) {
-        el.addEventListener('click', function () {
-            const id = this.getAttribute('data-id');
-            document.querySelector('#parent_id').value = id;
-            document.querySelectorAll('.simple-single-comment')?.forEach(function (el2) {
-              el2.classList.remove('on-reply');
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.comment-reply').forEach((button) => {
+        button.addEventListener('click', () => {
+            const parent = document.querySelector('#parent_id');
+            if (parent) {
+                parent.value = button.dataset.id ?? '';
+            }
+            document.querySelectorAll('.simple-single-comment.on-reply').forEach((item) => {
+                item.classList.remove('on-reply');
             });
-            el.closest('.simple-single-comment').classList.add('on-reply')
+            button.closest('.simple-single-comment')?.classList.add('on-reply');
+            document.querySelector('#comment-form [name="message"]')?.focus();
         });
-    })
+    });
 });

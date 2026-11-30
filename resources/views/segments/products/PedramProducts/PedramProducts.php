@@ -5,84 +5,50 @@ namespace Resources\Views\Segments;
 use App\Models\Category;
 use App\Models\Part;
 use App\Models\Setting;
+use App\Support\PartSetting;
 use Illuminate\Support\Facades\File;
 
 class PedramProducts
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_title';
-        $setting->value = 'My products';
-        $setting->type = 'TEXT';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part .' title';
-        $setting->save();
-
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_color_bg';
-        $setting->value = gfx()['primary'];
-        $setting->data = json_encode(['name' => 'pedi-bg-color']);
-        $setting->type = 'COLOR';
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' background color';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_color_text';
-        $setting->value = '#ffffff';
-        $setting->data = json_encode(['name' => 'pedi-text-color']);
-        $setting->type = 'COLOR';
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' text color';
-        $setting->save();
-
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_category';
-        $setting->value = Category::first()->id;
-        $setting->type = 'CATEGORY';
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' category';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'1_png';
-        $setting->value = null;
-        $setting->type = 'FILE';
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part.' Image';
-        $setting->save();
-
-        File::copy(__DIR__.'/../../default-assets/coin-left.png',public_path('upload/images/').$part->area_name . '.' . $part->part.'1.png');
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'2_png';
-        $setting->value = null;
-        $setting->type = 'FILE';
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part.' Image';
-        $setting->save();
-
-        File::copy(__DIR__.'/../../default-assets/gold-right.png',public_path('upload/images/').$part->area_name . '.' . $part->part.'2.png');
+        PartSetting::add($part, 'title', 'TEXT', 'My products', __('Title'), 12);
+        PartSetting::add($part, 'color_bg', 'COLOR', gfx()['primary'] ?? null, __('Background color'), 4, ['name' => 'pedi-bg-color']);
+        PartSetting::add($part, 'color_text', 'COLOR', getGrayscaleTextColor(gfx()['primary'] ?? null) ?? '#ffffff', __('Text color'), 4, ['name' => 'pedi-text-color']);
+        PartSetting::add($part, 'category', 'CATEGORY', Category::first()?->id, __('Category'), 4);
+        foreach (['1' => 'coin-left.png', '2' => 'gold-right.png'] as $index => $asset) {
+            self::addImage($part, $index, $asset);
+        }
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_category')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_color_bg')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_color_text')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'1_png')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'2_png')->first()?->delete();
+        foreach (['1', '2'] as $index) {
+            Setting::where('key', $part->area_name . '_' . $part->part . $index . '_png')->first()?->delete();
+        }
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
+    }
+
+    private static function addImage(Part $part, string $index, string $asset): void
+    {
+        $key = $part->area_name . '_' . $part->part . $index . '_png';
+        if (!Setting::where('key', $key)->exists()) {
+            $setting = new Setting();
+            $setting->section = 'theme';
+            $setting->key = $key;
+            $setting->type = 'FILE';
+            $setting->size = 6;
+            $setting->title = $part->area_name . ' › ' . $part->part . ' › ' . __('Image');
+            $setting->save();
+        }
+        $target = public_path('upload/images/') . $part->area_name . '.' . $part->part . $index . '.png';
+        $source = __DIR__ . '/../../default-assets/' . $asset;
+        if (!is_file($target) && is_file($source)) {
+            File::copy($source, $target);
+        }
     }
 }

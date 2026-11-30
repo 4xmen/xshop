@@ -23,7 +23,7 @@
                             <template v-for="(valid,i) in valids">
                                 <div v-if="valid.data.name == part.part">
                                     <img class="img-fluid" :src="imageLink+'/'+valid.segment+'/'+valid.part"
-                                         alt="screeshot">
+                                         :alt="valid.part" loading="lazy">
                                 </div>
                             </template>
                         </div>
@@ -49,16 +49,22 @@
                                 {{segment}}
                             </li>
                         </ul>
+                        <div v-if="hasLegacy" class="form-check form-switch legacy-toggle">
+                            <input class="form-check-input" type="checkbox" :id="'legacy-'+p" v-model="showLegacy">
+                            <label class="form-check-label" :for="'legacy-'+p">Show legacy components</label>
+                        </div>
                     </div>
                     <div class="rw">
                         <template v-for="(valid,i) in valids">
-                          <template v-if="valid.segment == filter || filter == null">
-                              <div v-if="valid.part.toLowerCase().indexOf(q.toLowerCase()) != -1"
-                                   @click="changePart(p,valid.segment,valid.part)"
+                          <template v-if="isVisible(valid, part)">
+                              <div @click="changePart(p,valid.segment,valid.part)"
+                                   @keydown.enter="changePart(p,valid.segment,valid.part)"
+                                   tabindex="0"
                                    :class="``+(valid.data.name == part.part?'selected-part':'can-select')">
                                   <img class="img-fluid mt-2" :src="imageLink+'/'+valid.segment+'/'+valid.part"
-                                       alt="screeshot">
+                                       :alt="valid.part" loading="lazy">
                                   {{ valid.part }} [v{{ valid.data.version }}]
+                                  <span v-if="valid.legacy" class="legacy-badge">legacy</span>
                               </div>
                           </template>
                         </template>
@@ -67,7 +73,7 @@
             </div>
             <input type="hidden" name="parts[]" :value="JSON.stringify(part)" class="form-control">
         </div>
-        <div v-if="parts.length < parseInt(area.max)" class="p-2">
+        <div v-if="partsData.length < parseInt(area.max)" class="p-2">
             <div class="btn btn-primary w-100" @click="addPart">
                 <i class="ri-add-line"></i>
             </div>
@@ -87,6 +93,7 @@ export default {
             activeIndex: null,
             q:'',
             filter: null,
+            showLegacy: false,
         }
     },
     props: {
@@ -119,32 +126,56 @@ export default {
             }
 
             return arr;
+        },
+        hasLegacy() {
+            return this.valids.some(valid => valid.legacy);
+        },
+        defaultValid() {
+            return this.valids.find(valid => !valid.legacy) || this.valids[0];
         }
     },
     methods: {
         setFilter(filter = null){
             this.filter = filter;
         },
+        isVisible(valid, part) {
+            if (this.filter !== null && valid.segment !== this.filter) {
+                return false;
+            }
+            const q = this.q.toLowerCase();
+            if (q !== '' && valid.part.toLowerCase().indexOf(q) === -1) {
+                return false;
+            }
+            return !valid.legacy || this.showLegacy || valid.part === part.part;
+        },
         changePart(p, segment, part) {
             this.partsData[p].segment = segment;
             this.partsData[p].part = part;
         },
         addPart() {
+            const valid = this.defaultValid;
+            if (!valid) {
+                return;
+            }
             this.partsData.push({
                 id: null,
-                segment: this.valids[0].segment,
-                part: this.valids[0].part,
+                segment: valid.segment,
+                part: valid.part,
             });
         },
         rem(i) {
             if (!confirm('Are sure to remove?')) {
                 return;
             }
-            this.removed.push(this.partsData[i].id);
+            if (this.partsData[i].id) {
+                this.removed.push(this.partsData[i].id);
+            }
             this.partsData.splice(i, 1);
+            if (this.activeIndex === i) {
+                this.activeIndex = null;
+            }
         },
         shiftArray(index, offset) {
-            console.log(index, offset);
             if (index < 0 || index >= this.partsData.length) {
                 return "Index out of bounds";
             }
@@ -247,6 +278,23 @@ export default {
 .filter li:hover {
     background-color: var(--color-hover);
     color: var(--color-text);
+}
+
+.legacy-badge {
+    display: inline-block;
+    margin-inline-start: var(--spacing-xs);
+    padding-inline: var(--spacing-xs);
+    border-radius: var(--radius-full);
+    background-color: var(--color-warning-subtle);
+    color: var(--color-warning-text);
+}
+
+.legacy-toggle {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    margin-block-start: var(--spacing-sm);
+    font-size: var(--font-size-xs);
 }
 
 .filter li.active {

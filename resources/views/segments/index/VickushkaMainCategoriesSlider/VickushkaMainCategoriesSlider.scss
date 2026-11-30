@@ -1,52 +1,124 @@
+@use "../../../../sass/foundation" as *;
+
 .VickushkaMainCategoriesSlider {
-    background: var(--vicka-bg-color);
-    // scss
-    padding-bottom: 4rem;
-    .container{
-        position: relative;
-        top: -4rem;
+    background: var(--vicka-bg-color, var(--x-surface));
+
+    .v-tabs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+        gap: var(--x-space-7) var(--x-gap);
+        margin-block: var(--x-space-7);
     }
 
-    .v-main-category{
-        background: var(--xshop-secondary);
-        border-radius: var(--xshop-border-radius);
-        color: var(--xshop-diff2);
-        padding: 1rem 0;
-        margin-bottom: 3rem;
+    .v-main-category {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-3);
+        width: 100%;
+        min-height: var(--x-control-h);
+        padding: 0 var(--x-space-3) var(--x-space-4);
+        border: 2px solid transparent;
+        border-radius: var(--x-radius);
+        background: var(--x-secondary);
+        color: var(--x-on-secondary);
+        font: inherit;
         cursor: pointer;
+        @include transition(transform, box-shadow, border-color);
+        @include focus-ring;
 
-        img{
-            width: 35%;
-            margin: 0 auto -4rem;
-            display: block;
-            background: var(--xshop-primary);
-            border-radius: 50%;
-            color: var(--xshop-diff);
-            padding: 1rem;
-            position: relative;
-            top: -5rem;
+        @include hover {
+            transform: translateY(-2px);
+            box-shadow: var(--x-shadow-md);
+        }
+
+        &[aria-selected="true"] {
+            border-color: var(--x-primary);
+            box-shadow: var(--x-shadow-md);
         }
     }
 
-    #v-cats{
-        .v-item{
+    .v-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 5.5rem;
+        height: 5.5rem;
+        margin-block-start: -2.75rem;
+        padding: var(--x-space-4);
+        border-radius: var(--x-radius-pill);
+        background: var(--x-primary);
+        box-shadow: var(--x-shadow-sm);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    .v-name {
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-medium);
+    }
+
+    .v-item {
+        text-align: center;
+        scroll-margin-block-start: var(--x-header-h);
+
+        &[hidden] {
             display: none;
-            margin: 2rem 0;
-
-            .v-sub-img{
-                width: 175px;
-                height: 175px;
-                object-fit: cover;
-                border-radius: 50%;
-                margin: 1rem 0;
-                border: 1px solid rgba(0, 0, 0, 0.1);
-            }
-        }
-        .v-item:first-child{
-            display: block;
         }
     }
-    h1,h2,h3,h4,h5{
-        font-weight: 200;
+
+    .v-title {
+        margin: 0 0 var(--x-space-2);
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-medium);
+    }
+
+    .v-subtitle {
+        margin: 0 auto var(--x-space-5);
+        max-width: 60ch;
+        color: var(--x-muted);
+    }
+
+    .v-subs {
+        @include reset-list;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--x-gap);
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .v-sub {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-3);
+        color: var(--x-text);
+        text-decoration: none;
+        @include focus-ring;
+
+        @include hover {
+            color: var(--x-primary-ink);
+        }
+    }
+
+    .v-sub-img {
+        width: min(100%, 11rem);
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius-pill);
+    }
+
+    .v-sub-name {
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-medium);
     }
 }

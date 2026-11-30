@@ -1,0 +1,21 @@
+{
+    "name": "SiteFooter",
+    "version": "2.1",
+    "author": "xStack",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https:\/\/xstack.ir",
+    "author_url": "https:\/\/4xmen.ir",
+    "description": "Neutral site footer with logo, about text, link columns, contact details, social links, trust and app badges, newsletter band and copyright bar.",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "columns",
+        "simple",
+        "minimal",
+        "newsletter",
+        "centered",
+        "mega"
+    ]
+}

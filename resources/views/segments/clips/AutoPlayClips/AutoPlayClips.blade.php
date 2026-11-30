@@ -1,18 +1,32 @@
-<section class='AutoPlayClips live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
-        <h1>
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h1>
-        <div class="autoplay-clip-list">
-        @foreach(\App\Models\Clip::where('status',1)->orderByDesc('id')->limit(4)->get() as $clip)
-            <div class="autoplay-clip-item">
-                <a href="{{$clip->webUrl()}}">
-                    <i class="ri-play-circle-line"></i>
-                    <video playsinline fetchpriority="low" preload="none" src="{{$clip->fileUrl()}}" poster="{{$clip->imgUrl()}}" muted ></video>
-                </a>
-{{--                <img src="{{$clip->imgUrl()}}" alt="">--}}
-            </div>
-        @endforeach
+@php
+    $limit = max(1, min(24, (int) partSetting($data, 'limit', 4) ?: 4));
+    $layout = partSetting($data, 'layout', 'preview');
+    $layout = in_array($layout, ['mosaic', 'grid'], true) ? $layout : 'preview';
+    $clips = \App\Models\Clip::where('status', 1)->orderByDesc('id')->limit($limit)->get();
+@endphp
+<x-ui.section :data="$data" :variant="partSetting($data, 'variant', 'default')">
+    <x-ui.heading :title="partSetting($data, 'title')" :action-url="$clips->isNotEmpty() ? clipsUrl() : null"/>
+    @if($clips->isEmpty())
+        <x-ui.empty icon="ri-film-line" :message="__('No clips yet')"/>
+    @else
+        <div class="autoplay-clip-list autoplay-clip-list--{{ $layout }}">
+            @foreach($clips as $clip)
+                <article class="autoplay-clip-item">
+                    <div class="autoplay-clip-media">
+                        @if($layout === 'preview' && filled($clip->fileUrl()))
+                            <video src="{{ $clip->fileUrl() }}" poster="{{ $clip->imgUrl() }}"
+                                   preload="metadata" playsinline muted loop disablepictureinpicture
+                                   aria-hidden="true" tabindex="-1"></video>
+                        @else
+                            <x-ui.image :src="$clip->imgUrl()" alt="" width="640" height="360"/>
+                        @endif
+                        <i class="ri-play-circle-line autoplay-clip-play" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="autoplay-clip-title">
+                        <a href="{{ $clip->webUrl() }}">{{ $clip->title }}</a>
+                    </h3>
+                </article>
+            @endforeach
         </div>
-    </div>
-</section>
+    @endif
+</x-ui.section>

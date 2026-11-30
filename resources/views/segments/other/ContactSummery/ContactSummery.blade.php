@@ -1,46 +1,61 @@
-<section class="ContactSummery live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
-        <div class="row pt-4">
-            <div class="col-md-6">
-                <img src="{{asset('upload/images/'.$data->area_name.'.'.$data->part.'.jpg')}}" class="img-fluid"
-                     alt="{{getSetting($data->area_name.'_'.$data->part.'_title')}}">
+@php
+    $imagePath = 'upload/images/' . $data->area_name . '.' . $data->part . '.jpg';
+    $image = file_exists(public_path($imagePath)) ? asset($imagePath) : null;
+    $title = partSetting($data, 'title');
+    $subtitle = partSetting($data, 'subtitle');
+    $address = partSetting($data, 'address');
+    $addressLink = partSetting($data, 'address_link');
+    $btn = partSetting($data, 'btn');
+    $link = partSetting($data, 'link');
+    $tel = getSetting('tel');
+    $email = getSetting('email');
+@endphp
+<x-ui.section :data="$data" :variant="partSetting($data, 'variant', 'default')">
+    <div @class(['contact-summery-intro', 'x-grid x-grid--split' => $image])>
+        @if($image)
+            <div class="x-media contact-summery-media">
+                <x-ui.image :src="$image" :alt="$title" width="1200" height="800"/>
             </div>
-            <div class="col-md-6 d-flex align-items-center justify-content-center">
-                <div>
-                    <h1>
-                        {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-                    </h1>
-                    {!!  getSetting($data->area_name.'_'.$data->part.'_subtitle') !!}
-                </div>
-            </div>
-            <div class="col-12 summery-detail">
-                <h2 class="pt-4">
-                    {{__("Contact us")}}
-                </h2>
-                <ul>
-                    <li>
-                        <a href="{{getSetting($data->area_name.'_'.$data->part.'_address_link')}}">
-                            <i class="ri-map-pin-line float-start"></i>
-                            {{getSetting($data->area_name.'_'.$data->part.'_address')}}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="tel:{{getSetting('tel')}}" dir="ltr">
-                            <i class="ri-phone-line float-start"></i>
-                            {{getSetting('tel')}}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="mailto:{{getSetting('email')}}" dir="ltr">
-                            <i class="ri-mail-line float-start"></i>
-                           {{getSetting('email')}}
-                        </a>
-                    </li>
-                </ul>
-                <a href="{{getSetting($data->area_name.'_'.$data->part.'_link')}}" class="btn btn-primary">
-                    {{getSetting($data->area_name.'_'.$data->part.'_btn')}}
-                </a>
-            </div>
+        @endif
+        <div class="contact-summery-text">
+            @if(filled($title))
+                <h2 class="x-title">{{ $title }}</h2>
+            @endif
+            @if(filled($subtitle))
+                <div class="x-prose">{!! $subtitle !!}</div>
+            @endif
         </div>
     </div>
-</section>
+    <div class="summery-detail">
+        <h3 class="x-title x-title--sm">{{ __('Contact us') }}</h3>
+        <ul class="contact-summery-list">
+            @if(filled($address))
+                <li>
+                    <span class="x-icon" aria-hidden="true"><i class="ri-map-pin-line"></i></span>
+                    @if(filled($addressLink))
+                        <a href="{{ $addressLink }}">{{ $address }}</a>
+                    @else
+                        <span>{{ $address }}</span>
+                    @endif
+                </li>
+            @endif
+            @if(filled($tel))
+                <li>
+                    <span class="x-icon" aria-hidden="true"><i class="ri-phone-line"></i></span>
+                    <a href="tel:{{ $tel }}" dir="ltr">{{ $tel }}</a>
+                </li>
+            @endif
+            @if(filled($email))
+                <li>
+                    <span class="x-icon" aria-hidden="true"><i class="ri-mail-line"></i></span>
+                    <a href="mailto:{{ $email }}" dir="ltr">{{ $email }}</a>
+                </li>
+            @endif
+        </ul>
+        @if(filled($btn))
+            <x-ui.button :href="filled($link) ? $link : '/'" class="contact-summery-btn" icon-end="ri-arrow-left-line x-flip-ltr">
+                {{ $btn }}
+            </x-ui.button>
+        @endif
+    </div>
+</x-ui.section>

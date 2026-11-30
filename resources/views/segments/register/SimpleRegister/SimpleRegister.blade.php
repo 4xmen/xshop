@@ -1,23 +1,25 @@
-<section class='SimpleRegister live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
-        <form action="/blah" method="post" class="safe-form" id="email-register">
+@php
+    $titleTag = pageHeading();
+@endphp
+<x-ui.section :data="$data" class="content" spacing="tight">
+    <div class="register-shell">
+        <form action="/blah" method="post" class="safe-form register-card" id="email-register">
             @csrf
             @include('components.err')
             <input type="hidden" class="safe-url" data-url="{{route('client.sign-up-now')}}">
-            <h5 class="text-center">
-                {{__("Register or Reset password")}}
-            </h5>
-            <div class="form-group my-2">
-                <label for="email">
-                    {{__("Email")}}
-                </label>
-                <input type="email" id="email" required name="email" value="{{old('email')}}" placeholder="{{__("Email")}}" class="form-control">
-            </div>
-
-            <button class="btn btn-secondary w-100">
+            <span class="register-icon" aria-hidden="true">
                 <i class="ri-user-add-line"></i>
-                {{__("Sign-up")}}
+            </span>
+            <{{ $titleTag }} class="register-title">{{ __('Register or Reset password') }}</{{ $titleTag }}>
+            <div class="register-field">
+                <label for="email" class="form-label">{{ __('Email') }}</label>
+                <input type="email" id="email" required name="email" value="{{old('email')}}"
+                       placeholder="{{ __('Email') }}" autocomplete="email" class="form-control">
+            </div>
+            <button type="submit" class="x-btn x-btn--secondary x-btn--block">
+                <i class="ri-user-add-line" aria-hidden="true"></i>
+                {{ __('Sign-up') }}
             </button>
         </form>
     </div>
-</section>
+</x-ui.section>

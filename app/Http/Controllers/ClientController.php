@@ -574,7 +574,7 @@ class ClientController extends Controller
         $area = 'compare';
         $title = __("Compare products");
         $subtitle = '';
-        $ids = json_decode(\Cookie::get('compares'), true);
+        $ids = json_decode(\Cookie::get('compares') ?? '[]', true) ?: [];
         $products = Product::whereIn('id', $ids)->where('status', 1)->get();
         return view('client.default-list', compact('area', 'products', 'title', 'subtitle'));
     }

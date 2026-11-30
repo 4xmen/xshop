@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<defs>
+<radialGradient id="bg" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#f7f8f8"/><stop offset="1" stop-color="#dfe3e3"/></radialGradient>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f52"/><stop offset="1" stop-color="#1c1e20"/></linearGradient>
+<linearGradient id="cupL" x1="0" x2="1"><stop offset="0" stop-color="#121314"/><stop offset=".45" stop-color="#3d4245"/><stop offset="1" stop-color="#1b1d1f"/></linearGradient>
+<linearGradient id="cupR" x1="0" x2="1"><stop offset="0" stop-color="#1b1d1f"/><stop offset=".55" stop-color="#3d4245"/><stop offset="1" stop-color="#121314"/></linearGradient>
+<linearGradient id="pad" x1="0" x2="1"><stop offset="0" stop-color="#027173"/><stop offset=".5" stop-color="#0bb8bb"/><stop offset="1" stop-color="#025f61"/></linearGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1200" height="1200" fill="url(#bg)"/>
+<circle cx="600" cy="560" r="330" fill="#03b2b5" opacity=".08"/>
+<ellipse cx="600" cy="960" rx="330" ry="40" fill="#1c1c1e" opacity=".22" filter="url(#soft)"/>
+<path d="M372 690 C372 300 828 300 828 690" fill="none" stroke="url(#band)" stroke-width="54" stroke-linecap="round"/>
+<path d="M410 640 C410 380 790 380 790 640" fill="none" stroke="#0aa9ac" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+<rect x="352" y="640" width="40" height="90" rx="14" fill="#2b2f31"/>
+<rect x="808" y="640" width="40" height="90" rx="14" fill="#2b2f31"/>
+<rect x="290" y="700" width="150" height="250" rx="64" fill="url(#cupL)"/>
+<rect x="760" y="700" width="150" height="250" rx="64" fill="url(#cupR)"/>
+<rect x="420" y="722" width="46" height="206" rx="23" fill="url(#pad)"/>
+<rect x="734" y="722" width="46" height="206" rx="23" fill="url(#pad)"/>
+<rect x="312" y="736" width="12" height="160" rx="6" fill="#ffffff" opacity=".22"/>
+<rect x="878" y="736" width="12" height="160" rx="6" fill="#ffffff" opacity=".14"/>
+</svg>

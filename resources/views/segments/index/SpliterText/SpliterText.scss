@@ -1,17 +1,27 @@
-.SpliterText {
-    // scss
-    padding: 1rem;
-    background: var(--xshop-background);
-    width: 700px;
-    max-width: 95%;
-    margin: -3.5rem auto;
-    height: 7rem;
-    border-radius: var(--xshop-border-radius);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    position: relative;
-    z-index: 7;
+@use "../../../../sass/foundation" as *;
 
+.SpliterText {
+    z-index: 7;
+    width: min(43.75rem, 100% - 2 * var(--x-space-4));
+    margin: -3.5rem auto;
+
+    .spliter-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-block-size: 7rem;
+        padding: var(--x-space-4) var(--x-space-5);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--x-bg);
+        box-shadow: var(--x-shadow-sm);
+
+        > :last-child {
+            margin-block-end: 0;
+        }
+    }
 }
-.SpliterText + section{
-    padding-top: 5rem;
+
+.SpliterText + section {
+    padding-block-start: max(5rem, calc(var(--x-section-y) + 3.5rem));
 }

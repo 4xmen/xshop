@@ -1,18 +1,21 @@
-<section class="AutoPlayAttachment live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
-    <div class="{{gfx()['container']}}">
-        <h1>
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h1>
+@php
+    $clipGroup = $group ?? \App\Models\Group::first();
+    $clips = $clipGroup ? $clipGroup->attachs()->where('ext', 'mp4')->get() : collect();
+@endphp
+<x-ui.section :data="$data">
+    <x-ui.heading :title="getSetting($data->area_name . '_' . $data->part . '_title')"/>
+    @if($clips->isEmpty())
+        <x-ui.empty icon="ri-video-line"/>
+    @else
         <div class="autoplay-clip-list">
-            @php($group = \App\Models\Group::first())
-            @foreach($group->attachs()->where('ext','mp4')->get() as $clip)
+            @foreach($clips as $clip)
                 <div class="autoplay-clip-item-group">
-                    <a href="{{$clip->url()}}">
-                        <i class="ri-play-circle-line"></i>
-                        <video preload="none" src="{{$clip->url()}}" poster="{{$group->bgUrl()}}" muted ></video>
+                    <a href="{{ $clip->url() }}" aria-label="{{ $clip->title ?: __('Clips') }}">
+                        <video preload="none" src="{{ $clip->url() }}" poster="{{ $clipGroup->bgUrl() }}" muted playsinline></video>
+                        <i class="ri-play-circle-line" aria-hidden="true"></i>
                     </a>
                 </div>
             @endforeach
         </div>
-    </div>
-</section>
+    @endif
+</x-ui.section>

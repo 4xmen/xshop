@@ -1,104 +1,348 @@
-#ProductAria {
-    padding: 1rem 0;
+@use "../../../../sass/foundation" as *;
 
+.ProductAria {
+    .aria-breadcrumb {
+        flex-wrap: wrap;
+        margin-block-end: var(--x-space-4);
+        font-size: var(--x-fs-sm);
+        overflow-wrap: anywhere;
 
-    #aria-product-detail{
-        position: relative;
-        overflow: hidden;
+        a {
+            color: var(--x-muted);
+            text-decoration: none;
+            @include focus-ring;
 
-        .description{
-            border: solid 2px var(--xshop-primary);
-            border-top: 0;
-            border-bottom: 0;
-        }
-        h1{
-            font-size: 32px;
-            font-weight: 200;
-        }
-
-        #price{
-            color: var(--xshop-primary);
-            font-weight: 800;
-            font-size: 27px;
-            margin-bottom: 2rem;
-        }
-
-        #price-old{
-            text-decoration: line-through red;
-            font-size: 27px;
-            color: gray;
-            font-weight: 200;
-        }
-
-        .fav-btn, .compare-btn {
-            position: absolute;
-            inset-inline-end: 3%;
-            top: 3%;
-            width: 40px;
-            height: 40px;
-            background: #ffffff55;
-            font-size: 25px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: var(--xshop-border-radius);
-            z-index: 4;
-            cursor: pointer;
-            transition: .4s;
-
-            &:hover {
-                background: var(--xshop-primary);
-                color: var(--xshop-diff);
+            @include hover {
+                color: var(--x-primary-ink);
             }
         }
-        .fav-btn {
-            top: calc(3% + 50px);
+    }
 
+    .aria-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-5);
+        align-items: start;
 
+        @include cq-up(lg) {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: var(--x-space-6);
+        }
+
+        &--stacked {
+            @include cq-up(lg) {
+                grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            }
         }
     }
-    p{
-        text-align: justify;
-        color: gray;
-        line-height: 2em;
+
+    .aria-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
+        min-width: 0;
     }
 
+    .aria-preview {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--x-radius-lg);
+        background: var(--x-surface-2);
+        aspect-ratio: 1 / 1;
 
-    #aria-main-img{
-        img{
-            height: 50vh;
-            object-fit: cover;
+        img {
+            @include cover;
+        }
+    }
+
+    .aria-preview__link {
+        display: block;
+        height: 100%;
+        cursor: zoom-in;
+        @include focus-ring;
+    }
+
+    .aria-thumbs {
+        min-width: 0;
+    }
+
+    .aria-thumb {
+        display: block;
+        overflow: hidden;
+        border: 2px solid transparent;
+        border-radius: var(--x-radius);
+        aspect-ratio: 1 / 1;
+        @include transition(border-color);
+        @include focus-ring;
+
+        img {
+            @include cover;
+        }
+
+        &[aria-current="true"] {
+            border-color: var(--x-primary);
+        }
+
+        @include hover {
+            border-color: var(--x-border-strong);
+        }
+    }
+
+    .aria-mosaic {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--x-space-2);
+    }
+
+    .aria-mosaic__item {
+        display: block;
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        aspect-ratio: 1 / 1;
+        background: var(--x-surface-2);
+        cursor: zoom-in;
+        @include focus-ring;
+
+        img {
+            @include cover;
+            @include transition(transform);
+        }
+
+        &:nth-child(3n + 1) {
+            grid-column: 1 / -1;
+            aspect-ratio: 16 / 10;
+        }
+
+        @include hover {
+            img {
+                transform: scale(1.03);
+            }
+        }
+    }
+
+    .aria-detail {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        min-width: 0;
+    }
+
+    .aria-detail__head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--x-space-3);
+    }
+
+    .aria-title {
+        margin: 0;
+        color: var(--x-text);
+        font-size: var(--x-fs-2xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        overflow-wrap: anywhere;
+    }
+
+    .aria-actions {
+        display: flex;
+        flex-shrink: 0;
+        gap: var(--x-space-2);
+    }
+
+    .fav-btn[data-is-fav="1"] {
+        color: var(--x-danger);
+    }
+
+    .aria-price {
+        font-size: var(--x-fs-xl);
+
+        .aria-price__now {
+            color: var(--x-primary-ink);
+            font-weight: var(--x-fw-black);
+        }
+
+        .x-price__old {
+            font-size: var(--x-fs-base);
+            text-decoration-color: var(--x-danger);
+        }
+    }
+
+    .aria-excerpt {
+        padding-inline-start: var(--x-space-4);
+        border-inline-start: 3px solid var(--x-primary);
+
+        p {
+            margin: 0;
+            color: var(--x-muted);
+            line-height: var(--x-lh-base);
+        }
+    }
+
+    .aria-buy {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+
+        .x-btn {
             width: 100%;
-            border-radius: var(--xshop-border-radius);
+
+            @include cq-up(sm) {
+                width: auto;
+                align-self: flex-start;
+            }
         }
     }
 
-    #aria-img-slider{
-        margin-top: 5px;
-        img{
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-radius: var(--xshop-border-radius);
-        }
-
+    .aria-data {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
+        margin: 0;
+        padding-block-start: var(--x-space-4);
+        border-block-start: 1px solid var(--x-border);
+        font-size: var(--x-fs-sm);
     }
 
-    .aria-product-data{
-        padding: 5px;
+    .aria-product-data {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--x-space-1) var(--x-space-2);
+
+        dt {
+            color: var(--x-muted);
+            font-weight: var(--x-fw-medium);
+
+            &::after {
+                content: ":";
+            }
+        }
+
+        dd {
+            margin: 0;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        a:not(.tag) {
+            color: var(--x-primary-ink);
+            text-decoration: none;
+
+            @include hover {
+                text-decoration: underline;
+            }
+        }
     }
 
-    .aria-product-list{
-        padding: 5px;
-        img{
-            height: 20vh;
-            width: 100%;
-            object-fit: cover;
-            border-radius: var(--xshop-border-radius);
+    .aria-details {
+        margin-block-start: var(--x-space-6);
+    }
+
+    .accordion {
+        --bs-accordion-bg: var(--x-surface);
+        --bs-accordion-color: var(--x-text);
+        --bs-accordion-border-color: var(--x-border);
+        --bs-accordion-border-radius: var(--x-radius);
+        --bs-accordion-inner-border-radius: var(--x-radius);
+        --bs-accordion-btn-color: var(--x-text);
+        --bs-accordion-btn-bg: var(--x-surface);
+        --bs-accordion-active-color: var(--x-primary-ink);
+        --bs-accordion-active-bg: var(--x-primary-soft);
+        --bs-accordion-btn-focus-box-shadow: 0 0 0 2px var(--x-focus);
+    }
+
+    .accordion-button {
+        min-height: var(--x-control-h);
+        font-weight: var(--x-fw-bold);
+    }
+
+    .aria-tabs {
+        display: flex;
+        gap: var(--x-space-1);
+        overflow-x: auto;
+        margin-block-end: var(--x-space-4);
+        padding: var(--x-space-1);
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        scrollbar-width: thin;
+    }
+
+    .aria-tab {
+        flex: 0 0 auto;
+        min-height: var(--x-control-h-sm);
+        padding-inline: var(--x-space-4);
+        border: 0;
+        border-radius: var(--x-radius-sm);
+        background: transparent;
+        color: var(--x-muted);
+        font-weight: var(--x-fw-medium);
+        white-space: nowrap;
+        cursor: pointer;
+        @include transition(background-color, color);
+        @include focus-ring;
+
+        @include hover {
+            color: var(--x-text);
         }
-        h5{
-            text-align: center;
-            padding: .5rem 0;
+
+        &[aria-selected="true"] {
+            background: var(--x-surface);
+            color: var(--x-primary-ink);
+            box-shadow: var(--x-shadow-sm);
         }
+    }
+
+    .aria-details--stacked {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-6);
+
+        .x-title {
+            margin-block-end: var(--x-space-3);
+        }
+    }
+
+    .aria-panel:focus-visible {
+        outline: 2px solid var(--x-focus);
+        outline-offset: 4px;
+    }
+
+    .aria-prose {
+        text-align: start;
+    }
+
+    .aria-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .aria-meta {
+        --bs-table-bg: transparent;
+        --bs-table-color: var(--x-text);
+        --bs-table-striped-color: var(--x-text);
+        --bs-table-striped-bg: var(--x-surface-2);
+        --bs-table-border-color: var(--x-border);
+        margin: 0;
+        min-width: 18rem;
+
+        i {
+            margin-inline-end: var(--x-space-2);
+            color: var(--x-subtle);
+        }
+    }
+
+    .aria-rate {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+
+        hr {
+            margin: 0;
+            border-color: var(--x-border);
+        }
+    }
+
+    .aria-related {
+        margin-block-start: var(--x-space-7);
     }
 }

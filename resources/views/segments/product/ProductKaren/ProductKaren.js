@@ -1,118 +1,58 @@
-
-
 import GLightbox from 'glightbox';
-import {tns} from "tiny-slider/src/tiny-slider";
 
-var karenImgSlider, karenRelativeSlider;
-document.addEventListener('DOMContentLoaded',function () {
+const selectTab = (tabs, tab, focus = false) => {
+    tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+        item.tabIndex = active ? 0 : -1;
+        const panel = document.getElementById(item.dataset.target);
+        if (panel) {
+            panel.hidden = !active;
+            panel.classList.toggle('active', active);
+        }
+    });
+    if (focus) {
+        tab.focus();
+    }
+};
 
+document.addEventListener('DOMContentLoaded', () => {
+    if (document.querySelector('.ProductKaren .glightbox')) {
         GLightbox({
-            selector: '.glightbox',
+            selector: '.ProductKaren .glightbox',
             loop: false,
             zoomable: true,
         });
+    }
 
-    if (document.querySelector('#karen-img-slider') != null){
-    try {
+    document.querySelectorAll('.ProductKaren').forEach((root) => {
+        const main = root.querySelector('#karen-main-img');
+        const mainImg = main?.querySelector('img');
 
-        const el = document.querySelector('#rel-products');
-        karenImgSlider = tns({
-            container: '#karen-img-slider',
-            items: 3,
-            autoplay: true,
-            autoplayButton: false,
-            // nextButton: false,
-            controls: false,
-            autoplayHoverPause: false,
-            mouseDrag: true,
-            gutter: 5,
-            slideBy: 1,
-            autoplayTimeout: 5000,
-            // speed:10000,
-        });
-        karenRelativeSlider = tns({
-            container: '#rel-products',
-            items: 3,
-            autoplay: true,
-            autoplayButton: false,
-            // nextButton: false,
-            controls: false,
-            autoplayHoverPause: false,
-            mouseDrag: true,
-            gutter: 5,
-            slideBy: 1,
-            autoplayTimeout: 5000,
-            responsive:{
-                560:{
-                    items: 1,
-                },
-                768:{
-                    items: 2,
-                },
-                1000:{
-                    items: 4,
-                },
-                1400:{
-                    items: 5,
-                },
-
+        root.querySelector('.karen-thumbs')?.addEventListener('click', (e) => {
+            const thumb = e.target.closest('.karen-thumb');
+            if (!thumb || !main) {
+                return;
             }
-            // speed:10000,
-        });
-        el.addEventListener('mouseenter', () => {
-            karenRelativeSlider.pause();
-        });
-
-        el.addEventListener('mouseleave', () => {
-            karenRelativeSlider.play();
-        });
-    } catch {
-    }
-
-
-
-    document.querySelectorAll('#karen-img-slider a')?.forEach(function (el) {
-        el.addEventListener('click',function (e) {
             e.preventDefault();
-            document.querySelector('#karen-main-img').setAttribute('href',el.getAttribute('href'));
-            document.querySelector('#karen-main-img img').setAttribute('src',el.querySelector('img').getAttribute('src'));
-        })
-    });
+            main.setAttribute('href', thumb.dataset.full || thumb.getAttribute('href'));
+            mainImg?.setAttribute('src', thumb.getAttribute('href'));
+            root.querySelectorAll('.karen-thumb[aria-current]').forEach((item) => item.removeAttribute('aria-current'));
+            thumb.setAttribute('aria-current', 'true');
+        });
 
-
-    // tabs
-    const tabs = document.querySelectorAll('.navtab');
-    const contents = document.querySelectorAll('.tab-content');
-    const underline = document.querySelector('.underline');
-
-    function updateUnderline() {
-        try {
-            const activeTab = document.querySelector('.navtab.active');
-            underline.style.width = `${activeTab.offsetWidth}px`;
-            underline.style.left = `${activeTab.offsetLeft}px`;
-        } catch {
-        }
-
-    }
-
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            tabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            const target = tab.getAttribute('data-target');
-            contents.forEach(content => {
-                if (content.id === target) {
-                    content.classList.add('active');
-                } else {
-                    content.classList.remove('active');
+        const tabs = [...root.querySelectorAll('.navtabs .navtab')];
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => selectTab(tabs, tab));
+            tab.addEventListener('keydown', (e) => {
+                const rtl = getComputedStyle(tab).direction === 'rtl';
+                const step = {ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1}[e.key];
+                if (step !== undefined) {
+                    e.preventDefault();
+                    selectTab(tabs, tabs[(index + step + tabs.length) % tabs.length], true);
                 }
             });
-            updateUnderline();
         });
     });
-
-    window.addEventListener('resize', updateUnderline);
-    updateUnderline();
-    }
-
 });

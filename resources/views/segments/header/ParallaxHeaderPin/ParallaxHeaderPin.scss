@@ -1,38 +1,76 @@
-.ParallaxHeaderPin {
-    background-size: cover;
-    background-attachment: fixed;
-    height: 270px;
-    color: var(--xshop-diff);
-    padding-top: 3rem;
+@use "../../../../sass/foundation" as *;
 
-    h2{
-        opacity: .4;
-        margin-bottom: 3rem;
-        max-height: 2.1em;
-        overflow: hidden;
+.ParallaxHeaderPin {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 16.875rem;
+    padding-block-start: var(--x-space-7);
+    overflow: hidden;
+    background-color: var(--x-primary);
+    background-position: center;
+    background-size: cover;
+    color: var(--x-on-overlay);
+
+    @include up(lg) {
+        background-attachment: fixed;
     }
 
-    .fake-container{
-        background: var(--xshop-background);
-        border-radius: var(--xshop-border-radius);
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
-        height: 100px;
+    &::before {
+        content: "";
+        @include overlay(45%);
+    }
+
+    &__inner {
         position: relative;
-        &:after{
+        width: 100%;
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
+        min-width: 0;
+        margin-block-end: var(--x-space-6);
+    }
+
+    &__title {
+        margin: 0;
+        color: inherit;
+        font-size: var(--x-fs-3xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        overflow-wrap: anywhere;
+    }
+
+    &__subtitle {
+        margin: 0;
+        color: inherit;
+        font-size: var(--x-fs-lg);
+        opacity: 0.8;
+        @include line-clamp(2);
+    }
+
+    &__pin {
+        position: relative;
+        height: var(--x-space-8);
+        border-start-start-radius: var(--x-radius);
+        border-start-end-radius: var(--x-radius);
+        background: var(--x-bg);
+
+        &::after {
+            content: "";
             position: absolute;
-            left: 0;
-            right: 0;
-            content: ' ';
+            inset-inline: 0;
+            inset-block-end: -5px;
             height: 10px;
-            bottom: -5px;
-            background: var(--xshop-background);
+            background: var(--x-bg);
         }
     }
 
-    + .content{
-        margin-top: -3rem;
+    + .content {
         position: relative;
         z-index: 11;
+        margin-block-start: calc(var(--x-space-7) * -1);
     }
 }

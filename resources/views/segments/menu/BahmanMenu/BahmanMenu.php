@@ -4,26 +4,28 @@ namespace Resources\Views\Segments;
 
 use App\Models\Menu;
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class BahmanMenu
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_menu';
-        $setting->value = Menu::first()->id;
-        $setting->type = 'MENU';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part .' menu';
-        $setting->save();
+        if ($part === null) {
+            return;
+        }
+        PartSetting::add($part, 'menu', 'MENU', Menu::first()?->id, __('Menu'), 6);
+        PartSetting::select($part, 'variant', [
+            'bar' => __('Bar'),
+            'sticky' => __('Sticky bar'),
+            'floating' => __('Floating bar'),
+        ], 'bar', __('Style'), 6);
     }
-    public static function onRemove(Part $part = null)
-    {
 
+    public static function onRemove(?Part $part = null)
+    {
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

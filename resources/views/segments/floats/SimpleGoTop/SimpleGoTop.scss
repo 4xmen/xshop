@@ -1,24 +1,54 @@
-#SimpleGoTop {
+@use "../../../../sass/foundation" as *;
+
+.SimpleGoTop {
     position: fixed;
-    bottom: 1rem;
-    inset-inline-start: -100px;
-    z-index: 999;
-    background: var(--xshop-primary);
-    width: 50px;
-    border-radius: var(--xshop-border-radius);
-    text-align: center;
-    opacity: .5;
-    transition: 400ms;
-    i{
-        color: var(--xshop-diff);
-        font-size: 35px;
+    z-index: var(--x-z-fixed);
+    inset-inline-end: var(--x-space-4);
+    inset-block-end: calc(var(--x-space-4) + var(--x-float-offset, 0px));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--x-radius);
+    background: var(--x-primary);
+    box-shadow: var(--x-shadow-md);
+    color: var(--x-on-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(var(--x-space-3));
+    transition:
+        opacity var(--x-duration) var(--x-ease),
+        transform var(--x-duration) var(--x-ease),
+        background-color var(--x-duration) var(--x-ease),
+        visibility 0s linear var(--x-duration);
+    @include focus-ring;
+
+    @include reduced-motion {
+        transform: none;
+        transition: none;
     }
 
-    &:hover{
+    @include hover {
+        background: var(--x-primary-strong);
+    }
+
+    &.show {
+        visibility: visible;
         opacity: 1;
-    }
+        transform: none;
+        transition:
+            opacity var(--x-duration) var(--x-ease),
+            transform var(--x-duration) var(--x-ease),
+            background-color var(--x-duration) var(--x-ease),
+            visibility 0s;
 
-    &.show{
-        inset-inline-start: 1rem;
+        @include reduced-motion {
+            transition: none;
+        }
     }
 }

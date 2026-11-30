@@ -5,37 +5,32 @@ namespace Resources\Views\Segments;
 use App\Models\Category;
 use App\Models\Part;
 use App\Models\Setting;
+use App\Support\PartSetting;
 
 class FavProductWithMeta
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_title';
-        $setting->value = "Fav product";
-        $setting->type = 'TEXT';
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part;
-        $setting->save();
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part;
-        $setting->value = Category::first()->id;
-        $setting->type = 'CATEGORY';
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part;
-        $setting->save();
-
+        PartSetting::add($part, 'title', 'TEXT', 'Fav product', __('Title'), 6);
+        $key = $part->area_name . '_' . $part->part;
+        if (!Setting::where('key', $key)->exists()) {
+            $setting = new Setting();
+            $setting->section = 'theme';
+            $setting->key = $key;
+            $setting->value = Category::first()?->id;
+            $setting->type = 'CATEGORY';
+            $setting->size = 6;
+            $setting->title = __('Category');
+            $setting->save();
+        }
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-
-
-        Setting::where('key',$part->area_name . '_' . $part->part)->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
+        Setting::where('key', $part->area_name . '_' . $part->part)->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

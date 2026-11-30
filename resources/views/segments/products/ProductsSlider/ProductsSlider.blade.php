@@ -1,15 +1,4 @@
-<section class='ProductsSlider live-setting' data-live='{{$data->area_name.'_'.$data->part}}' >
-    <div class="{{gfx()['container']}}">
-        <h1>
-            {{getSetting($part->area_name . '_' . $part->part.'_title')}}
-        </h1>
-
-        <div class="products-slider">
-            @foreach(getProductsQueryBySetting($part->area_name . '_' . $part->part.'_query') as $product)
-                <div class="slider-content">
-                    @include(\App\Models\Area::where('name','product-grid')->first()->defPart(),compact('product'))
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+@php
+    $legacyQuery = array_pad(explode(',', (string) (partSetting($data, 'query') ?: '0,id,DESC')), 3, null);
+@endphp
+@include('segments.products.ProductShelf.ProductShelf', ['data' => $data, 'preset' => ['layout' => 'slider', 'source' => (int) $legacyQuery[0] > 0 ? 'category' : 'latest', 'category' => (int) $legacyQuery[0], 'order' => $legacyQuery[1] ?: 'id', 'dir' => $legacyQuery[2] ?: 'DESC', 'limit' => partSetting($data, 'limit', 10), 'autoplay' => partSetting($data, 'autoplay', true), 'variant' => partSetting($data, 'variant', 'surface'), 'title' => partSetting($data, 'title')]])

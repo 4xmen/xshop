@@ -1,16 +1,49 @@
-#CounterGrid {
-    padding: 4rem;
-    background: var(--xshop-secondary);
-    color: var(--xshop-diff);
+@use "../../../../sass/foundation" as *;
+
+.CounterGrid {
     text-align: center;
-    i{
-        font-size: 128px;
-        display: block;
-        margin: .5rem auto;
-        -webkit-text-stroke: 6px  var(--xshop-secondary);
+
+    .counter-list {
+        @include reset-list;
+
+        @include cq-up(sm) {
+            --x-cols: 2;
+        }
+        @include cq-up(lg) {
+            --x-cols: 4;
+        }
     }
 
-    .grid-counter{
-        font-size: 35px;
+    .counter-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-2);
+    }
+
+    .counter-icon {
+        font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+        line-height: 1;
+    }
+
+    .counter-title {
+        margin: 0;
+        color: inherit;
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-bold);
+    }
+
+    .counter-number {
+        margin: 0;
+        font-size: var(--x-fs-3xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .grid-counter {
+        display: inline-block;
+        direction: ltr;
+        unicode-bidi: isolate;
     }
 }

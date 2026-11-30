@@ -1,0 +1,21 @@
+{
+    "name": "PostShelf",
+    "version": "2.1",
+    "author": "xshop",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Blog posts from all posts or one group as a grid, featured post with list, two-column list, slider, magazine or compact news columns",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "grid",
+        "featured",
+        "list",
+        "slider",
+        "magazine",
+        "compact"
+    ]
+}

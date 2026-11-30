@@ -3,31 +3,38 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 use Illuminate\Support\Facades\File;
 
 class HodHeader
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
+        if ($part === null) {
+            return;
+        }
+        PartSetting::add(
+            $part,
+            'png',
+            'FILE',
+            'url("' . asset('upload/images/' . $part->area_name . '.' . $part->part . '.png') . '")',
+            __('Pattern image'),
+            12,
+            ['name' => 'hod-img']
+        );
 
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_png';
-        $setting->value = 'url("'.asset('upload/images/'.$part->area_name . '.' . $part->part.'.png').'")';
-        $setting->type = 'FILE';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part.' pattern image';
-        $setting->data = json_encode(['name' => 'hod-img']);
-        $setting->save();
-
-        File::copy(__DIR__.'/../../default-assets/hodhod.png',public_path('upload/images/').$part->area_name . '.' . $part->part.'.png');
+        $source = __DIR__ . '/../../default-assets/hodhod.png';
+        $target = public_path('upload/images/') . $part->area_name . '.' . $part->part . '.png';
+        if (File::exists($source) && !File::exists($target)) {
+            File::copy($source, $target);
+        }
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_png')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

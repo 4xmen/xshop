@@ -1,18 +1,20 @@
-<section class='GridClips live-setting' data-live="{{$data->area_name.'_'.$data->part}}" >
-    <div class="{{gfx()['container']}}">
+@php
+    $clips = \App\Models\Clip::where('status', 1)->orderByDesc('id')->limit(4)->get();
+@endphp
+<x-ui.section :data="$data">
+    @if($clips->isEmpty())
+        <x-ui.empty icon="ri-film-line" :message="__('No clips yet')"/>
+    @else
         <div class="grid-video-container">
-            @foreach(\App\Models\Clip::where('status',1)->orderByDesc('id')->limit(4)->get() as $clip)
-                <div class="grid-clip-item">
-                    <i class="ri-file-video-line"></i>
-                    <a href="{{$clip->webUrl()}}">
-                        <img src="{{$clip->imgUrl()}}" loading="lazy" alt="{{$clip->title}}">
-                        <h3>
-                            {{$clip->title}}
-                        </h3>
-                    </a>
-                    {{--                <img src="{{$clip->imgUrl()}}" alt="">--}}
-                </div>
+            @foreach($clips as $clip)
+                <article class="grid-clip-item">
+                    <x-ui.image :src="$clip->imgUrl()" alt="" width="640" height="360" class="grid-clip-image"/>
+                    <i class="ri-file-video-line grid-clip-icon" aria-hidden="true"></i>
+                    <h3 class="grid-clip-title">
+                        <a href="{{ $clip->webUrl() }}">{{ $clip->title }}</a>
+                    </h3>
+                </article>
             @endforeach
         </div>
-    </div>
-</section>
+    @endif
+</x-ui.section>

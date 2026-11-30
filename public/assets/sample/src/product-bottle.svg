@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<defs>
+<radialGradient id="bg" cx="50%" cy="36%" r="78%"><stop offset="0" stop-color="#fcfcfc"/><stop offset="1" stop-color="#e4e8e8"/></radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6eaea"/><stop offset="1" stop-color="#d9dede"/></linearGradient>
+<linearGradient id="ped" x1="0" x2="1"><stop offset="0" stop-color="#d3d8d8"/><stop offset=".42" stop-color="#f7f8f8"/><stop offset="1" stop-color="#c9cfcf"/></linearGradient>
+<linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#026e70"/><stop offset=".3" stop-color="#03a7aa"/><stop offset=".52" stop-color="#3fd3d5"/><stop offset=".7" stop-color="#04aeb1"/><stop offset="1" stop-color="#025c5e"/></linearGradient>
+<linearGradient id="neck" x1="0" x2="1"><stop offset="0" stop-color="#025f61"/><stop offset=".5" stop-color="#0a9c9f"/><stop offset="1" stop-color="#024f51"/></linearGradient>
+<linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#1b1d1f"/><stop offset=".38" stop-color="#55595c"/><stop offset="1" stop-color="#141617"/></linearGradient>
+<radialGradient id="sphere" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d4eeee"/><stop offset="1" stop-color="#9fd3d4"/></radialGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1200" height="1200" fill="url(#bg)"/>
+<rect y="880" width="1200" height="320" fill="url(#floor)"/>
+<ellipse cx="610" cy="1040" rx="320" ry="44" fill="#1c1c1e" opacity=".16" filter="url(#soft)"/>
+<path d="M350 840 v190 a250 44 0 0 0 500 0 v-190 z" fill="url(#ped)"/>
+<ellipse cx="600" cy="840" rx="250" ry="44" fill="#f4f6f6"/>
+<ellipse cx="300" cy="1000" rx="90" ry="16" fill="#1c1c1e" opacity=".14" filter="url(#softer)"/>
+<circle cx="300" cy="930" r="76" fill="url(#sphere)"/>
+<ellipse cx="612" cy="830" rx="122" ry="18" fill="#1c1c1e" opacity=".28" filter="url(#softer)"/>
+<path d="M500 480 Q500 418 560 410 L640 410 Q700 418 700 480 L700 800 Q700 828 672 828 L528 828 Q500 828 500 800 Z" fill="url(#body)"/>
+<rect x="556" y="336" width="88" height="84" fill="url(#neck)"/>
+<rect x="540" y="248" width="120" height="104" rx="16" fill="url(#cap)"/>
+<rect x="540" y="340" width="120" height="10" fill="#0f1011" opacity=".5"/>
+<rect x="526" y="452" width="14" height="340" rx="7" fill="#ffffff" opacity=".38"/>
+<rect x="500" y="580" width="200" height="132" fill="#ffffff" opacity=".1"/>
+<circle cx="600" cy="646" r="26" fill="none" stroke="#ffffff" stroke-width="6" opacity=".7"/>
+</svg>

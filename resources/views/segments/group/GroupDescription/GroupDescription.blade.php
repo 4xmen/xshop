@@ -1,15 +1,17 @@
-<section class="GroupDescription live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
-    <div class="{{gfx()['container']}} py-3">
-        <div class="row align-items-center">
-            <div class="col-md-6">
-                <h1>
-                    {{$group->name}}
-                </h1>
-                {!! $group->description !!}
+<x-ui.section :data="$data" spacing="tight">
+    @isset($group)
+        <div class="x-grid x-grid--split">
+            <div class="group-description__text">
+                @php($hTag = pageHeading())<{{ $hTag }} class="x-title x-title--lg">{{ $group->name }}</{{ $hTag }}>
+                <div class="x-prose">
+                    {!! $group->description !!}
+                </div>
             </div>
-            <div class="col-md-6">
-                <img src="{{$group->imgUrl()}}" alt="{{$group->name}}" class="img-fluid">
+            <div class="group-description__media">
+                <x-ui.image :src="$group->imgUrl()" :alt="$group->name" width="800" height="600" :lazy="false"/>
             </div>
         </div>
-    </div>
-</section>
+    @else
+        <x-ui.empty icon="ri-folder-line"/>
+    @endisset
+</x-ui.section>

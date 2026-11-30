@@ -1,28 +1,33 @@
-<section class='NataliaCategories  live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
-        <div class="row nata-content">
-            <div class="col-md-6 pt-5 slider-content">
-                <h1>
-                    {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-                </h1>
-                <h2>
-                    {{getSetting($data->area_name.'_'.$data->part.'_subtitle')}}
-                </h2>
-                <ul>
-                    @foreach(getCategorySubCatsBySetting($data->area_name.'_'.$data->part.'_category') as $category)
+@php
+    $file = 'upload/images/' . $data->area_name . '.' . $data->part . '.webp';
+    $image = is_file(public_path($file)) ? asset($file) : null;
+    $categories = collect(getCategorySubCatsBySetting($data->area_name . '_' . $data->part . '_category'));
+@endphp
+<x-ui.section :data="$data">
+    <div @class(['nata-content', 'x-grid', 'x-grid--split' => $image])>
+        <div class="nata-text">
+            <x-ui.heading :title="partSetting($data, 'title')" :subtitle="partSetting($data, 'subtitle')"/>
+            @if($categories->isEmpty())
+                <x-ui.empty icon="ri-folder-3-line" :message="__('No categories yet')"/>
+            @else
+                <ul class="nata-list">
+                    @foreach($categories as $category)
                         <li>
-                            <a href="{{$category->webUrl()}}">
-                                <img src="{{$category->svgUrl()}}" alt="{{$category->name}}" class="mx-2">
-                                {{$category->name}}
+                            <a href="{{ $category->webUrl() }}">
+                                <span class="nata-icon">
+                                    <x-ui.image :src="$category->svgUrl()" alt="" width="36" height="36"/>
+                                </span>
+                                {{ $category->name }}
                             </a>
                         </li>
                     @endforeach
                 </ul>
-            </div>
-            <div class="col-md-6 nata-bg"
-                 style="background-image: url('{{$bg??asset('upload/images/'.$part->area_name . '.' . $part->part.'.webp')}}')">
-                <img src="{{asset('upload/images/'.$part->area_name . '.' . $part->part.'.webp')}}" alt="bg">
-            </div>
+            @endif
         </div>
+        @if($image)
+            <div class="nata-bg">
+                <x-ui.image :src="$image" alt="" width="2476" height="2476"/>
+            </div>
+        @endif
     </div>
-</section>
+</x-ui.section>

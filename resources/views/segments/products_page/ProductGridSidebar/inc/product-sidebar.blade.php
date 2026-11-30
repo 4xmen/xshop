@@ -1,54 +1,26 @@
-<aside class="mt-2">
+<aside class="pg-sidebar">
     @cache('product_sidebar'. cacheNumber(), 90)
     <div class="side-item">
-        <h4>
-            {{__("Search")}}
-        </h4>
-        <form action="{{route('client.search')}}" class="side-data">
-            <div class="input-group mb-3">
-                <input type="search" name="q" class="form-control" placeholder="{{__('Search')}}...">
-                <button class="btn btn-outline-secondary" type="submit" id="button-addon2">
-                    <i class="ri-search-2-line"></i>
+        <h2 class="side-title">{{ __('Search') }}</h2>
+        <form action="{{ route('client.search') }}" class="side-data" role="search">
+            <div class="input-group">
+                <input type="search" name="q" class="form-control" placeholder="{{ __('Search') }}..."
+                       aria-label="{{ __('Search') }}">
+                <button class="x-btn x-btn--outline x-btn--icon" type="submit" id="button-addon2"
+                        aria-label="{{ __('Search') }}">
+                    <i class="ri-search-2-line" aria-hidden="true"></i>
                 </button>
             </div>
         </form>
     </div>
     <div class="side-item">
-        <h4>
-            {{__("Categories")}}
-        </h4>
-        <div class="side-data side-list">
-            <ul class="ps-3">
-                {!! showCatNested(\App\Models\Category::where('hide',0) ->get(['id','name','parent_id','slug'])) !!}
+        <h2 class="side-title">{{ __('Categories') }}</h2>
+        <nav class="side-data side-list" aria-label="{{ __('Categories') }}">
+            <ul>
+                {!! showCatNested(\App\Models\Category::where('hide', 0)->get(['id', 'name', 'parent_id', 'slug'])) !!}
             </ul>
-        </div>
+        </nav>
     </div>
     @endcache
-    <div class="side-item">
-        <h4>
-            {{__("Filter")}}
-        </h4>
-        <div class="side-data">
-            <meta-filter
-                props-api-link="{{route('v1.category.prop','')}}/"
-                @if(isset($category))
-                    category="{{$category->id}}"
-                @endif
-                :translate='{{vueTranslate([
-                    'only' => __('Only available'),
-                    'all' => __('All'),
-                    "sort-by" => __('Sort by'),
-                    "newset" => __('Newest'),
-                    "oldest" => __('Oldest'),
-                    'more-expensive' => __('More expensive'),
-                    'cheaper' => __('Cheaper'),
-                    'favorite' => __('Favorite'),
-                    'more-sale' => __('More sale'),
-                    'apply-filter' => __('Apply filter'),
-                ])}}'
-            >
-            </meta-filter>
-        </div>
-    </div>
-
+    @include('segments.products_page.ProductGridSidebar.inc.product-filter')
 </aside>

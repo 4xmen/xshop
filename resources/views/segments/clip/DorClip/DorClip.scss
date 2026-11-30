@@ -1,16 +1,38 @@
-.DorClip {
+@use "../../../../sass/foundation" as *;
 
-    padding: 3rem 0;
-    h1{
-        font-size: 30px;
-        font-weight: 300;
-        margin-bottom: 1rem;
+.DorClip {
+    .dor-clip-title {
+        margin-block-end: var(--x-space-5);
+        font-weight: var(--x-fw-bold);
     }
 
+    .dor-clip-player {
+        overflow: hidden;
+        border-radius: var(--x-radius-lg);
+        background: var(--x-black);
 
-    .clip-body{
-        border: 3px solid var(--xshop-primary);
-        border-top: 0;
-        border-bottom: 0;
+        #video-preview-botz {
+            border-radius: 0;
+            background: var(--x-black);
+
+            video {
+                object-fit: contain;
+            }
+        }
+    }
+
+    .dor-clip-cover {
+        border-radius: var(--x-radius-lg);
+    }
+
+    .clip-body {
+        margin-block-start: var(--x-space-5);
+        padding-inline-start: var(--x-space-4);
+        border-inline-start: 3px solid var(--x-primary);
+        color: var(--x-muted);
+
+        @include cq-up(md) {
+            padding-inline-start: var(--x-space-5);
+        }
     }
 }

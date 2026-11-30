@@ -4,29 +4,20 @@ namespace Resources\Views\Segments;
 
 use App\Models\Category;
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class SolidCategories
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_categories';
-        $setting->value = json_encode(Category::inRandomOrder()->limit(4)->pluck('id')->toArray());
-        $setting->type = 'CATEGORY_SET';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part;
-        $setting->save();
+        PartSetting::add($part, 'categories', 'CATEGORY_SET', Category::inRandomOrder()->limit(4)->pluck('id')->toArray(), __('Categories'), 12);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-
-        Setting::where('key',$part->area_name . '_' . $part->part.'_categories')->first()?->delete();
-
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

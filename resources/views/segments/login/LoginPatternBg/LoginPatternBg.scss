@@ -1,31 +1,70 @@
-#LoginPatternBg {
-    background: linear-gradient(180deg, var(--login-bg-color-1) 0%, var(--login-bg-color-2) 100%);
-    //background-size: cover;
-    //background-position: center;
-    #login-container{
-        height: 90vh;
+@use "../../../../sass/foundation" as *;
+
+.LoginPatternBg {
+    #login-container {
         display: flex;
         align-items: center;
         justify-content: center;
-        text-align: center;
+        min-height: 80vh;
+        padding: var(--x-space-6) var(--x-space-4);
+        background-color: var(--x-primary);
+        background-image: var(--login-pattern), linear-gradient(180deg, var(--login-bg-color-1, var(--x-primary)) 0%, var(--login-bg-color-2, var(--x-secondary)) 100%);
         background-position: center;
     }
 
-
-    #login-form{
-        max-width: 90%;
-        width: 450px;
-    }
-    #login-content{
-
-        text-align: start;
-        padding: 1rem;
-        background: #ffffff99;
+    .login-card {
+        width: 100%;
+        max-width: 28rem;
+        padding: var(--x-space-5);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius-lg);
+        background: color-mix(in srgb, var(--x-surface) 85%, transparent);
+        box-shadow: var(--x-shadow-lg);
+        color: var(--x-text);
         backdrop-filter: blur(4px);
-        border-radius: var(--xshop-border-radius);
+
+        @include cq-up(md) {
+            padding: var(--x-space-6);
+        }
     }
 
-    .not-send{
+    .login-title {
+        margin: 0 0 var(--x-space-4);
+        color: var(--x-text);
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        text-align: center;
+    }
+
+    .login-fields,
+    .not-send,
+    .sent {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+    }
+
+    .not-send {
         display: none;
+    }
+
+    .form-label {
+        margin-block-end: var(--x-space-1);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-medium);
+    }
+
+    .form-control {
+        min-height: var(--x-control-h);
+        border-color: var(--x-border-strong);
+        border-radius: var(--x-radius-sm);
+        background-color: var(--x-surface);
+        color: var(--x-text);
+
+        &:focus {
+            border-color: var(--x-primary);
+            box-shadow: 0 0 0 3px var(--x-primary-soft);
+        }
     }
 }

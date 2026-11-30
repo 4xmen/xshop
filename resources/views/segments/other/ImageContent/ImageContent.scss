@@ -1,11 +1,76 @@
+@use "../../../../sass/foundation" as *;
+
 .ImageContent {
-    // scss
-    background-size: cover;
-    background-position: center;
-    .container,.container-fluid{
-        height: 60vh;
-        padding: 10vh;
-        color: var(--image-content-color);
+    --image-content-h: clamp(22rem, 60vh, 38rem);
+
+    &.image-content--compact {
+        --image-content-h: clamp(16rem, 40vh, 26rem);
     }
 
+    &.image-content--tall {
+        --image-content-h: clamp(26rem, 80vh, 52rem);
+    }
+
+    .image-content-frame {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        min-height: var(--image-content-h);
+        overflow: hidden;
+        border-radius: var(--x-radius-lg);
+        background: var(--x-primary);
+        isolation: isolate;
+    }
+
+    .image-content-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        @include cover;
+    }
+
+    .image-content-shade {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(to top, var(--x-overlay), transparent 75%);
+    }
+
+    .image-content-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-4);
+        width: 100%;
+        max-width: 48rem;
+        padding: var(--x-space-6) var(--x-space-4);
+        color: var(--image-content-color, var(--x-on-overlay));
+        text-align: center;
+
+        @include cq-up(md) {
+            padding: var(--x-space-8) var(--x-space-6);
+        }
+
+        .x-title,
+        .x-prose {
+            color: inherit;
+        }
+
+        .x-prose a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+
+    &.image-content--start {
+        .image-content-frame {
+            justify-content: flex-start;
+        }
+
+        .image-content-body {
+            align-items: flex-start;
+            text-align: start;
+        }
+    }
 }

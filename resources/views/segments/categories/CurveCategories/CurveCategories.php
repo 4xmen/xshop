@@ -4,52 +4,22 @@ namespace Resources\Views\Segments;
 
 use App\Models\Category;
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class CurveCategories
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_title';
-        $setting->value = 'Lorem ipsum dolor sit amet';
-        $setting->type = 'TEXT';
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' titles';
-        $setting->save();
-
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_category';
-        $setting->value = Category::first()->id;
-        $setting->type = 'CATEGORY';
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' category';
-        $setting->save();
-
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_bg';
-        $setting->value = gfx()['secondary'];
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'curve-slider-bg']);
-        $setting->size = 4;
-        $setting->title =  $part->area_name . ' ' . $part->part .' background color';
-        $setting->save();
-
-
-
+        PartSetting::add($part, 'title', 'TEXT', 'Lorem ipsum dolor sit amet', __('Title'), 4);
+        PartSetting::add($part, 'category', 'CATEGORY', Category::first()?->id, __('Category'), 4);
+        PartSetting::add($part, 'bg', 'COLOR', gfx()['secondary'] ?? '#ffffff', __('Background color'), 4, ['name' => 'curve-slider-bg']);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_category')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'bg')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

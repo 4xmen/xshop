@@ -1,36 +1,31 @@
-<div class="simple-single-comment" data-nosnippet>
-    <div class="row">
-        <div class="col-3">
-            @if($comment->commentator()['url'] == null)
-                <span class="tag float-end">
-                        {{__("Guest")}}
-                    </span>
-                {{$comment->commentator()['name']}}
-            @else
-                @if($comment->commentator_type == \App\Models\User::class)
-                    <span class="tag float-end">
-                        {{__("Admin")}}
-                    </span>
-                @else
-                    <span class="tag float-end">
-                        {{__("Customer")}}
-                    </span>
-                @endif
-                {{$comment->commentator()['name']}}
-            @endif
-        </div>
-        <div class="col-9">
-            <button type="button" class="btn btn-primary btn-sm float-end comment-reply" data-id="{{$comment->id}}">
-                <i class="ri-reply-line"></i>
-            </button>
-            <p class="pe-4">
-                {{$comment->body}}
-            </p>
-        </div>
-    </div>
+@php
+    $commentator = $comment->commentator();
+    if (($commentator['url'] ?? null) == null) {
+        $commentRole = __('Guest');
+    } elseif ($comment->commentator_type == \App\Models\User::class) {
+        $commentRole = __('Admin');
+    } else {
+        $commentRole = __('Customer');
+    }
+@endphp
+<article class="simple-single-comment" data-nosnippet>
+    <header class="simple-comment__head">
+        <span class="simple-comment__author">{{ $commentator['name'] ?? '' }}</span>
+        <span class="tag x-badge">{{ $commentRole }}</span>
+        @if($comment->created_at)
+            <time class="simple-comment__date" datetime="{{ $comment->created_at->toAtomString() }}">{{ $comment->created_at->ldate('Y/m/d') }}</time>
+        @endif
+        <button type="button" class="comment-reply x-btn x-btn--ghost x-btn--sm x-btn--icon" data-id="{{ $comment->id }}"
+                aria-label="{{ __('Reply') }}">
+            <i class="ri-reply-line" aria-hidden="true"></i>
+        </button>
+    </header>
+    <p class="simple-comment__body">{{ $comment->body }}</p>
     @if($comment->children->count() > 0)
-        @foreach($comment->children as $comment)
-            @include('segments.post.SimplePost.inc.comment-detail',$comment)
-        @endforeach
+        <div class="simple-comment__children">
+            @foreach($comment->children as $childComment)
+                @include('segments.post.SimplePost.inc.comment-detail', ['comment' => $childComment])
+            @endforeach
+        </div>
     @endif
-</div>
+</article>

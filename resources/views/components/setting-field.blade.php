@@ -274,6 +274,13 @@
                    name="{{$setting->key}}" class="form-control-color w-100"
                    value="{{old($setting->key, $setting->value)}}">
             @break
+        @case('SELECT')
+            <select id="{{$setting->key}}" name="{{$setting->key}}" class="form-select">
+                @foreach(($setting->getData()['options'] ?? []) as $optionValue => $optionLabel)
+                    <option value="{{$optionValue}}" @selected(old($setting->key, $setting->value) == $optionValue)>{{__($optionLabel)}}</option>
+                @endforeach
+            </select>
+            @break
         @case('NUMBER')
             <br>
             {{--            <input type="number" id="{{$setting->key}}"--}}

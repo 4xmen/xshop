@@ -1,0 +1,17 @@
+{
+    "name": "NewsletterFooter",
+    "version": "1.0",
+    "author": "xStack",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https:\/\/xstack.ir",
+    "author_url": "https:\/\/4xmen.ir",
+    "description": "Footer with a newsletter sign-up band above the brand and link columns.",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "newsletter"
+    ],
+    "base": "SiteFooter"
+}

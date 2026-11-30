@@ -1,18 +1,29 @@
-#PreloaderImage {
-    // scss
+@use "../../../../sass/foundation" as *;
+
+.PreloaderImage {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     z-index: 999999;
-    background: var(--xshop-background);
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: var(--x-space-4);
+    background: var(--x-bg);
+    animation: PreloaderImage-fallback var(--x-duration-slow) var(--x-ease) 8s forwards;
 
-    img{
+    &__media img {
+        display: block;
+        width: auto;
+        max-width: min(100%, 20rem);
+        height: auto;
         max-height: 40vh;
+        object-fit: contain;
     }
+}
 
+@keyframes PreloaderImage-fallback {
+    to {
+        visibility: hidden;
+        opacity: 0;
+    }
 }

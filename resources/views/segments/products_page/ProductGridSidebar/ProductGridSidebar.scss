@@ -1,84 +1,201 @@
+@use "../../../../sass/foundation" as *;
+
 .ProductGridSidebar {
-    padding: 1rem 0;
+    .pg-head .x-title {
+        font-weight: var(--x-fw-regular);
+    }
 
-    h1{
-        font-size: 30px;
-        font-weight: 200;
+    .pg-head.x-head--center .x-title::after {
+        content: "";
+        display: block;
+        inline-size: 70%;
+        block-size: 1px;
+        margin: var(--x-space-2) auto 0;
+        background: linear-gradient(90deg, transparent 0%, var(--x-primary) 50%, transparent 100%);
+    }
+
+    .pg-filter-btn {
+        flex-shrink: 0;
+    }
+
+    .pg-filter-label {
+        display: none;
+
+        @include cq-up(sm) {
+            display: inline;
+        }
+    }
+
+    .pg-layout {
+        display: grid;
+        gap: var(--x-gap);
+
+        @include cq-up(lg) {
+            grid-template-columns: minmax(14rem, 1fr) minmax(0, 3fr);
+            align-items: start;
+        }
+    }
+
+    &.pg--offcanvas .pg-layout,
+    &.pg--none .pg-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    @include cq-up(lg) {
+        &.pg--invert .pg-side {
+            order: 2;
+        }
+    }
+
+    .pg-main {
+        min-inline-size: 0;
+    }
+
+    .pg-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+    }
+
+    .side-item {
+        overflow: hidden;
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--x-surface);
+    }
+
+    .side-title {
+        margin: 0;
+        padding: var(--x-space-2) var(--x-space-4);
+        background: var(--x-primary-soft);
+        color: var(--x-text);
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-medium);
         text-align: center;
-        position: relative;
-        margin-bottom: 1rem;
-        padding-bottom: 4px;
-        &:after{
-            position: absolute;
-            content: ' ';
-            height: 1px;
-            width: 70%;
-            bottom: 0;
-            left: 15%;
-            right: 15%;
-            background: linear-gradient(90deg,#ffffff00 0%, var(--xshop-primary) 50%, #ffffff00 100%);
-        }
-    }
-    img {
-        width: 100%;
-        height: 250px;
-        object-fit: cover;
     }
 
+    .side-data {
+        padding: var(--x-space-4);
+    }
 
-    aside{
+    .input-group {
+        flex-wrap: nowrap;
 
-        h4{
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
-            padding: .5rem 1rem;
-            text-align: center;
-            border-radius: var(--xshop-border-radius);
-            opacity: .75;
-            font-size: 20px;
-            font-weight: 300;
+        .form-control {
+            min-inline-size: 0;
+            border-color: var(--x-border);
+            background: var(--x-surface);
+            color: var(--x-text);
         }
 
+        .x-btn {
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
+        }
+    }
 
-        .side-item{
-            background: #00000010;
-            border-radius: var(--xshop-border-radius);
-            margin-bottom: 1rem;
-            .side-data{
-                padding: 1rem;
+    .side-list {
+        ul {
+            margin: 0;
+            padding: 0;
+            padding-inline-start: var(--x-space-4);
+            list-style: none;
+        }
+
+        > ul {
+            padding-inline-start: var(--x-space-3);
+        }
+
+        li {
+            position: relative;
+            padding-block: var(--x-space-1);
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset-block-start: calc(var(--x-space-1) + 0.6em);
+                inset-inline-start: calc(var(--x-space-3) * -1);
+                inline-size: 0.375rem;
+                block-size: 0.375rem;
+                border-radius: var(--x-radius-pill);
+                background: var(--x-secondary);
+            }
+
+            &.active > a {
+                color: var(--x-primary-ink);
+                font-weight: var(--x-fw-bold);
             }
         }
 
-        .side-list{
-            ul{
-                list-style: none;
-                padding: 0;
-                padding-top: 2px;
-                li{
-                    position: relative;
-                    padding: 2px;
-                    a{
-                        display: block;
-                    }
-                    &:before{
-                        position: absolute;
-                        content: "\F035";
-                        font-family: 'remixicon';
-                        inset-inline-start: -20px;
-                        top: -2px;
-                        color: var(--xshop-secondary);
-                    }
+        a {
+            display: block;
+            color: var(--x-text);
+            text-decoration: none;
+            overflow-wrap: anywhere;
+            @include focus-ring;
 
-                    &.active{
-                        padding-top: 5px;
-                        padding-bottom: 0;
-                        background: var(--xshop-primary);
-                        a{
-                            color: var(--xshop-diff);
-                        }
-                    }
-                }
+            @include hover {
+                color: var(--x-primary-ink);
             }
         }
+    }
+
+    #list-row {
+        row-gap: var(--x-gap);
+    }
+
+    .pg-drawer {
+        inline-size: min(22rem, 92vw);
+        max-inline-size: none;
+        block-size: 100dvh;
+        max-block-size: none;
+        margin: 0;
+        margin-inline-end: auto;
+        padding: 0;
+        overflow-y: auto;
+        border: 0;
+        background: var(--x-bg);
+        color: var(--x-text);
+        box-shadow: var(--x-shadow-lg);
+
+        &::backdrop {
+            background: var(--x-overlay);
+            backdrop-filter: grayscale(1);
+        }
+
+        &[open] {
+            animation: pg-drawer-in var(--x-duration) var(--x-ease);
+
+            @include reduced-motion {
+                animation: none;
+            }
+        }
+
+        .pg-sidebar {
+            padding: var(--x-space-4);
+        }
+    }
+
+    .pg-drawer-head {
+        position: sticky;
+        z-index: 1;
+        inset-block-start: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--x-space-3);
+        padding: var(--x-space-3) var(--x-space-4);
+        border-block-end: 1px solid var(--x-border);
+        background: var(--x-bg);
+    }
+
+    .pg-drawer-title {
+        font-weight: var(--x-fw-bold);
+    }
+}
+
+@keyframes pg-drawer-in {
+    from {
+        opacity: 0;
     }
 }

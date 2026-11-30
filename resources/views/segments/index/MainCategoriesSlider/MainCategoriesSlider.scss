@@ -1,43 +1,82 @@
+@use "../../../../sass/foundation" as *;
+
 .MainCategoriesSlider {
-    // scss
-    h1{
-        font-size: 25px;
-        font-weight: 400;
-    }
-    padding: 3rem 0;
-    border-radius: var(--xshop-border-radius);
-    overflow: hidden;
-
-    .main-category{
-        overflow: hidden;
-        display: block;
-        width: 100%;
-
-        img{
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            position: relative;
-            z-index: 5;
-            transition: 500ms;
+    .main-category {
+        .x-card__media img {
+            @include transition(transform);
         }
 
-        h4{
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
-            padding: 5px;
+        .x-card__body {
+            justify-content: center;
+            background: var(--x-primary);
+            color: var(--x-on-primary);
             text-align: center;
-            font-weight: 200;
-            position: relative;
-            z-index: 7;
-            margin: 0;
-
         }
 
-        &:hover{
-            img{
-                transform: scale(1.2);
+        .x-card__title {
+            font-weight: var(--x-fw-medium);
+        }
+
+        @include hover {
+            .x-card__media img {
+                transform: scale(1.08);
             }
         }
+    }
+
+    .cat-icons {
+        @include reset-list;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        gap: var(--x-gap);
+        padding: var(--x-space-4);
+        border-radius: var(--x-radius-lg);
+        background: var(--x-primary);
+
+        @include cq-up(md) {
+            padding: var(--x-space-6);
+        }
+    }
+
+    .cat-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-3);
+        height: 100%;
+        color: var(--x-on-primary);
+        text-align: center;
+        text-decoration: none;
+        @include focus-ring;
+
+        @include hover {
+            .cat-icon__media {
+                transform: translateY(-3px);
+                box-shadow: var(--x-shadow-md);
+            }
+        }
+    }
+
+    .cat-icon__media {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        aspect-ratio: 1;
+        padding: 18%;
+        border-radius: var(--x-radius);
+        background: var(--x-surface);
+        @include transition(transform, box-shadow);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    .cat-icon__name {
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-medium);
     }
 }

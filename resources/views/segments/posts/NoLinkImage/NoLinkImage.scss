@@ -1,30 +1,61 @@
+@use "../../../../sass/foundation" as *;
+
 .NoLinkImage {
-    padding: 1rem 0;
-    // scss
-    .no-link-item{
-        transition: .4s;
-        background: #ffffff;
-        padding: 5px;
-        border-radius: var(--xshop-border-radius);
-        h3{
-            font-size: 20px;
-            margin-top: .4rem;
-        }
-        p{
-            color: gray;
-        }
-        img{
-            height: 64px;
-        }
-        &:hover{
+    .no-link-list {
+        @include reset-list;
+    }
+
+    .no-link-item {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--x-space-3);
+        height: 100%;
+        padding: var(--x-space-3);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--x-surface);
+        color: var(--x-text);
+        @include transition(filter);
+
+        @include hover {
             filter: grayscale(1);
+        }
+
+        img {
+            flex-shrink: 0;
+            width: 4rem;
+            height: 4rem;
+            object-fit: contain;
+        }
+
+        h3 {
+            margin: 0 0 var(--x-space-1);
+            color: inherit;
+            font-size: var(--x-fs-lg);
+            font-weight: var(--x-fw-bold);
+            line-height: var(--x-lh-tight);
+        }
+
+        p {
+            margin: 0;
+            color: var(--x-muted);
+            font-size: var(--x-fs-sm);
+            line-height: var(--x-lh-base);
+            @include line-clamp(3);
+        }
+
+        &__text {
+            min-width: 0;
         }
     }
 
-    &.dark-mode{
-        .no-link-item{
-            background: #21252b;
-            color: whitesmoke;
+    &.dark-mode .no-link-item {
+        border-color: transparent;
+        background: color-mix(in srgb, var(--x-text) 90%, var(--x-bg));
+        color: var(--x-bg);
+
+        p {
+            color: color-mix(in srgb, var(--x-bg) 75%, var(--x-text));
         }
     }
 }

@@ -1,0 +1,17 @@
+{
+    "name": "MagazinePosts",
+    "version": "1.0",
+    "author": "xshop",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Magazine layout of blog posts: one large lead post beside a list of four smaller posts",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "magazine"
+    ],
+    "base": "PostShelf"
+}

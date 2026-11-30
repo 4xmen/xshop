@@ -1,79 +1,71 @@
+@use "../../../../sass/foundation" as *;
+
 .MaryamCategoryProducts {
-    // scss
-    position: relative;
-    background: var(--maryam-bg-color);
-    color: var(--maryam-text-color);
-    padding: 3rem 0;
+    overflow: hidden;
+    background: var(--maryam-bg-color, var(--x-secondary));
+    color: var(--maryam-text-color, var(--x-on-secondary));
 
-    h1{
-        font-size: 27px;
-        text-align: center;
-        font-weight: 200;
-        position: relative;
-        padding: 1rem;
-
-        &:after,&:before{
-            content: ' ';
-            border-bottom: 1px solid var(--maryam-text-color);
-            position: absolute;
-            top: 47% ;
-            z-index: 2;
-            width: 15%;
-            opacity: .5;
-        }
-
-        &:before{
-            left: 0;
-        }
-        &:after{
-            right: 0;
-        }
-    }
-
-    &:after{
+    &::after {
+        content: "";
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(0deg, var(--maryam-bg-color) 35%, transparent 100%);
-        height: 50%;
-        content: ' ';
+        inset-inline: 0;
+        inset-block-end: 0;
+        height: 25%;
+        background: linear-gradient(to top, var(--maryam-bg-color, var(--x-secondary)) 35%, transparent);
         pointer-events: none;
     }
 
+    .maryam-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--x-space-4);
+        margin-block-end: var(--x-space-5);
+        color: inherit;
+        font-weight: var(--x-fw-regular);
+        text-align: center;
 
-    .maryam-row{
-        column-count: 4;
-        .maryam-item{
+        &::before,
+        &::after {
+            content: "";
+            flex: 0 1 15%;
+            min-width: var(--x-space-4);
+            border-block-end: 1px solid currentColor;
+            opacity: 0.5;
+        }
+    }
+
+    .maryam-row {
+        columns: 2;
+        column-gap: var(--x-gap);
+
+        @include cq-up(md) {
+            columns: 3;
+        }
+        @include cq-up(lg) {
+            columns: 4;
+        }
+    }
+
+    .maryam-item {
+        display: block;
+        margin-block-end: var(--x-gap);
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        break-inside: avoid;
+        @include focus-ring;
+
+        img {
             display: block;
-            margin-bottom: 1rem;
-        }
-    }
-
-
-    /*-1000px width*/
-    @media (max-width: 1000px) {
-        .maryam-row {
-            column-count: 3 ;
-        }
-    }
-
-    /*-768px width*/
-    @media (max-width: 768px) {
-        .maryam-row {
-            column-count: 2 ;
+            width: 100%;
+            height: auto;
+            @include transition(transform);
         }
 
-        &:after{
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(0deg, var(--maryam-bg-color) 35%, transparent 100%);
-            height: 25%;
-            content: ' ';
-            pointer-events: none;
+        @include hover {
+            img {
+                transform: scale(1.04);
+            }
         }
     }
 }
-

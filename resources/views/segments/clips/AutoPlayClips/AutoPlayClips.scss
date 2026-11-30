@@ -1,48 +1,163 @@
+@use "../../../../sass/foundation" as *;
+
 .AutoPlayClips {
-    padding: 2rem 0;
-
-    h1 {
-        font-size: 27px;
-        font-weight: 400;
-    }
-
     .autoplay-clip-list {
-        display: flex;
-        column-gap: .5rem;
-    }
-    a{
-        display: block;
-        position: relative;
-        i{
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%,-50%);
-            font-size: 75px;
-            color: white;
-        }
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--x-gap);
     }
 
     .autoplay-clip-item {
-        transition: 700ms;
-        flex: 1;
-        video,img {
-            width: 100%;
-            border-radius: var(--xshop-border-radius);
-            height: 300px;
-            object-fit: cover;
-        }
-        &:hover{
-            flex-grow: 2;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-width: 0;
+        min-height: var(--autoplay-clip-h, 14rem);
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        isolation: isolate;
+
+        &:focus-within {
+            outline: 2px solid var(--x-focus);
+            outline-offset: 2px;
         }
     }
-}
 
+    .autoplay-clip-media {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
 
-/*-768px width*/
-@media (max-width: 768px) {
-    .autoplay-clip-list {
-        display: grid !important;
-        grid-template-columns: repeat(2,1fr) !important;
+        img,
+        video {
+            @include cover;
+            @include transition(transform);
+        }
+    }
+
+    .autoplay-clip-play {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--x-on-overlay);
+        font-size: 3.5rem;
+        line-height: 1;
+        pointer-events: none;
+        filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--x-black) 40%, transparent));
+        @include transition(opacity);
+    }
+
+    .is-playing .autoplay-clip-play {
+        opacity: 0;
+    }
+
+    .autoplay-clip-title {
+        margin: 0;
+        padding: var(--x-space-6) var(--x-space-3) var(--x-space-3);
+        background: linear-gradient(to top, var(--x-overlay), transparent);
+        color: var(--x-on-overlay);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            @include line-clamp(2);
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+            }
+
+            &:focus-visible {
+                outline: none;
+            }
+        }
+    }
+
+    .autoplay-clip-list--preview {
+        @include cq-up(md) {
+            display: flex;
+
+            .autoplay-clip-item {
+                --autoplay-clip-h: 18.75rem;
+                flex: 1 1 0;
+                @include transition(flex-grow);
+            }
+
+            .autoplay-clip-item:hover,
+            .autoplay-clip-item:focus-within {
+                flex-grow: 2;
+            }
+        }
+    }
+
+    .autoplay-clip-list--grid {
+        .autoplay-clip-item {
+            --autoplay-clip-h: 0;
+            aspect-ratio: 16 / 9;
+        }
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        @include cq-up(lg) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .autoplay-clip-list--mosaic {
+        grid-auto-flow: row dense;
+        grid-auto-rows: 9rem;
+
+        .autoplay-clip-item {
+            --autoplay-clip-h: 0;
+        }
+
+        .autoplay-clip-item:nth-child(4n + 1) {
+            grid-column: 1 / -1;
+            grid-row: span 2;
+        }
+
+        .autoplay-clip-item:nth-child(4n + 2),
+        .autoplay-clip-item:nth-child(4n + 3) {
+            grid-column: 1;
+        }
+
+        .autoplay-clip-item:nth-child(4n + 4) {
+            grid-column: 2;
+            grid-row: span 2;
+        }
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: clamp(10rem, 18cqi, 16rem);
+
+            .autoplay-clip-item:nth-child(4n + 1) {
+                grid-column: 1 / span 2;
+            }
+
+            .autoplay-clip-item:nth-child(4n + 2),
+            .autoplay-clip-item:nth-child(4n + 3) {
+                grid-column: 3;
+            }
+
+            .autoplay-clip-item:nth-child(4n + 4) {
+                grid-column: 4;
+            }
+        }
+
+        @include pointer-fine {
+            .autoplay-clip-item:hover img {
+                transform: scale(1.06);
+            }
+        }
     }
 }

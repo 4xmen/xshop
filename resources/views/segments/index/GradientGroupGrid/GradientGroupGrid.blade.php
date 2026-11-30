@@ -1,37 +1,34 @@
-<section class="GradientGroupGrid live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
-        <h1>
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h1>
-        <p>
-            {{getSetting($data->area_name.'_'.$data->part.'_subtitle')}}
-        </p>
-        <div class="row">
-            @foreach(getSubGroupSetting($part->area_name . '_' . $part->part.'_group') as $group)
-                <div class="col-lg-6 col-md-12">
-                    <div class="group-gradient-item">
-                        <div class="row">
-                            <div class="col-4 gg-img-container">
-                                <a href="{{$group->webUrl()}}">
-                                    <img src="{{$group->imgUrl()}}" class="float-end" alt="{{$group->name}}">
-                                </a>
-                            </div>
-                            <div class="col-8">
-                                <h3>
-                                    {{$group->name}}
-                                </h3>
-                                <p>
-                                    {{$group->subtitle}}
-                                </p>
-                                <a href="{{$group->webUrl()}}">
-                                    {{getSetting($data->area_name.'_'.$data->part.'_btn')}}
-                                </a>
-                            </div>
-                        </div>
-
+@php
+    $groups = collect(getSubGroupSetting($data->area_name . '_' . $data->part . '_group'));
+    $btn = partSetting($data, 'btn');
+@endphp
+<x-ui.section :data="$data">
+    <x-ui.heading :title="partSetting($data, 'title')" :subtitle="partSetting($data, 'subtitle')"/>
+    @if($groups->isEmpty())
+        <x-ui.empty icon="ri-folder-3-line" :message="__('No groups yet')"/>
+    @else
+        <div class="x-grid x-grid--2">
+            @foreach($groups as $group)
+                <article class="group-gradient-item x-card x-card--link">
+                    <div class="gg-img-container">
+                        <x-ui.image :src="$group->imgUrl()" :alt="$group->name" width="400" height="400"/>
                     </div>
-                </div>
+                    <div class="gg-body">
+                        <h3 class="x-card__title">
+                            <a href="{{ $group->webUrl() }}">{{ $group->name }}</a>
+                        </h3>
+                        @if(filled($group->subtitle))
+                            <p class="gg-text">{{ $group->subtitle }}</p>
+                        @endif
+                        @if(filled($btn))
+                            <span class="gg-more" aria-hidden="true">
+                                {{ $btn }}
+                                <i class="ri-arrow-left-line x-flip-ltr"></i>
+                            </span>
+                        @endif
+                    </div>
+                </article>
             @endforeach
         </div>
-    </div>
-</section>
+    @endif
+</x-ui.section>

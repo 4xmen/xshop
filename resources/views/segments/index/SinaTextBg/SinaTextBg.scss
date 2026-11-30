@@ -1,48 +1,54 @@
+@use "../../../../sass/foundation" as *;
+
 .SinaTextBg {
-    // scss
-    height: 90vh;
-    background-size: cover;
-    background-position: center;
+    overflow: hidden;
+    background: var(--x-surface-2);
 
-    .sina-box{
-        margin-top: 20vh;
-        background: #ffffff99;
-        backdrop-filter: blur(7px);
-        padding: 3rem;
-        height: 50vh;
-        border-radius: var(--xshop-border-radius);
+    .sina-bg {
+        position: absolute;
+        inset: 0;
+        @include cover;
+    }
+
+    .sina-stage {
         position: relative;
-        padding-bottom: 50px;
-        .txt{
-            height: 38vh;
-            overflow: hidden;
-        }
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: clamp(28rem, 80vh, 52rem);
+        padding-block: var(--x-section-y);
+    }
 
-        .btn{
-            position: absolute;
-            bottom: 1rem;
-            left: 50%;
-            transform: translateX(-50%);
-            min-width: 120px;
-        }
-        h1,h2,h3,h4{
-            font-weight: 400;
-            font-size: 20px;
-            text-transform: uppercase;
-            text-align: justify;
-        }
-        p{
-            text-align: justify;
+    .sina-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-5);
+        width: 100%;
+        max-width: 40rem;
+        padding: var(--x-space-5);
+        border-radius: var(--x-radius-lg);
+        background: color-mix(in srgb, var(--x-surface) 80%, transparent);
+        color: var(--x-text);
+        box-shadow: var(--x-shadow-md);
+        backdrop-filter: blur(7px);
+
+        @include cq-up(md) {
+            padding: var(--x-space-7);
         }
     }
 
-}
+    .txt {
+        width: 100%;
+        text-align: justify;
 
-/*-968px width*/
-@media (max-width: 968px) {
-   .sina-box{
-       h1,h2,h3,h4{
-           font-size: 20px !important;
-       }
-   }
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-size: var(--x-fs-xl);
+            font-weight: var(--x-fw-regular);
+            text-transform: uppercase;
+        }
+    }
 }

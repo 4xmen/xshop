@@ -1,47 +1,33 @@
-<section id='CurvePosts' class=' live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-
-
-    <div id="curve-post-top">
-
+@php
+    $key = $data->area_name . '_' . $data->part . '_group';
+    $group = \App\Models\Group::find(getSetting($key) ?? 1);
+    $posts = collect(getGroupPostsBySetting($key, 12));
+    $title = partSetting($data, 'title');
+    $thumb = imageSizeConvertValidate('post_thumb');
+@endphp
+<x-ui.section :data="$data" id="CurvePosts" spacing="flush" :container="false">
+    <div class="curve-edge curve-edge--top" aria-hidden="true"></div>
+    <div class="{{ gfx()['container'] ?? 'container' }}">
+        <x-ui.heading :title="$title" align="center" :action-url="$group?->webUrl()" :action-label="__('Find more')"/>
     </div>
-    <div>
-
-        <h1 class="text-center">
-            {{getSetting($part->area_name . '_' . $part->part.'_title')}}
-        </h1>
-        <div id="curve-slider-post-container">
-
-            <a href="{{getGroupBySetting($part->area_name . '_' . $part->part.'_group')->webUrl()}}" id="curve-all-posts" data-bs-custom-class="custom-tooltip"
-               data-bs-toggle="tooltip" data-bs-placement="auto"
-               title="{{__("Find more")}}">
-                <i class="ri-folder-open-line"></i>
-            </a>
-
-            <div id="crp-nxt" class="sld-btn">
-                <i class="ri-arrow-right-line"></i>
-            </div>
-            <div id="crp-prv" class="sld-btn">
-                <i class="ri-arrow-left-line"></i>
-            </div>
-
-            <div id="curve-slider-post">
-                @foreach(getGroupPostsBySetting($part->area_name . '_' . $part->part.'_group',12) as $post)
-                    <div class="item slider-content">
-                        <div class="curve-post-item">
-                            <a href="{{$post->webUrl()}}">
-                                <img src="{{$post->imgUrl()}}" alt="{{$post->title}}">
-                                <h4>
-                                    {{$post->title}}
-                                </h4>
-                            </a>
-                        </div>
+    @if($posts->isEmpty())
+        <div class="{{ gfx()['container'] ?? 'container' }}">
+            <x-ui.empty icon="ri-article-line" :message="__('No posts yet')"/>
+        </div>
+    @else
+        <div class="curve-slider-post-container">
+            <x-ui.slider :items="['xs' => 1, 'sm' => 2, 'lg' => 3, 'xl' => 5]" autoplay :interval="8000" :edge="48"
+                         :label="$title">
+                @foreach($posts as $post)
+                    <div class="item">
+                        <a class="curve-post-item" href="{{ $post->webUrl() }}">
+                            <x-ui.image :src="$post->imgUrl()" :alt="$post->title" :width="$thumb[0]" :height="$thumb[1]"/>
+                            <span class="curve-post-title">{{ $post->title }}</span>
+                        </a>
                     </div>
                 @endforeach
-            </div>
+            </x-ui.slider>
         </div>
-    </div>
-
-    <div id="curve-post-bottom">
-
-    </div>
-</section>
+    @endif
+    <div class="curve-edge curve-edge--bottom" aria-hidden="true"></div>
+</x-ui.section>

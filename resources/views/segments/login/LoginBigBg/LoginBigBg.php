@@ -3,30 +3,27 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 use Illuminate\Support\Facades\File;
 
 class LoginBigBg
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_jpg';
-        $setting->value = null;
-        $setting->type = 'FILE';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part.' background image';
-        $setting->save();
+        PartSetting::add($part, 'jpg', 'FILE', null, __('Background image'), 12);
+        PartSetting::select($part, 'layout', [
+            'overlay' => __('Form over image'),
+            'split' => __('Image beside form'),
+        ], 'overlay', __('Layout'), 6);
 
-        File::copy(__DIR__.'/../../default-assets/bg-girl.jpg',public_path('upload/images/').$part->area_name . '.' . $part->part.'.jpg');
+        File::copy(__DIR__ . '/../../default-assets/bg-girl.jpg', public_path('upload/images/') . $part->area_name . '.' . $part->part . '.jpg');
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_jpg')->first()?->delete();
-
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

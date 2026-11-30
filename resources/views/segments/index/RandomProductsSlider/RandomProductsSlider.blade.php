@@ -1,20 +1,24 @@
-<section class="RandomProductsSlider live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
-    <div class="{{gfx()['container']}}">
-        <h2 class="pt-5 pb-3">
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h2>
-        <div class="random-slider">
-            @foreach(\App\Models\Product::where('status',1)->inRandomOrder()->limit(getSetting($data->area_name.'_'.$data->part.'_limit'))->get() as $product)
-                <div class="item slider-content">
-                    <a href="{{$product->webUrl()}}">
-                        <img src="{{$product->imgUrl()}}" alt="{{$product->name}}">
-                        <h3>
-                            {{$product->name}}
-                        </h3>
+@php
+    $limit = max(1, min(20, (int) partSetting($data, 'limit', 10) ?: 10));
+    $products = \App\Models\Product::where('status', 1)->inRandomOrder()->limit($limit)->get();
+    $thumb = imageSizeConvertValidate('product_thumb');
+    $title = partSetting($data, 'title');
+@endphp
+<x-ui.section :data="$data">
+    <x-ui.heading :title="$title" :action-url="productsUrl()" :action-label="__('All products')"/>
+    @if($products->isEmpty())
+        <x-ui.empty icon="ri-shopping-bag-3-line" :message="__('No products yet')"/>
+    @else
+        <x-ui.slider class="random-slider" :items="['xs' => 1, 'sm' => 2, 'lg' => 3, 'xl' => 4]" autoplay :interval="5000"
+                     :gutter="8" :label="$title">
+            @foreach($products as $product)
+                <div class="item">
+                    <a class="random-item" href="{{ $product->webUrl() }}">
+                        <x-ui.image :src="$product->thumbUrl()" :alt="$product->name" :width="$thumb[0]" :height="$thumb[1]"/>
+                        <span class="random-name">{{ $product->name }}</span>
                     </a>
                 </div>
-
             @endforeach
-        </div>
-    </div>
-</section>
+        </x-ui.slider>
+    @endif
+</x-ui.section>

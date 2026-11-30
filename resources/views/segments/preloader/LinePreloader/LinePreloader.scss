@@ -1,10 +1,50 @@
-#LinePreloader {
-    // scss
+@use "../../../../sass/foundation" as *;
+
+.LinePreloader {
     position: fixed;
-    top: 0;
+    z-index: 999999;
+    inset-block-start: 0;
     inset-inline-start: 0;
-    height: 3px;
     width: 0;
-    background: var(--xshop-primary);
-    z-index: 999;
+    height: 3px;
+    background: var(--x-primary);
+    pointer-events: none;
+    animation:
+        LinePreloader-progress 8s cubic-bezier(0.1, 0.6, 0.2, 1) forwards,
+        LinePreloader-fallback var(--x-duration-slow) var(--x-ease) 10s forwards;
+    transition:
+        width var(--x-duration-slow) var(--x-ease),
+        opacity var(--x-duration-slow) var(--x-ease);
+
+    &.is-done {
+        width: 100%;
+        animation: none;
+    }
+
+    &.is-hidden {
+        opacity: 0;
+    }
+
+    @include reduced-motion {
+        width: 100%;
+        opacity: 0.6;
+        animation: LinePreloader-fallback 0s linear 10s forwards;
+        transition: none;
+    }
+}
+
+@keyframes LinePreloader-progress {
+    from {
+        width: 0;
+    }
+    to {
+        width: 90%;
+    }
+}
+
+@keyframes LinePreloader-fallback {
+    to {
+        visibility: hidden;
+        opacity: 0;
+    }
 }

@@ -271,7 +271,10 @@ function logAdmin($method, $cls, $id): void
  */
 function gfx()
 {
-    return \App\Models\Gfx::pluck('value', 'key');
+    if (!app()->bound('xshop.gfx')) {
+        app()->instance('xshop.gfx', \App\Models\Gfx::pluck('value', 'key'));
+    }
+    return app('xshop.gfx');
 }
 
 
@@ -662,6 +665,13 @@ function commentStatuses()
  */
 function validateSettingRequest($setting, $newValue)
 {
+    if ($setting->type === 'SELECT') {
+        $options = array_map('strval', array_keys($setting->getData()['options'] ?? []));
+        if ($options !== [] && !in_array((string)$newValue, $options, true)) {
+            return $options[0];
+        }
+        return $newValue;
+    }
     if (!$setting->is_basic) {
         return $newValue;
     }
@@ -733,7 +743,7 @@ function imageSizeConvertValidate($size)
     $s = getSetting($size);
 
     if ($s == null) {
-        $configSize = config('app.media' . $size);
+        $configSize = config('app.media.' . $size);
 
         $t = explode('x', $configSize ?: '500x500');
     } else {
@@ -798,7 +808,7 @@ function hasPart($areaName)
 function getParts($areaName, $custom = null)
 {
     if ($custom != null) {
-        $customs = Part::where('custom', $custom)->orderBy('sort');
+        $customs = Part::whereRaw('LOWER(custom) = ?', [mb_strtolower($custom)])->orderBy('sort');
 
         if ($customs->exists()) {
             return $customs->get();
@@ -815,11 +825,37 @@ function getParts($areaName, $custom = null)
 }
 
 
+function productGridBlade(): string
+{
+    static $blade = null;
+    if ($blade === null) {
+        $area = Area::where('name', 'product-grid')->first();
+        $blade = $area ? $area->defPart() : 'segments.product_grid.DefaultProductGrid.DefaultProductGrid';
+    }
+    return $blade;
+}
+
+
 /**
  * get setting by group
  * @param $group
  * @return array
  */
+function pageHeading(): string
+{
+    if (app()->bound('xshop.page-heading')) {
+        return 'h2';
+    }
+    app()->instance('xshop.page-heading', true);
+
+    return 'h1';
+}
+
+function partSetting($part, string $name, mixed $default = null): mixed
+{
+    return $part instanceof \App\Models\Part ? \App\Support\PartSetting::get($part, $name, $default) : $default;
+}
+
 function getSettingsGroup($group)
 {
     $result = [];
@@ -841,20 +877,64 @@ function getSettingsGroup($group)
  */
 function getGrayscaleTextColor($bgColor)
 {
-    // Convert the provided background color to RGB
-    $bgRgb = sscanf($bgColor, "#%02x%02x%02x");
-
-    // Calculate the luminance of the background color
-    $luminance = (0.299 * $bgRgb[0] + 0.587 * $bgRgb[1] + 0.114 * $bgRgb[2]) / 255;
-
-    // Determine the best color for text based on luminance
-    if ($luminance > 0.5) {
-        $textColor = '#000000'; // Black text
-    } else {
-        $textColor = '#ffffff'; // White text
+    if (hexToRgb($bgColor) === null) {
+        return null;
     }
 
-    return $textColor;
+    return contrastRatio($bgColor, '#000000') >= contrastRatio($bgColor, '#ffffff') ? '#000000' : '#ffffff';
+}
+
+function hexToRgb(?string $hex): ?array
+{
+    $hex = ltrim(trim((string)$hex), '#');
+    if (strlen($hex) === 3 || strlen($hex) === 4) {
+        $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    }
+    if (!preg_match('/^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/', $hex)) {
+        return null;
+    }
+
+    return [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+}
+
+function relativeLuminance(string $hex): float
+{
+    $rgb = hexToRgb($hex) ?? [0, 0, 0];
+    $channels = array_map(function ($value) {
+        $value /= 255;
+        return $value <= 0.03928 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+    }, $rgb);
+
+    return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+}
+
+function contrastRatio(string $first, string $second): float
+{
+    $a = relativeLuminance($first);
+    $b = relativeLuminance($second);
+
+    return (max($a, $b) + 0.05) / (min($a, $b) + 0.05);
+}
+
+function readableColor(?string $color, ?string $background, float $minimum = 4.5): ?string
+{
+    $rgb = hexToRgb($color);
+    if ($rgb === null || hexToRgb($background) === null) {
+        return $color;
+    }
+
+    $target = contrastRatio($background, '#000000') >= contrastRatio($background, '#ffffff') ? [0, 0, 0] : [255, 255, 255];
+    $candidate = sprintf('#%02x%02x%02x', ...$rgb);
+    for ($step = 1; $step <= 20 && contrastRatio($candidate, $background) < $minimum; $step++) {
+        $mix = $step / 20;
+        $candidate = sprintf('#%02x%02x%02x', ...array_map(
+            fn($channel, $goal) => (int)round($channel + ($goal - $channel) * $mix),
+            $rgb,
+            $target
+        ));
+    }
+
+    return $candidate;
 }
 
 /**
@@ -998,7 +1078,7 @@ function getCategorySubCatsBySetting($key, $limit = 10, $order = 'id', $dir = "D
 {
     $c = Category::with('children')->where('id', getSetting($key) ?? 1)->first();
     if ($c == null) {
-        return [];
+        return collect();
     }
     return $c->children()->orderBy($order, $dir)->limit($limit)->get();
 }
@@ -1664,7 +1744,9 @@ function getPagesSet($key, $limit = 4, $orderBy = 'id', $asc = 'ASC')
  */
 function getGroupsSet($key, $limit = 4, $orderBy = 'sort', $asc = 'ASC')
 {
-    return \App\Models\Group::with('posts')->whereIn('id', json_decode(getSetting($key) ?? '[]'))->where('hide', 0)->limit($limit)->orderBy($orderBy, $asc)->get();
+    $ids = json_decode(getSetting($key) ?: '[]', true);
+
+    return \App\Models\Group::with('posts')->whereIn('id', is_array($ids) ? $ids : [])->where('hide', 0)->limit($limit)->orderBy($orderBy, $asc)->get();
 }
 
 

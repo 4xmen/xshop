@@ -23,7 +23,6 @@ class Area extends Model
         'clip',
         'clips',
         'clips_page',
-        'comments',
         'compare',
         'customer',
         'floats',
@@ -79,7 +78,10 @@ class Area extends Model
 
     public function defPart()
     {
-        $p = $this->parts()->first();
+        $p = $this->parts()->orderBy('sort')->first();
+        if ($p === null) {
+            return 'segments.product_grid.DefaultProductGrid.DefaultProductGrid';
+        }
         return 'segments.' . $p->segment . '.' . $p->part . '.' . $p->part;
     }
 }

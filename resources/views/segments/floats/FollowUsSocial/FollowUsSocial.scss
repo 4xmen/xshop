@@ -1,30 +1,61 @@
-#FollowUsSocial {
-    z-index: 99;
+@use "../../../../sass/foundation" as *;
+
+.FollowUsSocial {
     position: fixed;
-    inset-inline-start: -125px;
-    bottom: 10rem;
-    transform: rotateZ(90deg);
-    width: 300px;
-    span{
-        display: inline-block;
-        font-size: 27px;
-        padding: .5rem;
-        position:relative;
-        top: -2px;
+    z-index: var(--x-z-fixed);
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--x-space-1);
+    padding: var(--x-space-2) var(--x-space-1);
+    border: 1px solid var(--x-border);
+    border-inline-start: 0;
+    border-start-end-radius: var(--x-radius-lg);
+    border-end-end-radius: var(--x-radius-lg);
+    background: var(--x-surface);
+    box-shadow: var(--x-shadow-md);
+    color: var(--x-text);
+    transform: translateY(-50%);
+
+    @include up(md) {
+        display: flex;
     }
-    a,a:visited{
-        font-size: 35px;
-        color: black;
-        padding: 0 2px;
-        transition: 600ms;
-        &:hover{
-            color: dodgerblue;
-            background: white;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__label {
+        padding-block: var(--x-space-2);
+        color: var(--x-muted);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-bold);
+        writing-mode: vertical-rl;
+        white-space: nowrap;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--x-control-h);
+        height: var(--x-control-h);
+        border-radius: var(--x-radius-pill);
+        color: var(--x-text);
+        font-size: 1.5rem;
+        text-decoration: none;
+        @include transition(background-color, color);
+        @include focus-ring;
+
+        &:visited {
+            color: var(--x-text);
         }
 
-    }
-    i{
-        transform: rotateZ(-90deg);
-        display: inline-block;
+        @include hover {
+            background: var(--x-primary-soft);
+            color: var(--x-primary-ink);
+        }
     }
 }

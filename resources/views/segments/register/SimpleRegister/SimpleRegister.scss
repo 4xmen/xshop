@@ -1,16 +1,69 @@
-.SimpleRegister {
-    // scss
+@use "../../../../sass/foundation" as *;
 
-    min-height: 64vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    #email-register{
-        margin: auto;
-        max-width: 450px;
-        background: var(--xshop-primary);
-        color: var(--xshop-diff);
-        padding: 1rem;
-        border-radius: var(--xshop-border-radius);
+.SimpleRegister {
+    .register-shell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 64vh;
+    }
+
+    .register-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        width: 100%;
+        max-width: 28rem;
+        padding: var(--x-space-5);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius-lg);
+        background: var(--x-surface);
+        box-shadow: var(--x-shadow-md);
+        color: var(--x-text);
+
+        @include cq-up(md) {
+            padding: var(--x-space-6);
+        }
+    }
+
+    .register-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        background: var(--x-primary-soft);
+        color: var(--x-primary-ink);
+        font-size: var(--x-fs-xl);
+    }
+
+    .register-title {
+        margin: 0;
+        color: var(--x-text);
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        text-align: center;
+    }
+
+    .form-label {
+        margin-block-end: var(--x-space-1);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-medium);
+    }
+
+    .form-control {
+        min-height: var(--x-control-h);
+        border-color: var(--x-border-strong);
+        border-radius: var(--x-radius-sm);
+        background-color: var(--x-surface);
+        color: var(--x-text);
+
+        &:focus {
+            border-color: var(--x-primary);
+            box-shadow: 0 0 0 3px var(--x-primary-soft);
+        }
     }
 }

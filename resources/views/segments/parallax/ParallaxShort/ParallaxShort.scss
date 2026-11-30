@@ -1,7 +1,56 @@
+@use "../../../../sass/foundation" as *;
+
 .ParallaxShort {
-    // scss
+    --parallax-short-h: 21.875rem;
+    display: flex;
+    align-items: center;
+    min-height: var(--parallax-short-h);
+    background-color: var(--x-primary);
+    background-image: linear-gradient(color-mix(in srgb, var(--x-black) 40%, transparent), color-mix(in srgb, var(--x-black) 40%, transparent)), var(--parallax-short-image, none);
+    background-position: center;
     background-size: cover;
-    background-attachment: fixed;
-    height: 350px;
-    color: var(--xshop-diff);
+    background-attachment: scroll;
+    color: var(--x-on-overlay);
+
+    @include pointer-fine {
+        background-attachment: fixed;
+    }
+
+    @include reduced-motion {
+        background-attachment: scroll;
+    }
+
+    &.parallax-short--medium {
+        --parallax-short-h: clamp(24rem, 55vh, 34rem);
+    }
+
+    &.parallax-short--tall {
+        --parallax-short-h: clamp(28rem, 80vh, 48rem);
+    }
+
+    > * {
+        width: 100%;
+    }
+
+    .parallax-short-body {
+        padding-block: var(--x-space-7);
+    }
+
+    .x-head {
+        margin: 0;
+    }
+
+    .x-head__text {
+        max-width: 48rem;
+    }
+
+    .x-title,
+    .x-subtitle {
+        color: inherit;
+    }
+
+    .x-subtitle {
+        font-size: var(--x-fs-lg);
+        opacity: 0.92;
+    }
 }

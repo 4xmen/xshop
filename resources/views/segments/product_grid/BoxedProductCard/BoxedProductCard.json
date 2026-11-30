@@ -1,0 +1,17 @@
+{
+    "name": "BoxedProductCard",
+    "version": "1.0",
+    "author": "xStack",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Bordered, centered product card with an add-to-cart button over the bottom of the image.",
+    "packages": [],
+    "base": "DefaultProductGrid",
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "boxed"
+    ]
+}

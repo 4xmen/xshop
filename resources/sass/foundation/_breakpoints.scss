@@ -1,0 +1,47 @@
+@use "sass:map";
+
+$breakpoints: (
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+);
+
+$container-name: x;
+
+@function bp($name) {
+    @if not map.has-key($breakpoints, $name) {
+        @error "Unknown breakpoint `#{$name}`. Use one of: #{map.keys($breakpoints)}";
+    }
+    @return map.get($breakpoints, $name);
+}
+
+@mixin up($name) {
+    @media (min-width: bp($name)) {
+        @content;
+    }
+}
+
+@mixin down($name) {
+    @media (max-width: bp($name) - 0.02px) {
+        @content;
+    }
+}
+
+@mixin between($from, $to) {
+    @media (min-width: bp($from)) and (max-width: bp($to) - 0.02px) {
+        @content;
+    }
+}
+
+@mixin cq-up($name) {
+    @container #{$container-name} (min-width: #{bp($name)}) {
+        @content;
+    }
+}
+
+@mixin cq-down($name) {
+    @container #{$container-name} (max-width: #{bp($name) - 0.02px}) {
+        @content;
+    }
+}

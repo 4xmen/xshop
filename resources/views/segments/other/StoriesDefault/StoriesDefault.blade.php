@@ -1,64 +1,89 @@
-<section class="StoriesDefault live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
+@php
+    $stories = \App\Models\Story::where('status', '1')->orderBy('sort')->get();
+    $title = partSetting($data, 'title');
+    $link = partSetting($data, 'link');
+    $timeout = max(3, min(30, (int) partSetting($data, 'timeout', 10) ?: 10));
+@endphp
+<section class="StoriesDefault live-setting" data-live="{{ $data->area_name . '_' . $data->part }}"
+         data-like-url="{{ route('client.story.like') }}"
+         data-comment-url="{{ route('client.comment.submit') }}"
+         data-timeout="{{ $timeout }}">
+    <div class="{{ gfx()['container'] ?? 'container' }}">
+        @if(filled($title))
+            <h2 class="story-default-title">
+                @if(filled($link) && $link !== '#')
+                    <a href="{{ $link }}">{{ $title }}</a>
+                @else
+                    {{ $title }}
+                @endif
+            </h2>
+        @endif
+        @if($stories->isEmpty())
+            <x-ui.empty icon="ri-donut-chart-line" :message="__('No stories yet')"/>
+        @else
+            <ul class="story-default-list">
+                @foreach($stories as $story)
+                    <li class="story-default-item">
+                        <button type="button" class="story-default-trigger" data-index="{{ $loop->index }}"
+                                aria-haspopup="dialog" aria-label="{{ $story->title }}">
+                            <x-ui.image :src="$story->imgUrl()" :alt="$story->title" width="64" height="64"/>
+                        </button>
+                        <span class="story-default-name" aria-hidden="true">{{ $story->title }}</span>
+                    </li>
+                @endforeach
+            </ul>
 
-        <a href="{{getSetting($data->area_name.'_'.$data->part.'_link')}}" class="mb-2">
-            <h6>
-                {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-            </h6>
-        </a>
-        <input type="hidden" id="like-url" value="{{route('client.story.like')}}">
-        <input type="hidden" id="story-comment-url" value="{{route('client.comment.submit')}}">
-        <input type="hidden" id="def-story-timeout"
-               value="{{getSetting($data->area_name.'_'.$data->part.'_timeout')}}">
-        <ul class="story-default-list">
-            @foreach(\App\Models\Story::where('status','1')->orderBy('sort')->get() as $k => $story)
-                <li class="story-default-item" data-title="{{$story->title}}"
-                    data-desc="{{$story->description}}" data-like-count="{{$story->likes}}"
-                    data-comment-count="{{$story->commentCount()}}" data-file="{{$story->url()}}">
-                    <img src="{{$story->imgUrl()}}" alt="{{$story->title}}">
-                </li>
-            @endforeach
-        </ul>
-
-        <div id="story-modal">
-            <div class="modal-content">
-                <ul class="slides">
-                    @foreach(\App\Models\Story::where('status','1')->orderBy('sort')->get() as $k => $story)
-                        <li class="slide">
-                            @if($story->ext == 'mp4')
-                                <video src="{{$story->url()}}"></video>
-                            @else
-                                <img src="{{$story->url()}}" alt="{{$story->title}}">
-                            @endif
-                            <div class="story-footer">
-                                <h3>
-                                    {{$story->title}}
-                                </h3>
-                                <p>
-                                    {{$story->description}}
-                                </p>
-                                <span class="like" data-id="{{$story->id}}">
-                                    <b>
-                                        {{$story->likes}}
-                                    </b>
-                                    <i class="ri-heart-line"></i>
-                                </span>
-{{--                                <span class="comment">--}}
-{{--                                    {{$story->commentCount()}}--}}
-{{--                                </span>--}}
-
-
-                            </div>
-                                <div class="input-group mb-3 p-3 comment" data-bs-theme="dark" >
-                                    <input type="text" class="form-control" placeholder="{{__("leave comment...")}}"  aria-describedby="button-addon2">
-                                    <button class="btn btn-outline-secondary send-story-comment" type="button" data-id="{{$story->id}}">
-                                        <i class="ri-send-plane-line"></i>
+            <div class="story-modal" id="story-modal" role="dialog" aria-modal="true"
+                 aria-label="{{ filled($title) ? $title : __('Stories') }}" hidden>
+                <div class="modal-content">
+                    <div class="progress-container" aria-hidden="true">
+                        @foreach($stories as $story)
+                            <span class="progress-bar"><span class="fill"></span></span>
+                        @endforeach
+                    </div>
+                    <ul class="slides">
+                        @foreach($stories as $story)
+                            <li class="slide" data-id="{{ $story->id }}">
+                                @if($story->ext == 'mp4')
+                                    <video src="{{ $story->url() }}" poster="{{ $story->imgUrl() }}"
+                                           preload="metadata" playsinline muted></video>
+                                @else
+                                    <x-ui.image :src="$story->url()" :alt="$story->title" width="1080" height="1920"/>
+                                @endif
+                                <div class="story-footer">
+                                    <div class="story-caption">
+                                        <h3>{{ $story->title }}</h3>
+                                        @if(filled($story->description))
+                                            <p>{{ $story->description }}</p>
+                                        @endif
+                                    </div>
+                                    <button type="button" class="like" data-id="{{ $story->id }}" aria-label="{{ __('Like') }}">
+                                        <b>{{ $story->likes }}</b>
+                                        <i class="ri-heart-line" aria-hidden="true"></i>
                                     </button>
                                 </div>
-                        </li>
-                    @endforeach
-                </ul>
+                                <form class="comment" data-id="{{ $story->id }}">
+                                    <input type="text" class="story-comment-input" placeholder="{{ __('leave comment...') }}"
+                                           aria-label="{{ __('leave comment...') }}">
+                                    <button type="submit" class="send-story-comment" data-id="{{ $story->id }}"
+                                            aria-label="{{ __('Send') }}">
+                                        <i class="ri-send-plane-line x-flip-ltr" aria-hidden="true"></i>
+                                    </button>
+                                </form>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="nav-zone prev" aria-label="{{ __('Previous') }}"></button>
+                    <button type="button" class="nav-zone next" aria-label="{{ __('Next') }}"></button>
+                    <button type="button" class="story-sound" aria-label="{{ __('Unmute') }}"
+                            data-label-mute="{{ __('Mute') }}" data-label-unmute="{{ __('Unmute') }}" hidden>
+                        <i class="ri-volume-mute-line" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="close-btn" aria-label="{{ __('Close') }}">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
-        </div>
+        @endif
     </div>
 </section>

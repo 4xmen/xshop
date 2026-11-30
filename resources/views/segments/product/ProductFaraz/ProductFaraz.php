@@ -3,54 +3,30 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class ProductFaraz
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_text';
-        $setting->value = "<p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. At eligendi itaque unde? </p>";
-        $setting->size = 12;
-        $setting->type = 'EDITOR';
-        $setting->title =  $part->area_name . ' ' . $part->part. ' content';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_color';
-        $setting->value = '#111111';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'faraz-color']);
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part .' menu text color';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_bg';
-        $setting->value = '#ffffff';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'faraz-bg']);
-        $setting->size = 6;
-        $setting->title =  $part->area_name . ' ' . $part->part .' background color';
-        $setting->save();
-
-
+        PartSetting::add($part, 'text', 'EDITOR', '<p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. At eligendi itaque unde? </p>', __('Side box content'), 12);
+        PartSetting::add($part, 'color', 'COLOR', '#111111', __('Box text color'), 6, ['name' => 'faraz-color']);
+        PartSetting::add($part, 'bg', 'COLOR', '#ffffff', __('Box background color'), 6, ['name' => 'faraz-bg']);
     }
-    public static function onRemove(Part $part = null)
-    {
 
-        Setting::where('key',$part->area_name . '_' . $part->part.'_text')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_color')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_bg')->first()?->delete();
-    }
-    public static function onMount(Part $part = null)
+    public static function onRemove(?Part $part = null)
     {
+    }
+
+    public static function onMount(?Part $part = null, $model = null)
+    {
+        if ($part === null || $model === null || !method_exists($model, 'approvedComments')) {
+            return $part;
+        }
+        $part->comments = $model->approvedComments()->with('children')->whereNull('parent_id')->orderByDesc('id')->get();
+        $part->commentable_type = get_class($model);
+        $part->commentable_id = $model->id;
+
         return $part;
     }
 }

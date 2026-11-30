@@ -1,31 +1,137 @@
+@use "../../../../sass/foundation" as *;
+
 .LianaInvoice {
-    .inv-footer{
-        border: 1px solid gray;
-        padding: 1rem;
-        border-radius: var(--xshop-border-radius);
+    .liana-sheet {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-5);
+        padding: var(--x-space-4);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius-lg);
+        background: var(--x-surface);
+
+        @include cq-up(md) {
+            padding: var(--x-space-6);
+        }
     }
 
-
-    .liana-logo{
-        height: 64px;
-        margin-top: 2rem;
+    .liana-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--x-space-4);
     }
 
-
-    .qr-code{
-        max-width: 150px;
+    .liana-brand {
+        display: flex;
+        align-items: center;
+        gap: var(--x-space-3);
+        min-width: 0;
     }
-    @media print {
-        &{
-            font-size: 90%;
+
+    .liana-logo {
+        width: auto;
+        height: 4rem;
+        max-width: 8rem;
+        object-fit: contain;
+    }
+
+    .liana-shop {
+        margin: 0;
+        color: var(--x-muted);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-bold);
+    }
+
+    .liana-title {
+        margin: 0;
+        font-size: var(--x-fs-2xl);
+        font-weight: var(--x-fw-black);
+    }
+
+    .qr-code {
+        width: 7rem;
+        height: auto;
+        border-radius: var(--x-radius-sm);
+        background: var(--x-white);
+
+        @include cq-up(md) {
+            width: 9.375rem;
         }
-        .qr-code{
-            max-width: 100%;
+    }
+
+    .liana-meta {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-3);
+        margin: 0;
+
+        @include cq-up(sm) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-        .liana-logo{
-            width: 64px;
-            margin-top: 0;
+
+        div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--x-space-1) var(--x-space-2);
+            min-width: 0;
         }
+
+        dt {
+            color: var(--x-muted);
+            font-weight: var(--x-fw-medium);
+
+            &::after {
+                content: ":";
+            }
+        }
+
+        dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .liana-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .liana-table {
+        --bs-table-bg: transparent;
+        --bs-table-color: var(--x-text);
+        --bs-table-striped-color: var(--x-text);
+        --bs-table-striped-bg: var(--x-surface-2);
+        --bs-table-border-color: var(--x-border);
+        min-width: 32rem;
+        margin: 0;
+
+        thead th {
+            background: var(--x-surface-2);
+        }
+
+        tfoot td {
+            font-weight: var(--x-fw-medium);
+        }
+    }
+
+    .inv-footer {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+        padding: var(--x-space-4);
+        border: 1px solid var(--x-border-strong);
+        border-radius: var(--x-radius);
+
+        p {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .liana-note {
+        padding-block-start: var(--x-space-3);
+        border-block-start: 1px solid var(--x-border);
     }
 }
-

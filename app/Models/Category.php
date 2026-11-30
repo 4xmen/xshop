@@ -54,7 +54,7 @@ class Category extends Model
     public function imgUrl()
     {
         if ($this->image == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('optimized/categories/' . $this->image. '.webp');
@@ -71,7 +71,7 @@ class Category extends Model
     public function imgOriginalUrl()
     {
         if ($this->image == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('categories/' . $this->image);
@@ -80,7 +80,7 @@ class Category extends Model
     public function bgUrl()
     {
         if ($this->bg == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('optimized/categories/' . $this->bg. '.webp');
@@ -89,7 +89,7 @@ class Category extends Model
     public function bgOriginalUrl()
     {
         if ($this->bg == null) {
-            return asset('/assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
 
         return \Storage::url('categories/' . $this->bg);

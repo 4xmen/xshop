@@ -1,0 +1,9 @@
+@use "../../../../sass/foundation" as *;
+
+.Handle {
+    .x-grid {
+        @include cq-up(md) {
+            --x-cols: 2;
+        }
+    }
+}

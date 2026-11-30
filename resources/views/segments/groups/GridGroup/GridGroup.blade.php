@@ -1,18 +1,21 @@
-<section class='GridGroup live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
+@php
+    $groupsKey = $data->area_name . '_' . $data->part . '_groups';
+    $groups = is_array(json_decode((string) getSetting($groupsKey), true)) ? getGroupsSet($groupsKey) : collect();
+@endphp
+<x-ui.section :data="$data">
+    @if($groups->isEmpty())
+        <x-ui.empty icon="ri-folder-line"/>
+    @else
         <div class="grid-grp-container">
-            @foreach(getGroupsSet($data->area_name.'_'.$data->part.'_groups') as $group)
-                <div class="grid-grp-item">
-                    <i class="ri-quote-text"></i>
-                    <a href="{{$group->webUrl()}}">
-                        <img src="{{$group->imgUrl()}}" alt="{{$group->name}}">
-                        <h3>
-                            {{$group->name}}
-                        </h3>
-                    </a>
-                    {{--                <img src="{{$clip->imgUrl()}}" alt="">--}}
-                </div>
+            @foreach($groups as $group)
+                <article class="x-card x-card--link grid-grp-item">
+                    <x-ui.image :src="$group->imgUrl()" :alt="$group->name" width="800" height="800"/>
+                    <i class="ri-quote-text grid-grp-item__icon" aria-hidden="true"></i>
+                    <h3 class="x-card__title">
+                        <a href="{{ $group->webUrl() }}">{{ $group->name }}</a>
+                    </h3>
+                </article>
             @endforeach
         </div>
-    </div>
-</section>
+    @endif
+</x-ui.section>

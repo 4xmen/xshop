@@ -1,0 +1,20 @@
+{
+    "name": "HeroSlider",
+    "version": "2.1",
+    "author": "xshop",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Hero slider for the active slides: text over the image, text beside the image, image with a caption bar, slider with promo tiles, or centered text above the image.",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "overlay",
+        "split",
+        "caption",
+        "mosaic",
+        "minimal"
+    ]
+}

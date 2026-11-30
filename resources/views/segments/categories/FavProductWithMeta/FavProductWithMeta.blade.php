@@ -1,30 +1,31 @@
-@php($productFav = getCategoryProductBySetting($data->area_name.'_'.$data->part,1) )
-@if(count($productFav) > 0)
-<section class="FavProductWithMeta py-5 live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
-    <div class="{{gfx()['container']}}">
-        <h4 class="text-center text-muted">
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h4>
-        <h1 class="text-center my-2">
-            {{$productFav[0]->name}}
-        </h1>
-        <div class="row">
-            @foreach($productFav[0]->fullMeta(4) as $meta)
-
-                <div class="col-md text-center">
-                    <i class="{{$meta['data']['icon']}}"></i>
-                    <h5>
-                        {{$meta['data']['label']}}
-                    </h5>
-                    <p>
-                        {!! $meta['human_value'] !!}
-                    </p>
-                </div>
-            @endforeach
-            <div class="col-12">
-                <img src="{{$productFav[0]->originalOptimizedImageUrl()}}" class="img-fluid" alt=" {{$productFav[0]->name}}" loading="lazy">
-            </div>
-        </div>
-    </div>
-</section>
-@endif
+@php
+    $productFav = collect(getCategoryProductBySetting($data->area_name . '_' . $data->part, 1));
+    $fav = $productFav->first();
+    $favTitle = partSetting($data, 'title');
+    $image = imageSizeConvertValidate('product_image');
+@endphp
+<x-ui.section :data="$data">
+    @if($fav === null)
+        <x-ui.heading :title="$favTitle" align="center"/>
+        <x-ui.empty icon="ri-shopping-bag-3-line" :message="__('No products yet')"/>
+    @else
+        <x-ui.heading :eyebrow="$favTitle" :title="$fav->name" align="center"/>
+        @php($metas = $fav->fullMeta(4))
+        @if(!empty($metas))
+            <ul class="fav-metas">
+                @foreach($metas as $meta)
+                    <li class="fav-meta">
+                        @if(filled($meta['data']['icon'] ?? null))
+                            <i class="{{ $meta['data']['icon'] }}" aria-hidden="true"></i>
+                        @endif
+                        <h3 class="fav-meta-label">{{ $meta['data']['label'] ?? '' }}</h3>
+                        <div class="fav-meta-value">{!! $meta['human_value'] ?? '' !!}</div>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+        <a href="{{ $fav->webUrl() }}" class="fav-image">
+            <x-ui.image :src="$fav->originalOptimizedImageUrl()" :alt="$fav->name" :width="$image[0]" :height="$image[1]"/>
+        </a>
+    @endif
+</x-ui.section>

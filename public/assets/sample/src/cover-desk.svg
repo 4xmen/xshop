@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+<linearGradient id="table" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f0"/><stop offset="1" stop-color="#dfe4e4"/></linearGradient>
+<linearGradient id="book" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05b6b9"/><stop offset="1" stop-color="#027a7c"/></linearGradient>
+<linearGradient id="phone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4043"/><stop offset="1" stop-color="#16181a"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d4f8f"/><stop offset="1" stop-color="#03b2b5"/></linearGradient>
+<radialGradient id="coffee" cx="45%" cy="42%" r="60%"><stop offset="0" stop-color="#8a5a3a"/><stop offset="1" stop-color="#4a2c19"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a7a62"/><stop offset="1" stop-color="#1b4535"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="14" dy="20" stdDeviation="18" flood-color="#1c1c1e" flood-opacity=".18"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#table)"/>
+<g filter="url(#sh)">
+<g transform="rotate(-8 640 520)">
+<rect x="380" y="250" width="520" height="560" rx="18" fill="url(#book)"/>
+<rect x="380" y="250" width="44" height="560" rx="10" fill="#02696b"/>
+<rect x="520" y="420" width="260" height="14" rx="7" fill="#ffffff" opacity=".85"/>
+<rect x="520" y="452" width="180" height="10" rx="5" fill="#ffffff" opacity=".55"/>
+<circle cx="650" cy="600" r="52" fill="none" stroke="#ffffff" stroke-width="10" opacity=".6"/>
+</g>
+<rect x="960" y="560" width="250" height="16" rx="8" fill="#2b2f31" transform="rotate(-24 1085 568)"/>
+<g transform="rotate(10 1180 340)">
+<rect x="1060" y="150" width="240" height="440" rx="34" fill="url(#phone)"/>
+<rect x="1076" y="170" width="208" height="400" rx="22" fill="url(#screen)"/>
+<rect x="1100" y="420" width="160" height="12" rx="6" fill="#ffffff" opacity=".8"/>
+<rect x="1100" y="446" width="110" height="10" rx="5" fill="#ffffff" opacity=".5"/>
+<rect x="1100" y="490" width="160" height="44" rx="12" fill="#ffffff" opacity=".9"/>
+</g>
+<circle cx="1330" cy="790" r="120" fill="#fafafa"/>
+<circle cx="1330" cy="790" r="96" fill="url(#coffee)"/>
+<ellipse cx="1300" cy="760" rx="36" ry="20" fill="#c79a74" opacity=".55"/>
+<path d="M1446 760 a46 46 0 0 1 0 64" fill="none" stroke="#fafafa" stroke-width="22" stroke-linecap="round"/>
+</g>
+<g transform="translate(170 760)" filter="url(#sh)">
+<circle cx="0" cy="0" r="110" fill="#f8f9f9"/>
+<path d="M0 0 C-30 -80 -10 -150 40 -190 C70 -120 50 -50 0 0 Z" fill="url(#leaf)"/>
+<path d="M0 0 C60 -40 130 -40 180 -10 C120 30 60 30 0 0 Z" fill="url(#leaf)" opacity=".85"/>
+<path d="M0 0 C-60 -20 -130 0 -170 40 C-110 60 -50 40 0 0 Z" fill="url(#leaf)" opacity=".75"/>
+</g>
+</svg>

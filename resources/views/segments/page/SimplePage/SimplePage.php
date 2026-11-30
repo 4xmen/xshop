@@ -3,18 +3,24 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
+use App\Support\PartSetting;
 
 class SimplePage
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
+        PartSetting::select($part, 'sidebar', [
+            'none' => __('Without sidebar'),
+            'start' => __('Sidebar at start'),
+            'end' => __('Sidebar at end'),
+        ], 'none', __('Sidebar position'), 6);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

@@ -1,40 +1,73 @@
+@use "../../../../sass/foundation" as *;
+
 .GalleriesList {
-    margin-top: 2rem;
-   .gallrey-item{
-       height: 350px;
-       width: 100%;
-       position: relative;
-       overflow: hidden;
-       border-radius: var(--xshop-border-radius);
+    .galleries-list-title {
+        margin-block-end: var(--x-space-5);
+        font-weight: var(--x-fw-bold);
+    }
 
-       img,h4{
-           position: absolute;
-           left: 0;
-           right: 0;
-           transition: 400ms;
-       }
+    .gallrey-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: clamp(14rem, 40cqi, 22rem);
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        isolation: isolate;
 
-       img{
-           top: 0;
-           height: 100%;
-           width: 100%;
-           object-fit: cover;
-       }
+        &:focus-within {
+            outline: 2px solid var(--x-focus);
+            outline-offset: 2px;
+        }
 
-       h4{
-           bottom: -60px;
-           background: var(--xshop-primary);
-           color: var(--xshop-diff);
-           padding: 11px 0;
-       }
+        @include pointer-fine {
+            &:hover .gallrey-image {
+                transform: scale(1.08);
+            }
+        }
+    }
 
-       &:hover{
-           img{
-                transform: scale(1.4);
-           }
-           h4{
-               bottom: 0;
-           }
-       }
-   }
+    .gallrey-image {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        @include cover;
+        @include transition(transform);
+    }
+
+    .gallrey-title {
+        margin: 0;
+        padding: var(--x-space-3) var(--x-space-4);
+        background: var(--x-primary);
+        color: var(--x-on-primary);
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        text-align: center;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            @include line-clamp(2);
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+            }
+
+            &:focus-visible {
+                outline: none;
+            }
+        }
+    }
+
+    .galleries-list-pagination {
+        display: flex;
+        justify-content: center;
+        margin-block-start: var(--x-space-6);
+        overflow-x: auto;
+    }
 }

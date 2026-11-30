@@ -1,34 +1,33 @@
-<section class='AraMainGroups live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
-        <h1>
-            {{getSetting($data->area->name.'_'.$data->part.'_title')}}
-        </h1>
-        <p>
-            {{getGroupBySetting($data->area->name.'_'.$data->part.'_group')->subtitle}}
-        </p>
+@php
+    $groupKey = $data->area_name . '_' . $data->part . '_group';
+    $mainGroup = \App\Models\Group::find(getSetting($groupKey) ?? 1);
+    $title = getSetting($data->area_name . '_' . $data->part . '_title');
+    $children = getSubGroupSetting($groupKey);
+@endphp
+<x-ui.section :data="$data">
+    <x-ui.heading :title="$title" :subtitle="$mainGroup?->subtitle"/>
+    @if($children->isEmpty())
+        <x-ui.empty icon="ri-folder-line"/>
+    @else
         <div class="ara-row">
-            @foreach(getSubGroupSetting($data->area->name.'_'.$data->part.'_group') as $group)
-                <div class="ara-group">
-                    <a href="{{$group->webUrl()}}">
-
-                        <img src="{{$group->imgUrl()}}" class="img-fluid" alt=" {{$group->name}}">
-                        <div class="ara-data">
-                            <h3>
-                                {{$group->name}}
-                            </h3>
-                            <p>
-                                {{$group->subtitle}}
-                            </p>
-                        </div>
-                    </a>
-                </div>
+            @foreach($children as $child)
+                <article class="x-card x-card--link ara-group">
+                    <x-ui.image :src="$child->imgUrl()" :alt="$child->name" width="600" height="450"/>
+                    <div class="ara-data">
+                        <h3 class="x-card__title">
+                            <a href="{{ $child->webUrl() }}">{{ $child->name }}</a>
+                        </h3>
+                        @if(filled($child->subtitle))
+                            <p>{{ $child->subtitle }}</p>
+                        @endif
+                    </div>
+                </article>
             @endforeach
         </div>
-
-        <div class="mt-3 text-center">
-            <a href="{{getGroupBySetting($data->area->name.'_'.$data->part.'_group')->webUrl()}}" class="btn btn-outline-primary">
-                {{getSetting($data->area->name.'_'.$data->part.'_title')}}
-            </a>
+    @endif
+    @if($mainGroup && filled($title))
+        <div class="ara-more">
+            <x-ui.button :href="$mainGroup->webUrl()" variant="outline">{{ $title }}</x-ui.button>
         </div>
-    </div>
-</section>
+    @endif
+</x-ui.section>

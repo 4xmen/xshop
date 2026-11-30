@@ -1,35 +1,81 @@
-#AparatGallery {
-    // scss
+@use "../../../../sass/foundation" as *;
+
+.AparatGallery {
+    .aparat-empty {
+        padding-block: var(--x-section-y);
+    }
+
     #aparat-main-image {
-        height: 80vh;
+        display: block;
         width: 100%;
+        height: clamp(16rem, 80vh, 56rem);
+        background: var(--x-surface-2);
         object-fit: cover;
     }
 
     .aparat-list {
-
         display: flex;
         overflow-x: auto;
+        overscroll-behavior-x: contain;
         scroll-behavior: smooth;
-        scrollbar-width: none; /* Firefox */
-        -ms-overflow-style: none; /* Internet Explorer 10+ */
-
-        .aparat-item {
-            min-width: 350px;
-            display: inline-block;
-
-            .aparat-link {
-                img {
-                    height: 20vh;
-                    width: 100%;
-                    object-fit: cover;
-                }
-            }
-        }
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
 
         &::-webkit-scrollbar {
-            display: none; /* WebKit */
+            display: none;
+        }
+
+        @include reduced-motion {
+            scroll-behavior: auto;
         }
     }
 
+    .aparat-item {
+        flex: 0 0 auto;
+        width: min(70%, 21.875rem);
+        scroll-snap-align: start;
+
+        @include cq-up(md) {
+            width: 21.875rem;
+        }
+    }
+
+    .aparat-link {
+        position: relative;
+        display: block;
+        @include focus-ring;
+
+        &:focus-visible {
+            outline-offset: -2px;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: clamp(7rem, 20vh, 12rem);
+            object-fit: cover;
+            -webkit-user-drag: none;
+            user-select: none;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-block-end: 3px solid transparent;
+            background: color-mix(in srgb, var(--x-black) 25%, transparent);
+            @include transition(background-color, border-color);
+        }
+
+        &[aria-current="true"]::after {
+            border-color: var(--x-primary);
+            background: transparent;
+        }
+
+        @include hover {
+            &::after {
+                background: transparent;
+            }
+        }
+    }
 }

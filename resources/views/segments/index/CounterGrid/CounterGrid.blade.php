@@ -1,18 +1,28 @@
-<section id='CounterGrid' class=' live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}}">
-
-        <div class="row">
-            @for($i = 1; $i <= \Resources\Views\Segments\CounterGrid::$count; $i++)
-                <div class="col-lg-3 col-md-6">
-                    <i class="{{getSetting($data->area_name.'_'.$data->part.'_icon'.$i)}}"></i>
-                    <h3>
-                        {{getSetting($data->area_name.'_'.$data->part.'_title'.$i)}}
-                    </h3>
-                    <div class="grid-counter" data-min="0" data-max="{{getSetting($data->area_name.'_'.$data->part.'_number'.$i)}}">
-                        0
-                    </div>
-                </div>
-            @endfor
-        </div>
-    </div>
-</section>
+@php
+    $items = [];
+    for ($i = 1; $i <= \Resources\Views\Segments\CounterGrid::$count; $i++) {
+        $items[] = [
+            'icon' => partSetting($data, 'icon' . $i),
+            'title' => partSetting($data, 'title' . $i),
+            'number' => (int) partSetting($data, 'number' . $i, 0),
+        ];
+    }
+@endphp
+<x-ui.section :data="$data" id="CounterGrid" variant="secondary">
+    <ul class="x-grid counter-list">
+        @foreach($items as $item)
+            <li class="counter-item">
+                @if(filled($item['icon']))
+                    <i class="{{ $item['icon'] }} counter-icon" aria-hidden="true"></i>
+                @endif
+                @if(filled($item['title']))
+                    <h3 class="counter-title">{{ $item['title'] }}</h3>
+                @endif
+                <p class="counter-number">
+                    <span class="x-sr-only">{{ number_format($item['number']) }}</span>
+                    <span class="grid-counter" data-min="0" data-max="{{ $item['number'] }}" aria-hidden="true">{{ number_format($item['number']) }}</span>
+                </p>
+            </li>
+        @endforeach
+    </ul>
+</x-ui.section>

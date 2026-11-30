@@ -3,95 +3,43 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 use Database\Factories\PostFactory;
 
 class CounterPlus
 {
-    public static $count = 4 ;
-    public static function onAdd(Part $part = null)
+    public static $count = 4;
+
+    public static function onAdd(?Part $part = null)
     {
+        PartSetting::add($part, 'bg', 'COLOR', '#ffffff', __('Item background'), 6, ['name' => 'counter-plus-item-bg']);
+        PartSetting::add($part, 'color', 'COLOR', '#000000', __('Item text color'), 6, ['name' => 'counter-plus-item-text-color']);
 
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_bg';
-        $setting->value = '#ffffff';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'counter-plus-item-bg']);
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part .' counter plus item bg';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_color';
-        $setting->value = '#000000';
-        $setting->type = 'COLOR';
-        $setting->data = json_encode(['name' => 'counter-plus-item-text-color']);
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part .' counter plus item bg';
-        $setting->save();
-
-        $icon = PostFactory::$icons;
-
-
+        $icons = PostFactory::$icons;
         for ($i = 1; $i <= self::$count; $i++) {
-            shuffle($icon);
-
-            $setting = new Setting();
-            $setting->section = 'theme';
-            $setting->key = $part->area_name . '_' . $part->part.'_title'.$i;
-            $setting->value =  "Counter ".$i;
-            $setting->size = 4;
-            $setting->type = 'TEXT';
-            $setting->title =  $part->area_name . ' ' . $part->part. ' title '.$i;
-            $setting->save();
-
-            $setting = new Setting();
-            $setting->section = 'theme';
-            $setting->key = $part->area_name . '_' . $part->part.'_icon'.$i;
-            $setting->value = $icon[0];
-            $setting->size = 6;
-            $setting->type = 'ICON';
-//        $setting->data = json_encode(['xmin' => 2, 'xmax' => 6]);
-            $setting->title =  $part->area_name . ' ' . $part->part. ' icon '.$i;
-            $setting->save();
-
-
-            $setting = new Setting();
-            $setting->section = 'theme';
-            $setting->key = $part->area_name . '_' . $part->part.'_link'.$i;
-            $setting->value =  "#".$i;
-            $setting->size = 6;
-            $setting->type = 'TEXT';
-//        $setting->data = json_encode(['xmin' => 2, 'xmax' => 90]);
-            $setting->title =  $part->area_name . ' ' . $part->part. ' link '.$i;
-            $setting->save();
-
-            $setting = new Setting();
-            $setting->section = 'theme';
-            $setting->key = $part->area_name . '_' . $part->part.'_number'.$i;
-            $setting->value = rand(100,4000);
-            $setting->size = 4;
-            $setting->type = 'NUMBER';
-            $setting->data = json_encode(['xmin' => 0, 'xmax' => 9007199254740992]);
-            $setting->title =  $part->area_name . ' ' . $part->part. ' number '.$i;
-            $setting->save();
+            shuffle($icons);
+            PartSetting::add($part, 'title' . $i, 'TEXT', 'Counter ' . $i, __('Title') . ' ' . $i, 4);
+            PartSetting::add($part, 'icon' . $i, 'ICON', $icons[0], __('Icon') . ' ' . $i, 6);
+            $link = PartSetting::add($part, 'link' . $i, 'TEXT', '#' . $i, __('Link') . ' ' . $i, 6);
+            if ($link !== null) {
+                $link->ltr = true;
+                $link->save();
+            }
+            PartSetting::add($part, 'number' . $i, 'NUMBER', rand(100, 4000), __('Number') . ' ' . $i, 4, ['xmin' => 0, 'xmax' => 9007199254740992]);
         }
+
+        PartSetting::select($part, 'variant', [
+            'cards' => __('Cards'),
+            'band' => __('Coloured band'),
+        ], 'cards', __('Style'), 6);
+        PartSetting::add($part, 'suffix', 'TEXT', '+', __('Number suffix'), 6);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        for ($i = 1; $i <= self::$count; $i++) {
-            Setting::where('key',$part->area_name . '_' . $part->part.'_title'.$i)->first()?->delete();
-            Setting::where('key',$part->area_name . '_' . $part->part.'_icon'.$i)->first()?->delete();
-            Setting::where('key',$part->area_name . '_' . $part->part.'_number'.$i)->first()?->delete();
-            Setting::where('key',$part->area_name . '_' . $part->part.'_link'.$i)->first()?->delete();
-
-        }
-        Setting::where('key',$part->area_name . '_' . $part->part.'_bg')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_color')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

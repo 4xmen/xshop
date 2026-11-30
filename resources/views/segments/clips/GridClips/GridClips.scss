@@ -1,129 +1,116 @@
-.GridClips {
-    // scss
-    padding: 3rem 0;
+@use "../../../../sass/foundation" as *;
 
+.GridClips {
     .grid-video-container {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-        grid-template-rows: repeat(2, 1fr);
-        height: 70vh; // Set the height of the grid
-        width: 100%; // Full width of the container
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: row dense;
+        grid-auto-rows: 9rem;
+        gap: var(--x-space-3);
+
+        @include cq-up(lg) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: clamp(10rem, 18cqi, 17rem);
+        }
     }
 
     .grid-clip-item {
-        border-radius: var(--xshop-border-radius);
-        overflow: hidden;
         position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-width: 0;
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        isolation: isolate;
 
-        i{
-            position: absolute;
-            top: 1rem;
-            inset-inline-end: 1rem;
-            z-index: 3;
-            padding: .3rem;
-            background: #ffffff66;
-            font-size: 30px;
-            display: inline-block;
-            border-radius: var(--xshop-border-radius);
-            backdrop-filter: blur(7px);
-        }
-        h3{
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            text-align: center;
-            background: var(--xshop-diff);
-            padding: 1rem;
-            background: #ffffff66;
-            color: black;
-            backdrop-filter: blur(7px);
-            opacity: 0;
-            transition: 400ms;
-            transform: translateY(-50%);
-        }
-        img {
-            object-fit: cover;
-            transition: 400ms;
-            width: 100%;
-            height: 100%;
-        }
-
-        &:hover{
-            h3{
-                opacity: 1;
-            }
-
-            img{
-                transform: rotateZ(3deg) scale(1.3) ;
-                filter: contrast(1.7) grayscale(.75);
-            }
-        }
-
-        // First item (half of the grid)
         &:nth-child(1) {
-            grid-column: 1 / 3; // Span columns 1 and 2
-            grid-row: 1 / 3; // First row
+            grid-column: 1 / -1;
+            grid-row: span 2;
         }
 
-        // Second item (25% width, 50% height)
-        &:nth-child(2) {
-            grid-column: 3; // Third column
-            grid-row: 1 / 2; // First row
-        }
-
-        // Third item (25% width, 50% height)
+        &:nth-child(2),
         &:nth-child(3) {
-            grid-column: 3; // Fourth column
-            grid-row: 2 / 3; // First row
+            grid-column: 1;
         }
 
-        // Fourth item (full height, 25% width)
         &:nth-child(4) {
-            grid-column: 4; // Third column
-            grid-row: 1 / 3; // Second row
+            grid-column: 2;
+            grid-row: span 2;
+        }
+
+        @include cq-up(lg) {
+            &:nth-child(1) {
+                grid-column: 1 / span 2;
+            }
+
+            &:nth-child(2),
+            &:nth-child(3) {
+                grid-column: 3;
+            }
+
+            &:nth-child(4) {
+                grid-column: 4;
+            }
+        }
+
+        &:focus-within {
+            outline: 2px solid var(--x-focus);
+            outline-offset: 2px;
+        }
+
+        @include pointer-fine {
+            &:hover .grid-clip-image {
+                transform: scale(1.08);
+            }
         }
     }
 
-    /*-992px width*/
-    @media (max-width: 992px) {
+    .grid-clip-image {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        @include cover;
+        @include transition(transform);
+    }
 
-        .grid-video-container {
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            grid-template-rows: repeat(4, 1fr);
-        }
+    .grid-clip-icon {
+        position: absolute;
+        inset-block-start: var(--x-space-3);
+        inset-inline-end: var(--x-space-3);
+        display: inline-flex;
+        padding: var(--x-space-1);
+        border-radius: var(--x-radius-sm);
+        background: color-mix(in srgb, var(--x-surface) 60%, transparent);
+        backdrop-filter: blur(7px);
+        color: var(--x-text);
+        font-size: 1.5rem;
+    }
 
-        .grid-clip-item {
+    .grid-clip-title {
+        margin: 0;
+        padding: var(--x-space-6) var(--x-space-3) var(--x-space-3);
+        background: linear-gradient(to top, var(--x-overlay), transparent);
+        color: var(--x-on-overlay);
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
 
-            // First item (half of the grid)
-            &:nth-child(1) {
-                grid-column: 1 / 5; // Span columns 1 and 2
-                grid-row: 1 / 3; // First row
+        a {
+            color: inherit;
+            text-decoration: none;
+            @include line-clamp(2);
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
             }
 
-            // Second item (25% width, 50% height)
-            &:nth-child(2) {
-                grid-column: 1  / 3; // Third column
-                grid-row: 3 / 4; // First row
+            &:focus-visible {
+                outline: none;
             }
-
-            // Third item (25% width, 50% height)
-            &:nth-child(3) {
-                grid-column: 1 / 3; // Fourth column
-                grid-row: 4 / 5; // First row
-            }
-
-            // Fourth item (full height, 25% width)
-            &:nth-child(4) {
-                grid-column:  3 / 5; // Third column
-                grid-row: 3 / 5; // Second row
-            }
-        }
-
-        h3{
-            font-size: 17px;
         }
     }
 }

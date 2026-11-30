@@ -1,0 +1,17 @@
+{
+    "name": "CenteredHeader",
+    "version": "1.0",
+    "author": "xshop",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Centered header: logo in the middle, actions on the side and the navigation on its own row",
+    "packages": [],
+    "base": "SiteHeader",
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "centered"
+    ]
+}

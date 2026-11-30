@@ -1,196 +1,194 @@
-<section id='ProductYasamin' class=' live-setting' data-live="{{$data->area_name.'_'.$data->part}}" >
-    <div class="row">
-        <div class="col-lg-5">
-            <div class="ps-2">
-                <nav aria-label="breadcrumb" class="pt-1 my-2">
-                    <ol class="breadcrumb">
+@php
+    $category = $product->category;
+    $media = $product->getMedia();
+    $imageSize = imageSizeConvertValidate('product_image');
+    $otherCategories = $category
+        ? $product->categories()->where('id', '<>', $category->id)->get()
+        : $product->categories()->get();
+    $tags = $product->tags;
+    $metas = $product->fullMeta();
+    $related = \App\Models\Product::whereIn('id', $product->relatedProduct())->get();
+@endphp
+<x-ui.section :data="$data" id="ProductYasamin" class="product-page" spacing="tight">
+    <div class="yac-layout">
+        <div class="yac-info">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb yac-breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{{ homeUrl() }}">{{ config('app.name') }}</a>
+                    </li>
+                    @if($category)
                         <li class="breadcrumb-item">
-                            <a href="{{homeUrl()}}">
-                                {{config('app.name')}}
-                            </a>
+                            <a href="{{ $category->webUrl() }}">{{ $category->name }}</a>
                         </li>
-                        <li class="breadcrumb-item">
-                            <a href="{{$product->category->webUrl()}}">
-                                {{$product->category->name}}
-                            </a>
-                        </li>
-                        <li class="breadcrumb-item active" aria-current="page">
-                            {{$product->name}}
-                        </li>
-                    </ol>
-                </nav>
-                <h1>
-                    {{$product->name}}
-                </h1>
-            </div>
-            <div class="yac-product-data">
-                <rate-input xtitle="{{__("Rate")}}" xname="" :xvalue="{{$product->rate}}"></rate-input>
-            </div>
-            @if($product->sku != null && $product->sku != '')
-                <div class="yac-product-data">
+                    @endif
+                    <li class="breadcrumb-item active" aria-current="page">{{ $product->name }}</li>
+                </ol>
+            </nav>
+            @php($hTag = pageHeading())<{{ $hTag }} class="yac-title">{{ $product->name }}</{{ $hTag }}>
 
-                    <span>
-                        {{__("SKU")}}:
-                    </span>
-                    <b class="float-end">
-                        {{$product->sku}}
-                    </b>
+            <div class="yac-product-data yac-rating">
+                <rate-input xtitle="{{ __('Rate') }}" xname="" :xvalue="{{ (float) $product->average_rating }}"></rate-input>
+            </div>
+
+            @if(filled($product->sku))
+                <div class="yac-product-data yac-row">
+                    <span>{{ __('SKU') }}:</span>
+                    <b>{{ $product->sku }}</b>
                 </div>
             @endif
-            <div class="row text-center">
-                <div id="price" class="col">
-                    {{$product->getPrice()}}
-                </div>
 
+            <div class="yac-price x-price">
+                <span id="price" class="yac-price__now">{{ $product->getPrice() }}</span>
                 @if($product->hasDiscount())
-                    <div id="price-old" class="col">
-                        {{$product->oldPrice()}}
-                    </div>
+                    <del id="price-old" class="x-price__old">{{ $product->oldPrice() }}</del>
                 @endif
             </div>
-            <br>
-            @if($product->stock_status == 'IN_STOCK')
 
-                @if($product->quantities()->count()>0)
-                    <quantities-add-to-card
-                        :qz='@json($product->quantities)'
-                        :props='@json(usableProp($product->category->props))'
-                        currency="{{config('app.currency.symbol')}}"
-                        card-link="{{ route('client.product-card-toggle',$product->slug) }}"
-                        :translate='@json(['add-to-card' => __('Add to card')])'
-                        @if($product->hasDiscount())
-                            :discount='@json($product->activeDiscounts()->first())'
-                        @endif
-                    ></quantities-add-to-card>
+            <div class="yac-buy">
+                @if($product->stock_status == 'IN_STOCK')
+                    @if($product->quantities()->count()>0)
+                        <quantities-add-to-card
+                            :qz='@json($product->quantities)'
+                            :props='@json(usableProp($category?->props))'
+                            currency="{{config('app.currency.symbol')}}"
+                            card-link="{{ route('client.product-card-toggle',$product->slug) }}"
+                            :translate='@json(['add-to-card' => __('Add to card')])'
+                            @if($product->hasDiscount())
+                                :discount='@json($product->activeDiscounts()->first())'
+                            @endif
+                        ></quantities-add-to-card>
+                    @else
+                        <a href="{{ route('client.product-card-toggle',$product->slug) }}"
+                           class="add-to-card x-btn x-btn--lg x-btn--block">
+                            <i class="ri-shopping-bag-3-line" aria-hidden="true"></i>
+                            {{ __('Add to card') }}
+                        </a>
+                    @endif
                 @else
-                    <a href="{{ route('client.product-card-toggle',$product->slug) }}"
-                       class="btn btn-outline-primary add-to-card btn-lg">
-                        <i class="ri-shopping-bag-3-line"></i>
-                        {{__("Add to card")}}
-                    </a>
+                    <span class="x-btn x-btn--lg x-btn--block x-btn--outline" aria-disabled="true">
+                        <i class="ri-shopping-bag-3-line" aria-hidden="true"></i>
+                        {{ __('Not available') }}
+                    </span>
                 @endif
+            </div>
 
-            @else
-                <a
-                    class="btn btn-primary disabled">
-                    <i class="ri-shopping-bag-3-line"></i>
-                    {{__("Not available")}}
-                </a>
-            @endif
-            <h4>
-                {{__("Description")}}
-            </h4>
-            <div class="p-3">
-                <div class="alert alert-info">
-                    {{$product->excerpt}}
+            <h2 class="x-title x-title--sm">{{ __('Description') }}</h2>
+            <div class="yac-description">
+                @if(filled($product->excerpt))
+                    <p class="yac-excerpt">{{ $product->excerpt }}</p>
+                @endif
+                <div class="x-prose yac-prose">
+                    {!! fixShortCode($product->description) !!}
+                    @if(filled(trim((string) $product->table)))
+                        {!! $product->table !!}
+                    @endif
                 </div>
-                 {!! fixShortCode($product->description) !!}
 
-                @if($product->table != null || trim($product->table) != '')
-                    {!! $product->table !!}
-                @endif
-
-                <table class="table table-striped  table-striped">
-                    <tr class="text-center">
-                        <th class="w-50">
-                            {{__("Item")}}
-                        </th>
-                        <th>
-                            {{__("Value")}}
-                        </th>
-                    </tr>
-                    @foreach($product->fullMeta() as $meta)
-                        <tr>
-                            <td>
-                                <i class="{{$meta['data']->icon}}"></i>
-                                &nbsp;
-                                {{$meta['data']->label}}
-                            </td>
-                            <td class="text-center">
-                                {!! $meta['human_value'] !!}
-                            </td>
+                @if(!empty($metas))
+                <div class="yac-scroll">
+                    <table class="table table-striped yac-meta">
+                        <tr class="text-center">
+                            <th class="w-50">{{ __('Item') }}</th>
+                            <th>{{ __('Value') }}</th>
                         </tr>
-                    @endforeach
-                </table>
+                        @foreach($metas as $meta)
+                            <tr>
+                                <td>
+                                    <i class="{{ $meta['data']->icon }}" aria-hidden="true"></i>
+                                    {{ $meta['data']->label }}
+                                </td>
+                                <td class="text-center">{!! $meta['human_value'] !!}</td>
+                            </tr>
+                        @endforeach
+                    </table>
+                </div>
+                @endif
 
                 @if(auth('customer')->check())
-                    <form id="rating-form" method="post" data-url="{{route('client.rate')}}">
+                    <form id="rating-form" method="post" data-url="{{ route('client.rate') }}" class="yac-rate">
                         @csrf
-                        <input type="hidden" name="rateable_id" value="{{$product->id}}">
-                        <input type="hidden" name="rateable_type" value="{{\App\Models\Product::class}}">
+                        <input type="hidden" name="rateable_id" value="{{ $product->id }}">
+                        <input type="hidden" name="rateable_type" value="{{ \App\Models\Product::class }}">
                         @foreach($product->evaluations() as $e)
-                            <rate-input xtitle="{{$e->title}}" xname="rate[{{ $e->id }}]" :xvalue="{{detectRateCustomer(\App\Models\Product::class,$product->id,$e->id)}}"></rate-input>
+                            <rate-input xtitle="{{ $e->title }}" xname="rate[{{ $e->id }}]"
+                                        :xvalue="{{ detectRateCustomer(\App\Models\Product::class, $product->id, $e->id) }}"></rate-input>
                             <hr>
                         @endforeach
-                        <button class="btn btn-primary w-100">
-                            <i class="ri-send-plane-line"></i>
+                        <button type="submit" class="x-btn x-btn--block">
+                            <i class="ri-send-plane-line" aria-hidden="true"></i>
+                            {{ __('Send') }}
                         </button>
                     </form>
                 @endif
             </div>
 
+            @if($category || $otherCategories->isNotEmpty())
+                <div class="yac-product-data">
+                    <span>{{ __('Categories') }}:</span>
+                    @foreach($otherCategories as $cat)
+                        <a href="{{ $cat->webUrl() }}">{{ $cat->name }}</a>@if(!$loop->last || $category),@endif
+                    @endforeach
+                    @if($category)
+                        <a href="{{ $category->webUrl() }}">{{ $category->name }}</a>
+                    @endif
+                </div>
+            @endif
+            @if($tags->isNotEmpty())
+                <div class="yac-product-data">
+                    <span>{{ __('Tags') }}:</span>
+                    <ul class="x-chips">
+                        @foreach($tags as $tag)
+                            <li>
+                                <a href="{{ tagUrl($tag->slug) }}" class="tag">
+                                    <i class="ri-price-tag-line" aria-hidden="true"></i>
+                                    {{ $tag->name }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        </div>
 
-            @if($product->categories()->count() > 0)
-                <div class="yac-product-data">
-                    <span>
-                        {{__("Categories")}}:
-                    </span>
-                    @foreach($product->categories()->where('id','<>',$product->category->id)->get() as $cat)
-                        <a href="{{$cat->webUrl()}}">
-                            {{$cat->name}},
-                        </a>
-                    @endforeach
-                    <a href="{{$product->category->webUrl()}}">
-                        {{$product->category->name}}
-                    </a>
-                </div>
-            @endif
-            @if($product->tags()->count() > 0)
-                <div class="yac-product-data">
-                    <span>
-                        {{__("Tags")}}:
-                    </span>
-                    @foreach($product->tags as $tag)
-                        <a href="{{tagUrl($tag->slug)}}" class="tag me-2">
-                            <i class="ri-price-tag-line"></i>
-                            {{$tag->name}}
-                        </a>
-                    @endforeach
-                </div>
-            @endif
-        </div>
-        <div class="col-lg-7">
+        <div class="yac-gallery">
             <div id="yac-images">
-                @foreach($product->getMedia() as $media)
-                    <div class="item">
-                        <a href="{{$media->getUrl('product-image')}}" class="glightbox"
-                           data-gallery="yac-products">
-                            <img src="{{$media->getUrl('product-image')}}" alt="{{$product->name}}">
+                <div id="preview" class="yac-mosaic">
+                    @forelse($media as $k => $item)
+                        <a href="{{ $item->getUrl('product-image') }}" class="glightbox item" data-gallery="yac-products"
+                           aria-label="{{ __('Zoom image') }} {{ $k + 1 }}">
+                            <x-ui.image :src="$item->getUrl('product-image')" :alt="$product->name"
+                                        :width="$imageSize[0]" :height="$imageSize[1]" :lazy="$k > 0"/>
                         </a>
-                    </div>
-                @endforeach
+                    @empty
+                        <span class="item">
+                            <x-ui.image :src="$product->imgUrl()" :alt="$product->name"
+                                        :width="$imageSize[0]" :height="$imageSize[1]" :lazy="false"/>
+                        </span>
+                    @endforelse
+                </div>
             </div>
-        </div>
-        <div class="container-fluid">
-            <h3 class="mt-4">
-                {{__("Related products")}}
-            </h3>
-            <div id="rel-products" class="mb-2">
-                @foreach(\App\Models\Product::whereIn('id', $product->relatedProduct())->get() as $p)
-                    <div class="item">
-                        @include(\App\Models\Area::where('name','product-grid')->first()->defPart(),['product' => $p])
-                    </div>
-                @endforeach
-            </div>
-        </div>
-        <div id="hidden-images">
-            @foreach($product->getMedia() as $k => $media)
-                <a href="{{$media->getUrl()}}" class="glightbox"
-                   data-gallery="aria-products">
-                    <img src="{{$media->getUrl('product-image')}}" id="hidden-img-{{$k}}"
-                         alt="{{$product->name}}">
-                </a>
-            @endforeach
         </div>
     </div>
-</section>
+
+    @if($related->isNotEmpty())
+        <div class="yac-related">
+            <x-ui.heading :title="__('Related products')"/>
+            <x-ui.slider id="rel-products" :items="['xs' => 2, 'md' => 3, 'lg' => 4]" :autoplay="true"
+                         :label="__('Related products')">
+                @foreach($related as $p)
+                    <x-ui.product-card :product="$p"/>
+                @endforeach
+            </x-ui.slider>
+        </div>
+    @endif
+
+    <div id="hidden-images" hidden>
+        @foreach($media as $k => $item)
+            <a href="{{ $item->getUrl() }}" tabindex="-1">
+                <x-ui.image :src="$item->getUrl('product-image')" id="hidden-img-{{ $k }}" :alt="$product->name"
+                            :width="$imageSize[0]" :height="$imageSize[1]"/>
+            </a>
+        @endforeach
+    </div>
+</x-ui.section>

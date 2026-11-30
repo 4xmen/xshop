@@ -12,7 +12,7 @@
                 @include($p['blade'],['data' => $p['data']])
             @endforeach
         @endif
-            @foreach(getParts($area,'$product'.$product->id) as $part)
+            @foreach(getParts($area,'product'.$product->id) as $part)
                 @php($p = $part->getBladeWithData($product))
                 @include($p['blade'],['data' => $p['data']])
             @endforeach

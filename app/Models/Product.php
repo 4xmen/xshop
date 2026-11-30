@@ -246,11 +246,23 @@ class Product extends Model implements HasMedia
         if (!$this->isAvailable()) {
             return false;
         }
-        return $this->discounts()
-                ->where(function ($query) {
-                    $query->where('expire', '>=', date('Y-m-d'))
-                        ->orWhereNull('expire');
-                })->count() > 0;
+        return $this->activeDiscount() !== null;
+    }
+
+    private function activeDiscount()
+    {
+        return $this->relationLoaded('activeDiscounts')
+            ? $this->activeDiscounts->first()
+            : $this->activeDiscounts()->first();
+    }
+
+    private function basePrice()
+    {
+        if ($this->relationLoaded('quantities')) {
+            return $this->quantities->isEmpty() ? $this->price : $this->quantities->min('price');
+        }
+
+        return $this->quantities()->count() == 0 ? $this->price : $this->quantities()->min('price');
     }
 
 
@@ -259,7 +271,7 @@ class Product extends Model implements HasMedia
         if ($this->getMedia()->count() > 0) {
             return $this->getMedia()[$this->image_index]->getUrl('product-image');
         } else {
-            return asset('assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
     }
 
@@ -268,7 +280,7 @@ class Product extends Model implements HasMedia
         if ($this->getMedia()->count() > 0) {
             return $this->getMedia()[$this->image_index]->getUrl();
         } else {
-            return asset('assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
     }
 
@@ -277,7 +289,7 @@ class Product extends Model implements HasMedia
         if ($this->getMedia()->count() > 0) {
             return $this->getMedia()[$this->image_index]->getUrl('product-optimized');
         } else {
-            return asset('assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
     }
 
@@ -286,7 +298,7 @@ class Product extends Model implements HasMedia
         if ($this->getMedia()->count() > 0 && isset($this->getMedia()[1])) {
             return $this->getMedia()[1]->getUrl('product-image');
         } else {
-            return asset('assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
     }
 
@@ -295,7 +307,7 @@ class Product extends Model implements HasMedia
         if ($this->getMedia()->count() > 0) {
             return $this->getMedia()[$this->image_index]->getUrl('product-thumb');
         } else {
-            return asset('assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
     }
 
@@ -304,7 +316,7 @@ class Product extends Model implements HasMedia
         if ($this->getMedia()->count() > 0 && isset($this->getMedia()[1])) {
             return $this->getMedia()[1]->getUrl('product-thumb');
         } else {
-            return asset('assets/upload/logo.svg');
+            return asset('assets/sample/placeholder.webp');
         }
     }
 
@@ -352,19 +364,14 @@ class Product extends Model implements HasMedia
 
     public function getPrice()
     {
-        $price = 0;
-        if ($this->quantities()->count() == 0) {
-            $price = $this->price;
-        } else {
-            $price = $this->quantities()->min('price');
-        }
+        $price = $this->basePrice();
 
         if (!$this->isAvailable()) {
             return __('Unavailable');
         }
 
         if ($this->hasDiscount()) {
-            $d = $this->activeDiscounts()->first();
+            $d = $this->activeDiscount();
             if ($d->type == 'PRICE') {
                 $price -= $d->amount;
             } else {
@@ -381,12 +388,7 @@ class Product extends Model implements HasMedia
 
     public function oldPricePure()
     {
-        $price = 0;
-        if ($this->quantities()->count() == 0) {
-            $price = $this->price;
-        } else {
-            $price = $this->quantities()->min('price');
-        }
+        $price = $this->basePrice();
 
         if ($price == 0 || $price == '' || $price == null) {
             return __("Call us!");
@@ -397,12 +399,7 @@ class Product extends Model implements HasMedia
 
     public function oldPrice()
     {
-        $price = 0;
-        if ($this->quantities()->count() == 0) {
-            $price = $this->price;
-        } else {
-            $price = $this->quantities()->min('price');
-        }
+        $price = $this->basePrice();
 
         if ($price == 0 || $price == '' || $price == null) {
             return __("Call us!");

@@ -1,47 +1,55 @@
+@use "../../../../sass/foundation" as *;
+
 .GisooVideo {
-    position: relative;
-    min-height: 60vh;
-    &:before{
-        position: absolute;
-        content: ' ';
-        background: #ffffff33;
-        backdrop-filter: blur(12px);
-        width: 45%;
-        right: -25%;
-        top: 0;
-        z-index: 70;
-        bottom: .5rem;
-        transform: skewX(var(--gisso-deg-1));
-    }
-    &:after{
-        position: absolute;
-        content: ' ';
-        background: #ffffff33;
-        backdrop-filter: blur(12px);
-        width: 45%;
-        left: -25%;
-        top: 0;
-        z-index: 70;
-        bottom: .5rem;
-        transform: skewX(var(--gisso-deg-2));
-    }
-    // scss
-    video{
+    overflow: hidden;
+
+    .gisoo-stage {
         position: relative;
+        min-height: 60vh;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            inset-block: 0 var(--x-space-2);
+            width: 45%;
+            background: color-mix(in srgb, var(--x-white) 20%, transparent);
+            backdrop-filter: blur(12px);
+            pointer-events: none;
+        }
+
+        &::before {
+            right: -45%;
+            transform: skewX(var(--gisso-deg-1, 35deg));
+        }
+
+        &::after {
+            left: -45%;
+            transform: skewX(var(--gisso-deg-2, 35deg));
+        }
+
+        @include cq-up(sm) {
+            &::before {
+                right: -25%;
+            }
+
+            &::after {
+                left: -25%;
+            }
+        }
+    }
+
+    .gisoo-video {
+        position: relative;
+        z-index: 1;
+        display: block;
         width: 100%;
-        z-index: 60;
         min-height: 60vh;
         object-fit: cover;
     }
 
-    /*-500px width*/
-    @media (max-width: 500px) {
-        &:before{
-            right: -45%;
-        }
-        &:after{
-            left: -45%;
-        }
+    .gisoo-empty {
+        margin-block: var(--x-section-y);
     }
-
 }

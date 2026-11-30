@@ -1,115 +1,111 @@
-<section class="tech-hero py-4 TechHero live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="{{gfx()['container']}} px-3 px-xl-4">
-
-        @php($products = \App\Models\Product::with('category')->whereIn('category_id',json_decode(getSetting($data->area_name.'_'.$data->part.'_categories'))??[])->where('status',1)->orderByDesc('stock_quantity')->limit(5)->get())
-        <div class="row g-3">
-
-            <div class="col-12 col-lg-8">
-                <div class='SliderHero'>
-                    @foreach($products as $k => $product)
+@php
+    $ids = json_decode((string) getSetting($data->area_name . '_' . $data->part . '_categories'), true);
+    $ids = is_array($ids) ? array_values(array_filter($ids, 'is_numeric')) : [];
+    $products = \App\Models\Product::with('category')->whereIn('category_id', $ids)->where('status', 1)
+        ->orderByDesc('stock_quantity')->limit(5)->get();
+    $heroes = $products->take(3)->values();
+    $sides = $products->slice(3, 2)->values();
+    $pages = collect(getPagesSet($data->area_name . '_' . $data->part . '_pages'));
+    $image = imageSizeConvertValidate('product_image');
+    $thumb = imageSizeConvertValidate('product_thumb');
+@endphp
+<x-ui.section :data="$data" class="tech-hero">
+    @if($products->isEmpty())
+        <x-ui.empty icon="ri-shopping-bag-3-line" :message="__('No products yet')"/>
+    @else
+        <div @class(['hero-grid', 'hero-grid--side' => $sides->isNotEmpty()])>
+            <div class="hero-main">
+                <x-ui.slider class="SliderHero" :items="['xs' => 1]" autoplay :interval="5000" :nav="false"
+                             :gutter="0" :label="__('Featured products')">
+                    @foreach($heroes as $product)
                         <article class="item pro-hero">
-                            <div>
-                                <span>{{$product->category->name}} / {{$product->name}}</span>
-                                <h1>
-                                    {{$product->name}}
-                                </h1>
-                                <p>
-                                    {{$product->excerpt}}
+                            <div class="pro-hero__content">
+                                <span class="pro-hero__eyebrow">
+                                    @if($product->category)
+                                        {{ $product->category->name }} /
+                                    @endif
+                                    {{ $product->name }}
+                                </span>
+                                <h2 class="pro-hero__title">{{ $product->name }}</h2>
+                                @if(filled($product->excerpt))
+                                    <p class="pro-hero__text">{{ $product->excerpt }}</p>
+                                @endif
+                                <p class="pro-hero__price">
+                                    {{ __('Starting at') }} <strong>{{ $product->getPrice() }}</strong>
                                 </p>
-
-                                <p>
-                                    {{__("Starting at")}} <strong>{{$product->getPrice()}}</strong>
-                                </p>
-
-                                <div>
-                                    <a href="{{$product->category->webUrl()}}" class="btn btn-primary rounded-pill">
-                                        <i class="ri-arrow-right-up-line"></i>
-                                        {{__("Explore Collection")}}
-                                    </a>
-                                    <a href="{{$product->webUrl()}}" class="btn rounded-pill">
-                                        {{__("Discover More")}}
-                                    </a>
+                                <div class="pro-hero__actions">
+                                    @if($product->category)
+                                        <x-ui.button :href="$product->category->webUrl()" icon="ri-arrow-left-up-line x-flip-ltr">
+                                            {{ __('Explore Collection') }}
+                                        </x-ui.button>
+                                    @endif
+                                    <x-ui.button :href="$product->webUrl()" variant="outline">
+                                        {{ __('Discover More') }}
+                                    </x-ui.button>
                                 </div>
                             </div>
-
-                            <img src="{{$product->imgUrl()}}" alt="Pulse Sport smartwatch">
+                            <x-ui.image class="pro-hero__img" :src="$product->imgUrl()" :alt="$product->name"
+                                        :width="$image[0]" :height="$image[1]" :lazy="!$loop->first"/>
                         </article>
-                        @if($k == 2)
-                            @break
-                        @endif
                     @endforeach
-                </div>
-                <div class="box-v">
-                    @foreach($products as $k => $product)
-                        <a href="#" class="prevw-item" onclick="window.nextHeroSlider({{$k}})">
-                            <img src="{{$product->imgUrl()}}" alt="">
-                            <span>
-                            <strong>{{$product->name}}</strong>
-                            <small>From $249</small>
-                        </span>
-                        </a>
-                        @if($k == 2)
-                            @break
-                        @endif
-                    @endforeach
-                </div>
-            </div>
-
-            <div class="col-12 col-lg-4">
-                <div>
-                    @if(isset($products[3]))
-
-                        <article>
-                            <span>{{$products[3]->category->name}}</span>
-                            <h2>{{$products[3]->name}}</h2>
-                            <p>{{$products[3]->excerpt}}</p>
-                            <strong>
-                                {{$products[3]->getPrice()}}
-                            </strong>
-                            <img src="{{$products[3]->imgUrl()}}" alt="{{$products[3]->name}}">
-                            <a href="{{$products[3]->webUrl()}}" aria-label="{{$products[3]->name}}">
-                                <i class="ri-arrow-up-right-line"></i>
-                            </a>
-                        </article>
-                    @endif
-                    @if(isset($products[4]))
-                        <article>
-                            <span>{{$products[4]->category->name}}</span>
-                            <h2>{{$products[4]->name}}</h2>
-                            <p>{{$products[4]->excerpt}}</p>
-                            <strong>
-                                {{$products[4]->getPrice()}}
-                            </strong>
-                            <img src="{{$products[4]->imgUrl()}}" alt="{{$products[4]->name}}">
-                            <a href="{{$products[4]->webUrl()}}" aria-label="{{$products[4]->name}}">
-                                <i class="ri-arrow-up-right-line"></i>
-                            </a>
-                        </article>
-                    @endif
-                </div>
-            </div>
-
-        </div>
-
-        <div class="row g-3 mt-2">
-
-            @foreach(getPagesSet($data->area_name.'_'.$data->part.'_pages') as $page)
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div>
-                        <i class="{{$page->icon}}"></i>
-                        <p>
-                            <a href="{{$page->webUrl()}}">
-                                <strong>
-                                    {{$page->title}}
-                                </strong>
-                            </a>
-                            <span>{{$page->subtitle}}</span>
-                        </p>
+                </x-ui.slider>
+                @if($heroes->count() > 1)
+                    <div class="box-v">
+                        @foreach($heroes as $product)
+                            <button type="button" @class(['prevw-item', 'active' => $loop->first]) data-index="{{ $loop->index }}"
+                                    @if($loop->first) aria-current="true" @endif>
+                                <x-ui.image :src="$product->thumbUrl()" alt="" :width="$thumb[0]" :height="$thumb[1]"/>
+                                <span>
+                                    <strong>{{ $product->name }}</strong>
+                                    <small>{{ $product->getPrice() }}</small>
+                                </span>
+                            </button>
+                        @endforeach
                     </div>
+                @endif
+            </div>
+
+            @if($sides->isNotEmpty())
+                <div class="hero-side">
+                    @foreach($sides as $product)
+                        <article class="side-card">
+                            @if($product->category)
+                                <span class="side-card__eyebrow">{{ $product->category->name }}</span>
+                            @endif
+                            <h3 class="side-card__title">
+                                <a class="side-card__link" href="{{ $product->webUrl() }}">{{ $product->name }}</a>
+                            </h3>
+                            @if(filled($product->excerpt))
+                                <p class="side-card__text">{{ $product->excerpt }}</p>
+                            @endif
+                            <strong class="side-card__price">{{ $product->getPrice() }}</strong>
+                            <x-ui.image class="side-card__img" :src="$product->imgUrl()" :alt="$product->name"
+                                        :width="$image[0]" :height="$image[1]"/>
+                            <span class="side-card__icon" aria-hidden="true">
+                                <i class="ri-arrow-up-right-line"></i>
+                            </span>
+                        </article>
+                    @endforeach
                 </div>
-            @endforeach
+            @endif
         </div>
+    @endif
 
-    </div>
-</section>
-
+    @if($pages->isNotEmpty())
+        <ul class="hero-features">
+            @foreach($pages as $page)
+                <li class="hero-feature">
+                    @if(filled($page->icon))
+                        <i class="{{ $page->icon }}" aria-hidden="true"></i>
+                    @endif
+                    <p>
+                        <a href="{{ $page->webUrl() }}"><strong>{{ $page->title }}</strong></a>
+                        @if(filled($page->subtitle))
+                            <span>{{ $page->subtitle }}</span>
+                        @endif
+                    </p>
+                </li>
+            @endforeach
+        </ul>
+    @endif
+</x-ui.section>

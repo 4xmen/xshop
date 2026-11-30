@@ -1,37 +1,36 @@
-function startCountdownUnder(unixTimestamp) {
+const pad = (n) => (n < 10 ? '0' + n : String(n));
 
-    function updateCountdown() {
-        const now = Math.floor(Date.now() / 1000); // Current time in seconds
-        const remainingTime = unixTimestamp - now;
-
-        if (remainingTime <= 0) {
-            clearInterval(interval);
-        } else {
-            const seconds = remainingTime % 60;
-            const minutes = Math.floor((remainingTime / 60) % 60);
-            const hours = Math.floor((remainingTime / 3600) % 24);
-            const days = Math.floor(remainingTime / 86400);
-
-            document.querySelector('#udcd').innerText = numFixer(days);
-            document.querySelector('#uhcd').innerText = numFixer(hours);
-            document.querySelector('#umcd').innerText = numFixer(minutes);
-            document.querySelector('#uscd').innerText = numFixer(seconds);
+function runCountdown(box) {
+    const target = parseInt(box.dataset.underTs, 10);
+    if (!target) {
+        return;
+    }
+    const units = {};
+    box.querySelectorAll('[data-unit]').forEach((el) => {
+        units[el.dataset.unit] = el;
+    });
+    let timer = null;
+    const tick = () => {
+        const left = Math.max(0, target - Math.floor(Date.now() / 1000));
+        const values = {
+            d: Math.floor(left / 86400),
+            h: Math.floor((left / 3600) % 24),
+            m: Math.floor((left / 60) % 60),
+            s: left % 60,
+        };
+        Object.keys(values).forEach((key) => {
+            if (units[key]) {
+                units[key].textContent = pad(values[key]);
+            }
+        });
+        if (left === 0 && timer !== null) {
+            clearInterval(timer);
         }
-    }
-
-    updateCountdown(); // Initial call to display immediately
-    const interval = setInterval(updateCountdown, 1000);
+    };
+    tick();
+    timer = setInterval(tick, 1000);
 }
 
-function numFixer(x) {
-    if (x < 10) {
-        return '0' + x;
-    }
-    return x.toString();
-}
-
-window.addEventListener('load', function () {
-    if  (document.querySelector('#under-count-down-time-timestamp') != null){
-        startCountdownUnder(parseInt(document.querySelector('#under-count-down-time-timestamp').value));
-    }
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.TimerUnderConstruction [data-under-ts]').forEach(runCountdown);
 });

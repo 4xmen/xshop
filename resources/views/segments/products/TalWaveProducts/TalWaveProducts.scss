@@ -1,58 +1,130 @@
+@use "../../../../sass/foundation" as *;
+
 .TalWaveProducts {
-    margin-top: 1rem;
-    // scss
-    overflow-x: hidden;
-    .content{
-        background: var(--tal-bg-color);
-        color: var(--tal-text-color);
-    }
+    --tal-bg: var(--tal-bg-color, var(--x-primary));
+    --tal-fg: var(--tal-text-color, var(--x-on-primary));
+    overflow: hidden;
+    margin-block-start: var(--x-space-4);
 
-    svg{
-        width: calc(176% + 1.3px);
-        height: 171px;
-        transform: rotateY(180deg) rotateZ(180deg);
+    .tal-wave {
         display: block;
-        left: 50%;
-        position: relative;
+        inline-size: 100%;
+        block-size: clamp(3rem, 2rem + 6vw, 10rem);
+        transform: scaleY(-1);
+
+        path {
+            fill: var(--tal-bg);
+        }
     }
 
-    h1{
-        text-align: center;
-        font-weight: 400;
-        font-size: 35px;
+    .tal-body {
+        margin-block-start: -1px;
+        padding-block: var(--x-space-5) var(--x-section-y);
+        background: var(--tal-bg);
+        color: var(--tal-fg);
     }
 
-    ul{
-        list-style: none;
-        padding-bottom: 2rem;
+    .x-title,
+    .x-subtitle {
+        color: inherit;
+    }
+
+    .x-empty {
+        border-color: color-mix(in srgb, var(--tal-fg) 40%, transparent);
+        color: inherit;
+
+        i {
+            color: inherit;
+        }
+    }
+
+    .tal-tab-control {
         display: flex;
-        align-items: center;
-        justify-content: space-around;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--x-space-2);
+        margin-block-end: var(--x-space-5);
 
-        li{
+        button {
+            min-height: var(--x-control-h-sm);
+            padding-inline: var(--x-space-4);
+            border: 1px solid color-mix(in srgb, var(--tal-fg) 35%, transparent);
+            border-radius: var(--x-radius-pill);
+            background: transparent;
+            color: inherit;
+            font-size: var(--x-fs-sm);
+            font-weight: var(--x-fw-medium);
             cursor: pointer;
-            padding: .5rem;
-            border-bottom: 1px solid transparent;
-            &.active{
-                //text-shadow: 3px 3px 0px #000000;
-                border-bottom: 1px solid var(--tal-text-color);
+            @include transition(background-color, color, border-color);
+            @include focus-ring;
+
+            @include hover {
+                border-color: var(--tal-fg);
+            }
+
+            &[aria-selected="true"] {
+                border-color: var(--tal-fg);
+                background: var(--tal-fg);
+                color: var(--tal-bg);
             }
         }
     }
 
-    .tal-tab{
-        display: none;
+    .tal-row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: var(--x-space-2) var(--x-space-3);
+        padding: var(--x-space-3);
+        border-radius: var(--x-radius);
+        background: var(--x-surface);
+        color: var(--x-text);
+        text-decoration: none;
+        @include transition(box-shadow, transform);
+        @include focus-ring;
 
-        &.active{
-            display: block;
+        @include hover {
+            box-shadow: var(--x-shadow-md);
+            transform: translateY(-2px);
         }
 
-        padding-bottom: 2rem;
-    }
-    .xshop-product-item{
-        color: var(--tal-bg-color);
-        background: var(--tal-text-color);
-        margin-bottom: 1rem;
+        img {
+            grid-row: span 2;
+            inline-size: 4.5rem;
+            block-size: 4.5rem;
+            border-radius: var(--x-radius-pill);
+            object-fit: cover;
+
+            @include cq-up(md) {
+                inline-size: 6rem;
+                block-size: 6rem;
+            }
+        }
     }
 
+    .tal-row__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-1);
+        min-inline-size: 0;
+    }
+
+    .tal-row__name {
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        @include line-clamp(2);
+    }
+
+    .tal-row__excerpt {
+        color: var(--x-muted);
+        font-size: var(--x-fs-sm);
+        @include line-clamp(2);
+    }
+
+    .tal-row__price {
+        color: var(--x-primary-ink);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-bold);
+    }
 }

@@ -1,0 +1,17 @@
+{
+    "name": "MegaFooter",
+    "version": "1.0",
+    "author": "xStack",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https:\/\/xstack.ir",
+    "author_url": "https:\/\/4xmen.ir",
+    "description": "Large footer with a wide brand column, contact and socials, link columns, app and trust badges.",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "mega"
+    ],
+    "base": "SiteFooter"
+}

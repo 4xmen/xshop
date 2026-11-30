@@ -1,51 +1,61 @@
-.MainCategoriesIcon {
-    // scss
-    padding: 4rem;
-    background: var(--cat-icon-bg);
-    position: relative;
-    overflow: hidden;
+@use "../../../../sass/foundation" as *;
 
-    h1 {
-        position: absolute;
-        left: 2rem;
-        top: 1rem;
-        transform: rotateZ(-90deg);
-        white-space: nowrap;
-        font-size: 22px;
-        text-align: center;
-        width: 0;
-    }
+.MainCategoriesIcon {
+    background: var(--cat-icon-bg, var(--x-bg));
 
     .cat-icon-box {
-        background: var(--cat-icon-box);
-        padding: 1rem;
-        border-radius: var(--xshop-border-radius);
+        @include reset-list;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        gap: var(--x-gap);
+        padding: var(--x-space-4);
+        border-radius: var(--x-radius-lg);
+        background: var(--cat-icon-box, var(--x-primary));
 
-        .row {
-            margin: 1rem;
-        }
-
-        .l-box {
-            border-radius: var(--xshop-border-radius);
-            margin: 1rem;
-            background: var(--cat-icon-bg);
-            text-align: center;
-
-
-            img {
-                max-width: 70%;
-                margin: 1rem 0;
-            }
-
+        @include cq-up(md) {
+            padding: var(--x-space-6);
         }
     }
 
-    h4 {
-        padding: 1rem 0 0 0;
-        font-size: 20px;
-        font-weight: 300;
-        color: var(--cat-icon-text) !important;
+    .main-category {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-3);
+        height: 100%;
+        color: var(--cat-icon-text, var(--x-on-primary));
         text-align: center;
+        text-decoration: none;
+        @include focus-ring;
+
+        @include hover {
+            .l-box {
+                transform: translateY(-3px);
+                box-shadow: var(--x-shadow-md);
+            }
+        }
     }
 
+    .l-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        aspect-ratio: 1;
+        padding: 18%;
+        border-radius: var(--x-radius);
+        background: var(--cat-icon-bg, var(--x-surface));
+        @include transition(transform, box-shadow);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    .cat-name {
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-regular);
+    }
 }

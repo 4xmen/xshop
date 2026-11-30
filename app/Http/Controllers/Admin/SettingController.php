@@ -173,7 +173,9 @@ class SettingController extends Controller
     public function liveEdit($slug)
     {
         $settings = Setting::where('active', true)->where('key', 'LIKE', $slug . '%')
-            ->orderBy('section')->get();
+            ->orderBy('section')->get()
+            ->filter(fn($s) => $s->key === $slug || str_starts_with($s->key, $slug . '_'))
+            ->values();
         $cats = Category::all(['id', 'name'])->toArray();
         $catz = array_merge([['id' => 0, 'name' => __('All')]], $cats);
         $menus = Menu::all(['id', 'name']);

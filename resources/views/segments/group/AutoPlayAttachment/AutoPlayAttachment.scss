@@ -1,49 +1,69 @@
+@use "../../../../sass/foundation" as *;
+
 .AutoPlayAttachment {
-    // scss
-    padding: 2rem 0;
-
-    h1 {
-        font-size: 27px;
-        font-weight: 400;
-    }
-
     .autoplay-clip-list {
-        display: flex;
-        column-gap: .5rem;
-    }
-    a{
-        display: block;
-        position: relative;
-        i{
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%,-50%);
-            font-size: 75px;
-            color: white;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--x-space-2);
+
+        @include cq-up(md) {
+            display: flex;
         }
     }
 
     .autoplay-clip-item-group {
-        transition: 700ms;
         flex: 1;
-        video,img {
+        min-width: 0;
+        @include transition(flex-grow);
+
+        @include cq-up(md) {
+            &:hover,
+            &:focus-within {
+                flex-grow: 2;
+            }
+        }
+
+        a {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            border-radius: var(--x-radius);
+            background: var(--x-surface-2);
+            @include focus-ring;
+        }
+
+        video {
+            display: block;
             width: 100%;
-            border-radius: var(--xshop-border-radius);
-            height: 300px;
+            height: 12rem;
             object-fit: cover;
+
+            @include cq-up(md) {
+                height: 18.75rem;
+            }
         }
-        &:hover{
-            flex-grow: 2;
+
+        i {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--x-on-overlay);
+            font-size: 3.5rem;
+            line-height: 1;
+            text-shadow: var(--x-shadow-md);
+            pointer-events: none;
+            @include transition(opacity);
+
+            @include cq-up(md) {
+                font-size: 4.5rem;
+            }
+        }
+
+        &.is-playing i {
+            opacity: 0;
         }
     }
 }
 
-
-/*-768px width*/
-@media (max-width: 768px) {
-    .autoplay-clip-list {
-        display: grid !important;
-        grid-template-columns: repeat(2,1fr) !important;
-    }
-}

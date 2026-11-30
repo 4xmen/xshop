@@ -1,69 +1,63 @@
-.SolidCategories {
+@use "../../../../sass/foundation" as *;
 
+.SolidCategories {
     .solid-grid-container {
         display: grid;
-        grid-template-columns: repeat(30, 1fr);
-        grid-template-rows: repeat(10, 1fr);
-        gap: 10px;
-        height: 600px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-gap);
 
-        .solid-grid-item {
-            background-color: #008080;
-            position: relative;
-            overflow: hidden;
+        @include cq-up(sm) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
 
-            img{
-                transition: 700ms;
-                position: absolute;
-                left: 0;
-                right: 0;
-                top: 0;
-                bottom: 0;
-                object-fit: cover;
-                width: 100%;
-                height: 100%;
-            }
-
-            h2{
-                transition: 700ms;
-                position: absolute;
-                right: 0;
-                left: 0;
-                bottom: 0;
-                padding: 1rem;
-                margin: 0;
-                background: transparent;
-                padding-top: 4rem;
-            }
-
-            &:nth-child(1){
-                grid-column: 1 / 11;
-                grid-row: 1 / 11;
-            }
-            &:nth-child(2){
-                grid-column: 11 / 21;
-                grid-row: 1 / 6;
-            }
-            &:nth-child(3){
-                grid-column: 11 / 21;
-                grid-row: 6 / 11;
-            }
-            &:nth-child(4){
-                grid-column: 21 / 31;
-                grid-row: 1 / 11;
-            }
-
-            &:hover{
-                img{
-                    filter: grayscale(.7);
-                }
-                h2{
-                    background: linear-gradient(0deg,rgba(255, 255, 255, 1) 10%, rgba(255, 255, 255, 0) 100%);
-                }
-            }
-
-
+        @include cq-up(md) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: repeat(2, clamp(12rem, 22vw, 18rem));
+            grid-auto-flow: dense;
         }
     }
 
+    .solid-grid-item {
+        isolation: isolate;
+        min-height: 12rem;
+        border: 0;
+        background: var(--x-surface-2);
+
+        .x-card__media {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            aspect-ratio: auto;
+
+            img {
+                @include transition(transform, filter);
+            }
+        }
+
+        @include cq-down(md) {
+            aspect-ratio: 4 / 3;
+        }
+
+        @include cq-up(md) {
+            &:nth-child(1),
+            &:nth-child(4) {
+                grid-row: span 2;
+            }
+        }
+
+        @include hover {
+            .x-card__media img {
+                filter: grayscale(0.7);
+                transform: scale(1.05);
+            }
+        }
+    }
+
+    .solid-title {
+        margin-block-start: auto;
+        padding: var(--x-space-7) var(--x-space-4) var(--x-space-4);
+        background: linear-gradient(to top, var(--x-overlay), transparent);
+        color: var(--x-on-overlay);
+        font-size: var(--x-fs-xl);
+    }
 }

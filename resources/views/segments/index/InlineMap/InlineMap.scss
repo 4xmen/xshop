@@ -1,11 +1,28 @@
-@import 'leaflet/dist/leaflet.css';
+@use "../../../../sass/foundation" as *;
+@import "leaflet/dist/leaflet.css";
 
-#InlineMap {
-    padding: 0;
-    margin: 0;
-    #mapContainer{
-        height: 400px;
-        &.dark-mode{
+.InlineMap {
+    .map-title {
+        margin-block: var(--x-space-4);
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            @include focus-ring;
+
+            @include hover {
+                color: var(--x-primary-ink);
+            }
+        }
+    }
+
+    .map-container {
+        position: relative;
+        z-index: 0;
+        height: clamp(18rem, 50vh, 25rem);
+        background: var(--x-surface-2);
+
+        &.dark-mode {
             filter: invert(100%) hue-rotate(120deg) brightness(95%) contrast(90%);
         }
     }

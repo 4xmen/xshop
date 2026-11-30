@@ -1,39 +1,75 @@
+@use "../../../../sass/foundation" as *;
+
 .CategoriesGrid {
-    padding: 3rem 0;
-    h1{
-        margin-bottom: 2rem;
-        font-weight: 300;
+    .cat-grid-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--x-gap);
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(var(--cat-cols, 4), minmax(0, 1fr));
+        }
     }
 
-    .row{
-        column-gap: 7px;
+    .cat-grid-item {
+        block-size: 100%;
     }
-    // scss
-    .cat-grid-list{
-        .cat-grid-item{
-            border-radius: var(--xshop-border-radius);
-            overflow: hidden;
-            text-align: center;
-            box-shadow: var(--xshop-shadow);
 
-            h3{
-                font-size: 22px;
-                font-weight: 200;
-                background: var(--xshop-primary);
-                color: var(--xshop-diff);
-                margin-bottom: 0;
-            }
-            img{
-                height: 25vh;
-                object-fit: cover;
-                transition: 400ms;
-                width: 100%;
-            }
+    .x-category-card {
+        text-align: center;
 
-            &:hover{
-                img{
-                    transform: scale(1.7);
-                }
+        .x-card__media img {
+            @include transition(transform);
+            transition-duration: var(--x-duration-slow);
+        }
+
+        @include hover {
+            .x-card__media img {
+                transform: scale(1.15);
+            }
+        }
+
+        .x-card__body {
+            padding: var(--x-space-3);
+            background: var(--x-primary);
+            color: var(--x-on-primary);
+        }
+
+        .x-card__title {
+            font-size: var(--x-fs-base);
+            font-weight: var(--x-fw-regular);
+        }
+    }
+
+    .cat-slider .cat-grid-item {
+        padding-block: var(--x-space-1);
+    }
+
+    .cat-logo-slide {
+        text-align: center;
+    }
+
+    .cat-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        block-size: 4rem;
+        max-inline-size: 100%;
+        border-radius: var(--x-radius-sm);
+        @include focus-ring;
+
+        img {
+            inline-size: auto;
+            max-inline-size: 100%;
+            block-size: 100%;
+            object-fit: contain;
+            opacity: 0.8;
+            @include transition(opacity);
+        }
+
+        @include hover {
+            img {
+                opacity: 1;
             }
         }
     }

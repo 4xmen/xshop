@@ -1,53 +1,125 @@
-@use "../../../../sass/client-custom/app_variables";
-@use "sass:color";
+@use "../../../../sass/foundation" as *;
 
 .SimpleComments {
-    .simple-single-comment{
-        margin-bottom: 3px;
-        padding: 10px 1rem;
-        p{
-            padding: 1rem;
-            margin: 0;
-        }
+    .simple-comments__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+    }
 
-        .tag{
-            background: var(--xshop-secondary);
-            color: var(--xshop-diff);
-            border-radius: var(--xshop-border-radius);
-            display: inline-block;
-            padding: 2px 1rem;
-            opacity: .2;
-            transition: 470ms;
-        }
-        border: 1px solid rgba(app_variables.$xshop-text,.3);
-        border-radius: var(--xshop-border-radius);
+    .simple-single-comment {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
+        padding: var(--x-space-3) var(--x-space-4);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--x-surface);
+        @include transition(background-color, border-color);
 
-        &:hover{
-            .tag{
-                opacity: 1;
-            }
-        }
-
-        .comment-reply{
-            margin: -5px -.7rem;
+        &.on-reply {
+            border-color: var(--x-secondary);
+            background: var(--x-secondary-soft);
         }
     }
 
-    #comment-form{
-        border-radius: var(--xshop-border-radius);
-        margin-top: 1rem;
-        margin-bottom: 1rem;
-        background: #ffffff44;
-        padding: 1rem;
+    .simple-comment__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--x-space-2);
     }
 
-    .comment-as{
-        font-weight: 700;
-        color: var(--xshop-primary);
+    .simple-comment__author {
+        font-weight: var(--x-fw-bold);
     }
 
-    .on-reply{
-        background: var(--xshop-secondary);
-        color: var(--xshop-diff);
+    .simple-comment__date {
+        color: var(--x-subtle);
+        font-size: var(--x-fs-xs);
+    }
+
+    .comment-reply {
+        margin-inline-start: auto;
+    }
+
+    .simple-comment__body {
+        margin: 0;
+        line-height: var(--x-lh-base);
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    .simple-comment__children {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
+        padding-inline-start: var(--x-space-3);
+        border-inline-start: 2px solid var(--x-border);
+
+        @include cq-up(md) {
+            padding-inline-start: var(--x-space-5);
+        }
+    }
+
+    .simple-comments__form-title {
+        margin-block: var(--x-space-6) var(--x-space-3);
+    }
+
+    #comment-form {
+        padding: var(--x-space-4);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--x-surface);
+    }
+
+    .simple-comments__fields {
+        display: grid;
+        gap: var(--x-space-3);
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .simple-comments__field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-1);
+        margin: 0;
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-medium);
+
+        &--full {
+            grid-column: 1 / -1;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: var(--x-control-h);
+            padding: var(--x-space-2) var(--x-space-3);
+            border: 1px solid var(--x-border-strong);
+            border-radius: var(--x-radius);
+            background: var(--x-bg);
+            color: var(--x-text);
+            font: inherit;
+            font-weight: var(--x-fw-regular);
+            @include focus-ring;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+    }
+
+    .comment-as {
+        color: var(--x-primary-ink);
+        font-weight: var(--x-fw-bold);
+    }
+
+    .simple-comments__actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-block-start: var(--x-space-4);
     }
 }

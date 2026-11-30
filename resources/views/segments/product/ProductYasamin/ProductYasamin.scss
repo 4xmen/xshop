@@ -1,42 +1,179 @@
-#ProductYasamin {
-    // scss
+@use "../../../../sass/foundation" as *;
 
-    h1{
-        font-size: 27px;
-        font-weight: 300;
-    }
-    #yac-images{
-        font-size: 0;
+.ProductYasamin {
+    .yac-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-6);
+        align-items: start;
 
-
-        .item{
-            display: inline-block;
-
-            &:nth-child(3n+1) {
-                width: 100%;
-            }
-            &:nth-child(3n+2) ,&:nth-child(3n+3) {
-                width: 50%;
-            }
-            img{
-                width: 100%;
-                height: 45vh;
-                object-fit: cover;
-            }
+        @include cq-up(lg) {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
         }
     }
 
-    .yac-product-data{
-        padding: 1rem 1.3rem;
+    .yac-info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        min-width: 0;
+        order: 2;
 
-        .p-2{
-            padding: 0 !important;
+        @include cq-up(lg) {
+            order: 0;
         }
     }
 
+    .yac-gallery {
+        min-width: 0;
 
-    #price, #old-price{
-        font-size: 27px;
-        font-size: 27px;
+        @include cq-up(lg) {
+            position: sticky;
+            inset-block-start: var(--x-space-4);
+        }
+    }
+
+    .yac-breadcrumb {
+        flex-wrap: wrap;
+        margin: 0;
+        font-size: var(--x-fs-sm);
+        overflow-wrap: anywhere;
+
+        a {
+            color: var(--x-muted);
+            text-decoration: none;
+            @include focus-ring;
+        }
+    }
+
+    .yac-title {
+        margin: 0;
+        color: var(--x-text);
+        font-size: var(--x-fs-2xl);
+        font-weight: var(--x-fw-medium);
+        line-height: var(--x-lh-tight);
+        overflow-wrap: anywhere;
+    }
+
+    .yac-product-data {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--x-space-1) var(--x-space-2);
+        min-width: 0;
+        font-size: var(--x-fs-sm);
+        overflow-wrap: anywhere;
+
+        > span {
+            color: var(--x-muted);
+        }
+
+        a:not(.tag) {
+            color: var(--x-primary-ink);
+            text-decoration: none;
+        }
+    }
+
+    .yac-row {
+        justify-content: space-between;
+        padding-block: var(--x-space-2);
+        border-block: 1px solid var(--x-border);
+    }
+
+    .yac-price {
+        justify-content: center;
+        font-size: var(--x-fs-xl);
+
+        .yac-price__now {
+            color: var(--x-primary-ink);
+            font-weight: var(--x-fw-black);
+        }
+
+        .x-price__old {
+            font-size: var(--x-fs-base);
+        }
+    }
+
+    .yac-description {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        min-width: 0;
+    }
+
+    .yac-excerpt {
+        margin: 0;
+        padding: var(--x-space-3) var(--x-space-4);
+        border-radius: var(--x-radius);
+        background: var(--x-primary-soft);
+        color: var(--x-text);
+        line-height: var(--x-lh-base);
+    }
+
+    .yac-prose {
+        text-align: start;
+    }
+
+    .yac-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .yac-meta {
+        --bs-table-bg: transparent;
+        --bs-table-color: var(--x-text);
+        --bs-table-striped-color: var(--x-text);
+        --bs-table-striped-bg: var(--x-surface-2);
+        --bs-table-border-color: var(--x-border);
+        margin: 0;
+        min-width: 16rem;
+
+        i {
+            margin-inline-end: var(--x-space-2);
+            color: var(--x-subtle);
+        }
+    }
+
+    .yac-rate {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+
+        hr {
+            margin: 0;
+            border-color: var(--x-border);
+        }
+    }
+
+    .yac-mosaic {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--x-space-2);
+
+        .item {
+            display: block;
+            overflow: hidden;
+            border-radius: var(--x-radius);
+            aspect-ratio: 1 / 1;
+            background: var(--x-surface-2);
+            @include focus-ring;
+
+            &:nth-child(3n + 1) {
+                grid-column: 1 / -1;
+                aspect-ratio: 16 / 10;
+            }
+
+            img {
+                @include cover;
+            }
+        }
+
+        a.item {
+            cursor: zoom-in;
+        }
+    }
+
+    .yac-related {
+        margin-block-start: var(--x-space-7);
     }
 }

@@ -1,19 +1,27 @@
-document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.autoplay-clip-item-group').forEach(function (el) {
-        el.addEventListener('mouseenter', function () {
-            try {
-                this.querySelector('video').play();
-                this.querySelector('i').style.display = 'none';
-            } catch {
-            }
+document.addEventListener('DOMContentLoaded', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-        });
-        el.addEventListener('mouseleave', function () {
-            try {
-                this.querySelector('video').pause();
-                this.querySelector('i').style.display = 'block';
-            } catch {
+    document.querySelectorAll('.AutoPlayAttachment .autoplay-clip-item-group').forEach((item) => {
+        const video = item.querySelector('video');
+        if (!video) {
+            return;
+        }
+
+        const play = () => {
+            if (reduceMotion.matches) {
+                return;
             }
-        });
+            video.play()?.then(() => item.classList.add('is-playing')).catch(() => {});
+        };
+
+        const stop = () => {
+            video.pause();
+            item.classList.remove('is-playing');
+        };
+
+        item.addEventListener('mouseenter', play);
+        item.addEventListener('mouseleave', stop);
+        item.addEventListener('focusin', play);
+        item.addEventListener('focusout', stop);
     });
 });

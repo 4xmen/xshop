@@ -21,14 +21,17 @@ class ThemeController extends Controller
             $response .= 'font-feature-settings: "ss01";';
         }
         foreach (Setting::where('section', 'theme')->whereNotNull('data')
-                     ->get(['raw', 'data']) as $color) {
+                     ->get(['raw', 'data', 'type']) as $color) {
             $data = json_decode($color->data);
-            if (isset($data->name)) {
+            if (isset($data->name) && trim((string)$color->raw) !== '') {
                 $response .= '--' . $data->name . ':' . $color->raw;
                 if (isset($data->suffix)) {
                     $response .= $data->suffix;
                 }
                 $response .= ';';
+                if ($color->type === 'COLOR' && ($on = getGrayscaleTextColor($color->raw)) !== null) {
+                    $response .= '--' . $data->name . '-on:' . $on . ';';
+                }
             }
         }
         $response .= '}';

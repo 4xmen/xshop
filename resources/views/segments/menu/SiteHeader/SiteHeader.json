@@ -1,0 +1,20 @@
+{
+    "name": "SiteHeader",
+    "version": "2.1",
+    "author": "xshop",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Sticky site header with logo, navigation with dropdowns, search, account, cart and an off-canvas mobile drawer; variants default, centered, minimal, sidebar and commerce plus an optional announcement bar",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "default",
+        "centered",
+        "minimal",
+        "sidebar",
+        "commerce"
+    ]
+}

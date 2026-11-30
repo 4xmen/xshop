@@ -1,0 +1,20 @@
+{
+    "name": "ProductShelf",
+    "version": "2.1",
+    "author": "xStack",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "description": "Product shelf with a heading and a view-all link, as a grid, horizontal scroller, slider, tabbed shelf or promo-led grid, fed by newest, category, discounted, most visited, best selling, top rated or random products",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "grid",
+        "scroller",
+        "slider",
+        "tabs",
+        "promo"
+    ]
+}

@@ -4,51 +4,27 @@ namespace Resources\Views\Segments;
 
 use App\Models\Category;
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 
 class CategoriesGrid
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_title';
-        $setting->value =  Category::first()->name;
-        $setting->size = 4;
-        $setting->type = 'TEXT';
-//        $setting->data = json_encode(['xmin' => 2, 'xmax' => 90]);
-        $setting->title =  $part->area_name . ' ' . $part->part. ' title';
-        $setting->save();
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_limit';
-        $setting->value = '4';
-        $setting->size = 4;
-        $setting->type = 'NUMBER';
-        $setting->data = json_encode(['xmin' => 2, 'xmax' => 6]);
-        $setting->title =  $part->area_name . ' ' . $part->part. ' count';
-        $setting->save();
-
-
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_category';
-        $setting->value = Category::first()->id;
-        $setting->size = 4;
-        $setting->type = 'CATEGORY';
-//        $setting->data = json_encode(['xmin' => 2, 'xmax' => 90]);
-        $setting->title =  $part->area_name . ' ' . $part->part. ' category';
-        $setting->save();
+        PartSetting::add($part, 'title', 'TEXT', Category::first()?->name, __('Title'), 4);
+        PartSetting::add($part, 'limit', 'NUMBER', '4', __('Items count'), 4, ['xmin' => 2, 'xmax' => 6]);
+        PartSetting::add($part, 'category', 'CATEGORY', Category::first()?->id, __('Category'), 4);
+        PartSetting::select($part, 'layout', [
+            'grid' => __('Grid'),
+            'slider' => __('Slider'),
+            'logos' => __('Logos'),
+        ], 'grid', __('Layout'), 4);
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_limit')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'_category')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

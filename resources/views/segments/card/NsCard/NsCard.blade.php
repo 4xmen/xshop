@@ -1,14 +1,13 @@
-<section class='NsCard'>
-    <div class="container-fluid">
-        @include('components.err')
-        @if(cardCount() == 0 )
-            <div class="alert alert-info">
-                {{__("There is nothing added to card!")}}
-            </div>
-        @else {{--  count 0--}}
+<x-ui.section :data="$data" spacing="tight">
+    @include('components.err')
+    @if(cardCount() == 0)
+        <x-ui.empty icon="ri-shopping-bag-3-line" :message="__('There is nothing added to card!')">
+            <x-ui.button :href="productsUrl()" variant="outline" icon="ri-store-2-line">
+                {{ __('Products') }}
+            </x-ui.button>
+        </x-ui.empty>
+    @else
         <form method="post" class="safe-form" id="card-form">
-
-
             <input type="hidden" class="safe-url" data-url="{{route('client.card.check')}}">
             @csrf
             <ns-card
@@ -22,7 +21,6 @@
             card-link="{{route('client.product-card-toggle','')}}/"
             discount-link="{{route('client.card.discount','')}}/"
             product-link="{{route('client.product','')}}/"
-            credit-link="{{route('client.card.check.credit')}}"
             credit-link="{{route('client.card.check.credit')}}"
             :transports='@json(transports())'
             :def-transport="{{defTrannsport()}}"
@@ -47,22 +45,23 @@
             'cr' => __('I will pay this amount from my account credit')
             ])}}'
             >
-                <br>
                 @if(!auth('customer')->check())
-                    <a href="{{ route('client.sign-in') }}" class="btn btn-danger text-light btn-lg w-100">
-                        {{__("You need to sign in/up to continue")}}
+                    <a href="{{ route('client.sign-in') }}" class="x-btn x-btn--light x-btn--block ns-card-cta">
+                        <i class="ri-login-box-line" aria-hidden="true"></i>
+                        {{ __('You need to sign in/up to continue') }}
                     </a>
                 @else
-                    {{__("Welcome back")}}: <strong> {{auth('customer')->user()->name}} </strong>
+                    <p class="ns-card-welcome">
+                        {{ __('Welcome back') }}: <strong>{{ auth('customer')->user()->name }}</strong>
+                    </p>
                     @if(auth('customer')->user()->mobile == null ||  auth('customer')->user()->mobile == '' || auth('customer')->user()->addresses()->count() == 0)
-                        <a href="{{ route('client.profile') }}" class="btn btn-danger text-light btn-lg w-100">
-                            {{__("You need complete your information")}}
+                        <a href="{{ route('client.profile') }}" class="x-btn x-btn--light x-btn--block ns-card-cta">
+                            <i class="ri-user-settings-line" aria-hidden="true"></i>
+                            {{ __('You need complete your information') }}
                         </a>
                     @endif
                 @endif
             </ns-card>
-        @endif {{--  count 0--}}
-
         </form>
-    </div>
-</section>
+    @endif
+</x-ui.section>

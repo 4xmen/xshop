@@ -1,0 +1,219 @@
+@use "sass:map";
+
+$neutral: (
+    0: #ffffff,
+    50: #f7f7f7,
+    100: #f2f2f2,
+    200: #e0e0e0,
+    300: #cccccc,
+    400: #adadad,
+    500: #898a8f,
+    600: #626266,
+    650: #6b6b70,
+    700: #48484b,
+    800: #353536,
+    850: #2f2f31,
+    900: #272729,
+    950: #1c1c1e,
+);
+
+$status: (
+    success: #1b5e20,
+    success-subtle: #e8f5e9,
+    warning: #8a5a00,
+    warning-subtle: #fff8e1,
+    danger: #c62828,
+    danger-subtle: #ffebee,
+    info: #1565c0,
+    info-subtle: #e3f2fd,
+);
+
+$status-dark: (
+    success: #66bb6a,
+    success-subtle: #2a372b,
+    warning: #ffc107,
+    warning-subtle: #37342a,
+    danger: #ef9a9a,
+    danger-subtle: #372b2a,
+    info: #64b5f6,
+    info-subtle: #2a3137,
+);
+
+@function n($step) {
+    @return map.get($neutral, $step);
+}
+
+@mixin status-roles($map) {
+    @each $name, $value in $map {
+        --x-#{$name}: #{$value};
+    }
+}
+
+@mixin theme-light {
+    --x-bg: #{n(0)};
+    --x-surface: #{n(50)};
+    --x-surface-raised: #{n(0)};
+    --x-surface-2: #{n(100)};
+    --x-field: #{n(50)};
+
+    --x-text: #{n(900)};
+    --x-muted: #{n(600)};
+    --x-subtle: #{n(650)};
+    --x-disabled: #{n(500)};
+
+    --x-border: #{n(200)};
+    --x-border-strong: #{n(500)};
+
+    --x-primary-ink: var(--xshop-primary-ink, color-mix(in oklab, var(--x-primary) 60%, #{n(950)}));
+    --x-secondary-ink: var(--xshop-secondary-ink, color-mix(in oklab, var(--x-secondary) 60%, #{n(950)}));
+    --x-primary-subtle: color-mix(in srgb, var(--x-primary) 10%, var(--x-bg));
+    --x-secondary-subtle: color-mix(in srgb, var(--x-secondary) 10%, var(--x-bg));
+    --x-primary-hover: color-mix(in oklab, var(--x-primary) 88%, #{n(950)});
+    --x-secondary-hover: color-mix(in oklab, var(--x-secondary) 88%, #{n(950)});
+
+    --x-overlay: rgb(28 28 30 / 55%);
+    --x-scrim: linear-gradient(to top, rgb(28 28 30 / 82%), rgb(28 28 30 / 56%) 45%, rgb(28 28 30 / 0%) 90%);
+
+    --x-shadow-sm: 0 1px 2px rgb(0 0 0 / 6%);
+    --x-shadow-md: 0 4px 12px rgb(0 0 0 / 8%);
+    --x-shadow-lg: 0 16px 40px rgb(0 0 0 / 12%);
+
+    @include status-roles($status);
+}
+
+@mixin theme-dark {
+    --x-bg: #{n(900)};
+    --x-surface: #{n(850)};
+    --x-surface-raised: #{n(850)};
+    --x-surface-2: #{n(800)};
+    --x-field: #{n(800)};
+
+    --x-text: #{n(0)};
+    --x-muted: #{n(400)};
+    --x-subtle: #{n(400)};
+    --x-disabled: #{n(500)};
+
+    --x-border: #{n(700)};
+    --x-border-strong: #{n(500)};
+
+    --x-primary-ink: color-mix(in oklab, var(--x-primary) 62%, #{n(0)});
+    --x-secondary-ink: color-mix(in oklab, var(--x-secondary) 62%, #{n(0)});
+    --x-primary-subtle: color-mix(in srgb, var(--x-primary) 16%, var(--x-bg));
+    --x-secondary-subtle: color-mix(in srgb, var(--x-secondary) 16%, var(--x-bg));
+    --x-primary-hover: color-mix(in oklab, var(--x-primary) 85%, #{n(0)});
+    --x-secondary-hover: color-mix(in oklab, var(--x-secondary) 85%, #{n(0)});
+
+    --x-overlay: rgb(0 0 0 / 64%);
+    --x-scrim: linear-gradient(to top, rgb(0 0 0 / 86%), rgb(0 0 0 / 60%) 45%, rgb(0 0 0 / 0%) 90%);
+
+    --x-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --x-shadow-md: 0 4px 12px rgb(0 0 0 / 45%);
+    --x-shadow-lg: 0 16px 40px rgb(0 0 0 / 55%);
+
+    @include status-roles($status-dark);
+}
+
+:root {
+    color-scheme: light;
+
+    --x-white: #{n(0)};
+    --x-black: #{n(950)};
+
+    --x-primary: var(--xshop-primary);
+    --x-on-primary: var(--xshop-diff);
+    --x-secondary: var(--xshop-secondary);
+    --x-on-secondary: var(--xshop-diff2);
+
+    @include theme-light;
+
+    --x-on-bg: var(--x-text);
+    --x-on-surface: var(--x-text);
+    --x-primary-soft: var(--x-primary-subtle);
+    --x-secondary-soft: var(--x-secondary-subtle);
+    --x-primary-strong: var(--x-primary-hover);
+    --x-on-overlay: #{n(0)};
+    --x-focus: var(--x-primary-ink);
+    --x-shadow: var(--x-shadow-sm);
+
+    --x-space-0: 0;
+    --x-space-px: 0.125rem;
+    --x-space-1: 0.25rem;
+    --x-space-2: 0.5rem;
+    --x-space-3: 0.75rem;
+    --x-space-4: 1rem;
+    --x-space-5: 1.5rem;
+    --x-space-6: 2rem;
+    --x-space-7: 3rem;
+    --x-space-8: 4rem;
+    --x-space-9: 6rem;
+    --x-section-y: clamp(2.5rem, 1.75rem + 3vw, 5rem);
+    --x-gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    --x-gap-sm: var(--x-space-3);
+
+    --x-font: 'Inter Variable', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', tahoma, sans-serif;
+    --x-font-features: "cv11", "ss03";
+
+    --x-fs-xs: 0.75rem;
+    --x-fs-sm: 0.875rem;
+    --x-fs-base: 1rem;
+    --x-fs-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.125rem);
+    --x-fs-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    --x-fs-2xl: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
+    --x-fs-3xl: clamp(1.875rem, 1.5rem + 1.9vw, 2.5rem);
+    --x-fs-display: clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);
+    --x-fw-light: 300;
+    --x-fw-regular: 400;
+    --x-fw-medium: 500;
+    --x-fw-semibold: 600;
+    --x-fw-bold: 700;
+    --x-fw-black: 700;
+    --x-lh-tight: 1.3;
+    --x-lh-snug: 1.45;
+    --x-lh-base: 1.75;
+    --x-measure: 65ch;
+
+    --x-radius: var(--xshop-border-radius, 0.5rem);
+    --x-radius-sm: calc(var(--x-radius) * 0.5);
+    --x-radius-lg: calc(var(--x-radius) * 1.5);
+    --x-radius-xl: calc(var(--x-radius) * 2);
+    --x-radius-pill: 9999px;
+
+    --x-ease: cubic-bezier(0.2, 0, 0, 1);
+    --x-duration-fast: 120ms;
+    --x-duration: 200ms;
+    --x-duration-slow: 320ms;
+
+    --x-control-h-sm: 2.5rem;
+    --x-control-h: 3rem;
+    --x-control-h-lg: 3.5rem;
+    --x-tap: 2.75rem;
+    --x-icon-sm: 1rem;
+    --x-icon: 1.25rem;
+    --x-icon-lg: 1.5rem;
+    --x-header-h: 4rem;
+    --x-float-offset: 0px;
+
+    --x-z-sticky: 1020;
+    --x-z-fixed: 1030;
+    --x-z-overlay: 1040;
+    --x-z-modal: 1050;
+    --x-z-toast: 1080;
+}
+
+@media (pointer: coarse) {
+    :root {
+        --x-control-h-sm: var(--x-tap);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-bs-theme="light"]) {
+        color-scheme: dark;
+        @include theme-dark;
+    }
+}
+
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+    @include theme-dark;
+}

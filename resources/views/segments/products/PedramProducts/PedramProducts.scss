@@ -1,141 +1,163 @@
+@use "../../../../sass/foundation" as *;
+
 .PedramProducts {
-    margin-top: 1rem;
-    overflow-x: hidden;
+    --pedi-bg: var(--pedi-bg-color, var(--x-primary));
+    --pedi-fg: var(--pedi-text-color, var(--x-on-primary));
     position: relative;
+    overflow: hidden;
+    margin-block-start: var(--x-space-4);
 
-    .content {
-        background: var(--pedi-bg-color);
-        color: var(--pedi-text-color);
-    }
-
-    svg:first-child {
-        width: calc(176% + 1.3px);
-        height: 171px;
-        transform: rotateY(180deg) rotateZ(180deg);
+    .pedi-wave {
         display: block;
-        left: 50%;
-        position: relative;
-    }
+        inline-size: 100%;
 
-    svg:last-child {
-        width: calc(100%);
-    }
-
-    h1 {
-        text-align: center;
-        font-weight: 400;
-        font-size: 35px;
-    }
-
-    ul {
-        list-style: none;
-        padding-bottom: 2rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
-
-        li {
-            cursor: pointer;
-            padding: .5rem;
-            border-bottom: 1px solid transparent;
-            color: var(--xshop-text);
-            border-radius: var(--xshop-border-radius);
-
-            &.active {
-                //text-shadow: 3px 3px 0px #000000;
-                border: 1px solid var(--pedi-bg-color);
-            }
-
-            &:hover {
-                background: var(--pedi-bg-color);
-            }
+        path {
+            fill: var(--pedi-bg);
         }
     }
 
-    .pedi-tab {
+    .pedi-wave--top {
+        block-size: clamp(3rem, 2rem + 8vw, 10.5rem);
+        transform: scaleY(-1);
+    }
+
+    .pedi-wave--bottom {
+        block-size: clamp(3rem, 2rem + 6vw, 8rem);
+        margin-block-start: -1px;
+    }
+
+    .pedi-body {
+        position: relative;
+        z-index: 1;
+        margin-block-start: -1px;
+        padding-block: var(--x-space-4) var(--x-space-6);
+        background: var(--pedi-bg);
+        color: var(--pedi-fg);
+    }
+
+    .x-head .x-title {
+        color: inherit;
+        font-weight: var(--x-fw-regular);
+    }
+
+    .pedi-decor {
+        position: absolute;
+        z-index: 2;
         display: none;
+        inline-size: clamp(6rem, 12%, 14rem);
+        block-size: auto;
+        pointer-events: none;
 
-        &.active {
+        @include cq-up(lg) {
             display: block;
-        }
-
-        padding-bottom: 2rem;
-    }
-
-    .content2 {
-        background: var(--xshop-background);
-        border-radius: var(--xshop-border-radius);
-        padding: 1rem;
-    }
-
-    .pedi-product {
-        display: block;
-        border: 1px dashed var(--pedi-bg-color);
-        padding: 5px;
-        border-radius: var(--xshop-border-radius);
-        margin-bottom: 1rem;
-        overflow: hidden;
-        color: var(--xshop-text);
-        position: relative;
-
-        span {
-            inset-inline-end: 1rem;
-            top: 1rem;
-            position: absolute;
-            font-size: 20px;
-            color: var(--xshop-secondary);
-        }
-
-        h4 {
-            padding: 1rem;
-        }
-
-        img {
-            margin: 1rem;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
         }
     }
 
     .right-img {
-        position: absolute;
+        inset-block-start: 10rem;
         right: 0;
-        top: 10rem;
     }
 
     .left-img {
-        position: absolute;
+        inset-block-end: 10rem;
         left: 0;
-        bottom: 10rem;
     }
-}
 
-/*-968px width*/
-@media (max-width: 968px) {
+    .content2 {
+        padding: var(--x-space-4);
+        border-radius: var(--x-radius);
+        background: var(--x-bg);
+        color: var(--x-text);
 
-    .PedramProducts {
-        .content2 {
-            position: relative;
+        @include cq-up(md) {
+            padding: var(--x-space-5);
         }
     }
 
-}
-/*-600px width*/
-@media (max-width: 600px) {
+    .pedi-tab-control {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--x-space-2);
+        margin-block-end: var(--x-space-5);
 
-    .PedramProducts {
-        .price {
-            position: absolute;
-            bottom: 1rem;
-            inset-inline-end: 1rem;
-            top: auto !important;
-            background: var(--xshop-background);
-            padding: 4px 10px 0 ;
-            border: 1px solid var(--xshop-secondary);
-            border-radius: var(--xshop-border-radius);
+        button {
+            min-height: var(--x-control-h-sm);
+            padding-inline: var(--x-space-4);
+            border: 1px solid transparent;
+            border-radius: var(--x-radius);
+            background: transparent;
+            color: inherit;
+            font-size: var(--x-fs-sm);
+            cursor: pointer;
+            @include transition(background-color, border-color, color);
+            @include focus-ring;
+
+            @include hover {
+                background: color-mix(in srgb, var(--pedi-bg) 14%, transparent);
+            }
+
+            &[aria-selected="true"] {
+                border-color: var(--pedi-bg);
+            }
         }
     }
 
+    .pedi-product {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: var(--x-space-2) var(--x-space-4);
+        padding: var(--x-space-3);
+        border: 1px dashed var(--pedi-bg);
+        border-radius: var(--x-radius);
+        color: var(--x-text);
+        text-decoration: none;
+        @include transition(background-color);
+        @include focus-ring;
+
+        @include hover {
+            background: var(--x-surface);
+        }
+
+        img {
+            grid-row: span 2;
+            inline-size: 4.5rem;
+            block-size: 4.5rem;
+            border-radius: var(--x-radius-pill);
+            object-fit: cover;
+
+            @include cq-up(md) {
+                inline-size: 6.25rem;
+                block-size: 6.25rem;
+            }
+        }
+    }
+
+    .pedi-product__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-1);
+        min-inline-size: 0;
+    }
+
+    .pedi-product__name {
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        @include line-clamp(2);
+    }
+
+    .pedi-product__excerpt {
+        color: var(--x-muted);
+        font-size: var(--x-fs-sm);
+        @include line-clamp(2);
+    }
+
+    .price {
+        color: var(--x-secondary-ink);
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-bold);
+    }
 }

@@ -1,162 +1,499 @@
-#AvisaCustomer {
-    padding: 2rem 0;
+@use "../../../../sass/foundation" as *;
+
+.AvisaCustomer {
+    .avisa-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-5);
+        align-items: start;
+
+        @include cq-up(lg) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+            gap: var(--x-space-6);
+        }
+    }
+
+    .avisa-side {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        min-width: 0;
+
+        @include cq-up(lg) {
+            position: sticky;
+            inset-block-start: var(--x-space-4);
+        }
+    }
+
+    .avisa-user {
+        display: flex;
+        align-items: center;
+        gap: var(--x-space-3);
+
+        @include cq-up(lg) {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
 
     .avisa-avatar {
-        height: 128px;
-        width: 128px;
-        display: block;
+        position: relative;
+        flex: 0 0 auto;
+        width: 4.5rem;
+        height: 4.5rem;
+        overflow: hidden;
+        border: 3px solid var(--x-surface);
         border-radius: 50%;
-        object-fit: cover;
-        margin: auto;
+        background: var(--x-surface-2);
+        box-shadow: var(--x-shadow-sm);
         cursor: pointer;
-        margin-bottom: 1rem;
+
+        @include cq-up(lg) {
+            width: 8rem;
+            height: 8rem;
+        }
+
+        img {
+            @include cover;
+        }
+
+        i {
+            position: absolute;
+            inset: auto 0 0;
+            padding-block: var(--x-space-1);
+            background: var(--x-overlay);
+            color: var(--x-on-overlay);
+            font-size: var(--x-fs-sm);
+            text-align: center;
+            opacity: 0;
+            @include transition(opacity);
+        }
+
+        @include hover {
+            i {
+                opacity: 1;
+            }
+        }
+
+        &:focus-within i {
+            opacity: 1;
+        }
+    }
+
+    .avisa-hello {
+        min-width: 0;
+        color: var(--x-muted);
+        font-size: var(--x-fs-sm);
+    }
+
+    .avisa-name {
+        margin: 0;
+        color: var(--x-text);
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-bold);
+        line-height: var(--x-lh-tight);
+        overflow-wrap: anywhere;
     }
 
     #avisa-tabs {
-        list-style: none;
-        padding: 1rem 0;
-        margin: 1rem 0;
-        border-radius: var(--xshop-border-radius);
+        display: flex;
+        gap: var(--x-space-1);
+        max-width: 100%;
+        overflow-x: auto;
+        margin: 0;
+        padding: var(--x-space-2);
+        border-radius: var(--x-radius);
+        background: var(--x-primary);
+        scrollbar-width: thin;
+        @include reset-list;
 
-        background: var(--xshop-primary);
+        @include cq-up(lg) {
+            flex-direction: column;
+            overflow-x: visible;
+        }
 
         li {
-            a {
-                padding: .5rem 1rem;
-                color: var(--xshop-diff);
-                display: block;
-                font-size: 20px;
-                transition: 500ms;
-                white-space: nowrap;
-                text-overflow: ellipsis;
-                overflow-x: hidden;
+            flex: 0 0 auto;
+        }
 
-                &.active, &:hover {
-                    background: var(--xshop-secondary);
-                    color: var(--xshop-diff2);
-                }
+        a {
+            display: flex;
+            align-items: center;
+            gap: var(--x-space-2);
+            min-height: var(--x-control-h);
+            padding-inline: var(--x-space-3);
+            border-radius: var(--x-radius-sm);
+            color: var(--x-on-primary);
+            text-decoration: none;
+            white-space: nowrap;
+            @include transition(background-color, color);
+            @include focus-ring;
+
+            @include hover {
+                background: var(--x-primary-strong);
             }
 
-            i {
-                margin: 0 1rem;
+            &.active {
+                background: var(--x-secondary);
+                color: var(--x-on-secondary);
             }
+        }
 
+        i {
+            font-size: var(--x-fs-lg);
+        }
+    }
+
+    .avisa-main {
+        min-width: 0;
+    }
+
+    .avisa-alert {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--x-space-3);
+        margin-block-end: var(--x-space-4);
+
+        p {
+            margin: 0;
+        }
+
+        .alert-heading {
+            margin-block-end: var(--x-space-1);
+            font-size: var(--x-fs-base);
+            font-weight: var(--x-fw-bold);
+        }
+    }
+
+    .avisa-title {
+        margin-block: 0 var(--x-space-4);
+        color: var(--x-text);
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-bold);
+    }
+
+    .avisa-subtitle {
+        margin-block: var(--x-space-5) var(--x-space-3);
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-bold);
+    }
+
+    .avisa-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--x-space-3);
+
+        @include cq-up(lg) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
     }
 
     .avisa-grid {
+        min-width: 0;
+
         .grid-item {
-            overflow: hidden;
-            height: 200px;
-            border-radius: var(--xshop-border-radius);
             position: relative;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: var(--x-space-1);
+            min-height: 8rem;
+            overflow: hidden;
+            padding: var(--x-space-4);
+            border: 1px solid var(--x-border);
+            border-radius: var(--x-radius);
+            background: var(--x-primary-soft);
+            color: var(--x-text);
+
+            @include cq-up(md) {
+                min-height: 10rem;
+            }
 
             i {
                 position: absolute;
-                transform: rotateZ(-17deg);
-                inset-inline-start: 7%;
-                top: -10%;
-                font-size: 75px;
-                opacity: .3;
-            }
-
-            h3 {
-                position: absolute;
-                left: 0;
-                right: 0;
-                bottom: .2rem;
-                text-align: center;
-                opacity: .7;
+                inset-block-start: calc(var(--x-space-2) * -1);
+                inset-inline-end: var(--x-space-2);
+                color: var(--x-primary-ink);
+                font-size: 4.5rem;
+                opacity: 0.25;
+                transform: rotate(-17deg);
             }
         }
 
-        &:nth-child(1) {
-            .grid-item {
-                background: rgba(248, 124, 0, 0.63);
-            }
-        }
+        &:nth-child(even) .grid-item {
+            background: var(--x-secondary-soft);
 
-        &:nth-child(2) {
-            .grid-item {
-                background: rgba(184, 11, 109, 0.63);
-            }
-        }
-
-        &:nth-child(3) {
-            .grid-item {
-                background: rgba(11, 184, 123, 0.63);
-            }
-        }
-
-        &:nth-child(4) {
-            .grid-item {
-                background: rgba(11, 112, 184, 0.63);
-            }
-        }
-
-        &:nth-child(5) {
-            .grid-item {
-                background: rgba(253, 237, 63, 0.83);
-            }
-        }
-
-        &:nth-child(6) {
-            .grid-item {
-                background: rgba(139, 32, 253, 0.58);
+            i {
+                color: var(--x-secondary-ink);
             }
         }
     }
 
+    .avisa-grid--wide {
+        margin-block-end: var(--x-space-4);
+    }
+
+    .avisa-stat__value {
+        position: relative;
+        margin: 0;
+        font-size: var(--x-fs-xl);
+        font-weight: var(--x-fw-black);
+        overflow-wrap: anywhere;
+    }
+
+    .avisa-stat__label {
+        position: relative;
+        margin: 0;
+        color: var(--x-muted);
+        font-size: var(--x-fs-sm);
+    }
+
+    .avisa-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+    }
+
+    .avisa-table {
+        --bs-table-bg: transparent;
+        --bs-table-color: var(--x-text);
+        --bs-table-striped-color: var(--x-text);
+        --bs-table-striped-bg: var(--x-surface-2);
+        --bs-table-border-color: var(--x-border);
+        min-width: 36rem;
+        margin: 0;
+        vertical-align: middle;
+
+        th {
+            color: var(--x-muted);
+            font-size: var(--x-fs-sm);
+            font-weight: var(--x-fw-medium);
+            white-space: nowrap;
+        }
+    }
+
+    .avisa-actions {
+        white-space: nowrap;
+
+        .x-btn + .x-btn {
+            margin-inline-start: var(--x-space-2);
+        }
+    }
+
+    .inv-COMPLETED,
+    .inv-PAID {
+        color: var(--x-success);
+    }
+
+    .inv-CANCELED,
+    .inv-FAILED {
+        color: var(--x-danger);
+    }
+
+    .inv-PENDING,
+    .inv-PROCESSING {
+        color: var(--x-warning);
+    }
+
+    .avisa-form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+    }
+
+    .avisa-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-3);
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .avisa-fields--3 {
+        @include cq-up(lg) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .avisa-fields--4 {
+        @include cq-up(lg) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .avisa-field {
+        min-width: 0;
+    }
+
+    .form-label {
+        margin-block-end: var(--x-space-1);
+        color: var(--x-text);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-medium);
+    }
+
+    .form-control,
+    .form-select {
+        min-height: var(--x-control-h);
+        border-color: var(--x-border-strong);
+        border-radius: var(--x-radius-sm);
+        background-color: var(--x-surface);
+        color: var(--x-text);
+
+        &:focus {
+            border-color: var(--x-primary);
+            box-shadow: 0 0 0 3px var(--x-primary-soft);
+        }
+
+        &.is-invalid {
+            border-color: var(--x-danger);
+        }
+    }
+
+    .avisa-card {
+        margin-block-end: var(--x-space-4);
+        border-color: var(--x-border);
+        border-radius: var(--x-radius);
+        background: var(--x-surface);
+        color: var(--x-text);
+
+        .card-header {
+            margin: 0;
+            background: var(--x-surface-2);
+            font-size: var(--x-fs-base);
+            font-weight: var(--x-fw-bold);
+        }
+
+        .card-footer {
+            background: transparent;
+        }
+    }
+
+    .avisa-history {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
+        @include reset-list;
+    }
+
+    .avisa-history__item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--x-space-2) var(--x-space-4);
+        padding: var(--x-space-3);
+        border-inline-start: 4px solid var(--x-border-strong);
+        border-radius: var(--x-radius-sm);
+        background: var(--x-surface-2);
+        overflow-wrap: anywhere;
+
+        &.is-plus {
+            border-inline-start-color: var(--x-success);
+        }
+
+        &.is-minus {
+            border-inline-start-color: var(--x-danger);
+        }
+    }
+
+    .avisa-history__date {
+        color: var(--x-muted);
+        font-size: var(--x-fs-sm);
+    }
 
     .avisa-comment {
-        border: 1px solid var(--xshop-primary);
-        padding: 1rem;
-        border-radius: var(--xshop-border-radius);
-        margin-bottom: 1rem;
+        margin-block-end: var(--x-space-3);
+        padding: var(--x-space-4);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--x-space-2);
+        }
 
         h3 {
-            font-size: 17px;
+            margin: 0;
+            font-size: var(--x-fs-base);
+            font-weight: var(--x-fw-bold);
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            margin: var(--x-space-2) 0 0;
+            overflow-wrap: anywhere;
         }
 
         .comment-date {
-            background: var(--xshop-secondary);
-            color: var(--xshop-diff2);
-            padding: 7px;
-            border-radius: var(--xshop-border-radius);
+            padding: var(--x-space-1) var(--x-space-2);
+            border-radius: var(--x-radius-sm);
+            background: var(--x-secondary);
+            color: var(--x-on-secondary);
+            font-size: var(--x-fs-xs);
         }
     }
-    .product-item{
-        margin-bottom: 1rem;
-        border-radius: var(--xshop-border-radius);
-        border: 1px solid var(--xshop-primary);
-        overflow: hidden;
 
-        .fav-btn, .compare-btn {
-            border-radius: var(--xshop-border-radius);
-            background: #ffffff55;
-            font-size: 25px;
-            display: inline-block;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: .4s;
-            min-width: 100px;
-            text-align: center;
-            margin-top: -7px;
-            &:hover {
-                background: var(--xshop-primary);
-                color: var(--xshop-diff);
+    .avisa-favs {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+    }
+
+    .product-item {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--x-space-3);
+        padding: var(--x-space-3);
+        border: 1px solid var(--x-border);
+        border-radius: var(--x-radius);
+
+        @include cq-up(md) {
+            grid-template-columns: 7rem minmax(0, 1fr) auto;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--x-radius-sm);
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: var(--x-fs-base);
+            font-weight: var(--x-fw-bold);
+            overflow-wrap: anywhere;
+
+            a {
+                color: var(--x-text);
+                text-decoration: none;
+                @include focus-ring;
+
+                @include hover {
+                    color: var(--x-primary-ink);
+                }
             }
         }
 
-        .fav-btn {
-            top: calc(3% + 50px);
+        p {
+            margin: var(--x-space-1) 0 0;
+            color: var(--x-muted);
+            font-size: var(--x-fs-sm);
+            @include line-clamp(2);
+        }
 
-
+        .fav-btn[data-is-fav="1"] {
+            color: var(--x-danger);
         }
     }
 }

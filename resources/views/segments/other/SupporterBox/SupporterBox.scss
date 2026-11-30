@@ -1,109 +1,171 @@
+@use "../../../../sass/foundation" as *;
+
 .SupporterBox {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
     .support {
+        --support-bg: linear-gradient(135deg, color-mix(in srgb, var(--x-primary) 14%, var(--x-black)), color-mix(in srgb, var(--x-primary) 30%, var(--x-black)));
+        --support-fg: var(--x-on-overlay);
+        --support-muted: color-mix(in srgb, var(--x-on-overlay) 72%, transparent);
+        --support-card: color-mix(in srgb, var(--x-on-overlay) 7%, transparent);
+        --support-card-hover: color-mix(in srgb, var(--x-on-overlay) 13%, transparent);
+        --support-line: color-mix(in srgb, var(--x-on-overlay) 12%, transparent);
+        --support-icon-bg: var(--x-primary);
+        --support-icon-fg: var(--x-on-primary);
+        display: grid;
+        gap: var(--x-space-6);
+        align-items: center;
+        padding: var(--x-space-5);
+        border-radius: var(--x-radius-lg);
+        background: var(--support-bg);
+        color: var(--support-fg);
+
+        @include cq-up(md) {
+            padding: var(--x-space-7);
+        }
+
+        @include cq-up(lg) {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: var(--x-space-7);
+        }
+
+        &--primary {
+            --support-bg: var(--x-primary);
+            --support-fg: var(--x-on-primary);
+            --support-muted: color-mix(in srgb, var(--x-on-primary) 78%, transparent);
+            --support-card: color-mix(in srgb, var(--x-on-primary) 10%, transparent);
+            --support-card-hover: color-mix(in srgb, var(--x-on-primary) 18%, transparent);
+            --support-line: color-mix(in srgb, var(--x-on-primary) 18%, transparent);
+            --support-icon-bg: var(--x-on-primary);
+            --support-icon-fg: var(--x-primary);
+        }
+
+        &--surface {
+            --support-bg: var(--x-surface);
+            --support-fg: var(--x-text);
+            --support-muted: var(--x-muted);
+            --support-card: var(--x-bg);
+            --support-card-hover: var(--x-primary-soft);
+            --support-line: var(--x-border);
+            border: 1px solid var(--x-border);
+        }
+    }
+
+    .support-left {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        min-width: 0;
+    }
+
+    .support-status {
         display: flex;
         align-items: center;
-        gap: 48px;
-        padding: 4rem;
-        background: linear-gradient(135deg, #0b1426 0%, #0d1b3a 50%, #0a2040 100%);
-        border-radius: var(--xshop-border-radius);
-        color: #fff;
+        gap: var(--x-space-2);
+        margin: 0;
+        color: var(--support-muted);
+        font-size: var(--x-fs-sm);
+    }
 
-        .support-left {
-            flex: 1;
-            max-width: 380px;
+    .support-dot {
+        flex-shrink: 0;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: var(--x-radius-pill);
+        background: var(--x-success);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--x-success) 25%, transparent);
+    }
 
-            h2 {
-                font-size: 28px;
-                font-weight: 600;
-                line-height: 1.3;
-                margin: 0 0 12px;
-            }
+    .support-copy {
+        color: var(--support-muted);
+        font-size: var(--x-fs-base);
+        line-height: var(--x-lh-base);
 
-            p {
-                font-size: 15px;
-                line-height: 1.5;
-                color: #94a3b8;
-                margin: 0;
-            }
+        h1,
+        h2,
+        h3 {
+            margin: 0 0 var(--x-space-3);
+            color: var(--support-fg);
+            font-size: var(--x-fs-2xl);
+            font-weight: var(--x-fw-black);
+            line-height: var(--x-lh-tight);
         }
 
-        .support-status {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            color: #a0aec0;
-            margin-bottom: 16px;
+        p {
+            margin: 0;
         }
 
-        .support-dot {
-            width: 8px;
-            height: 8px;
-            background: #22c55e;
-            border-radius: 50%;
+        a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+
+    .support-grid {
+        display: grid;
+        gap: var(--x-space-3);
+        @include reset-list;
+
+        @include cq-up(sm) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .support-card {
+        display: flex;
+        align-items: center;
+        gap: var(--x-space-3);
+        height: 100%;
+        min-height: 4.5rem;
+        padding: var(--x-space-3) var(--x-space-4);
+        border: 1px solid var(--support-line);
+        border-radius: var(--x-radius);
+        background: var(--support-card);
+        color: var(--support-fg);
+        text-decoration: none;
+        @include transition(background-color, transform);
+        @include focus-ring;
+
+        @include hover {
+            background: var(--support-card-hover);
+            color: var(--support-fg);
+            transform: translateY(-1px);
+        }
+    }
+
+    .support-icon {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: var(--x-radius-pill);
+        background: var(--support-icon-bg);
+        color: var(--support-icon-fg);
+        font-size: 1.15rem;
+    }
+
+    .support-text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--x-space-1);
+        min-width: 0;
+
+        strong {
+            font-size: var(--x-fs-sm);
+            font-weight: var(--x-fw-bold);
+            overflow-wrap: anywhere;
         }
 
-        .support-grid {
+        span {
+            color: var(--support-muted);
+            font-size: var(--x-fs-xs);
         }
+    }
 
-        .support-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: var(--xshop-border-radius);
-            text-decoration: none;
-            color: #fff;
-            transition: background 0.2s;
-            width: 100%;
-            &:hover {
-                background: rgba(255, 255, 255, 0.1);
-            }
-
-            margin-bottom: 1.5rem;
-        }
-
-        .support-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            background: var(--xshop-primary);
-            border-radius: 50%;
-            flex-shrink: 0;
-
-            i {
-                font-size: 18px;
-                color: #fff;
-            }
-        }
-
-        .support-text {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-
-            strong {
-                font-size: 14px;
-                font-weight: 500;
-            }
-
-            span {
-                font-size: 12px;
-                color: #94a3b8;
-            }
-        }
-
-        .support-arrow {
-            font-size: 16px;
-            color: #64748b;
-            flex-shrink: 0;
-        }
+    .support-arrow {
+        flex-shrink: 0;
+        color: var(--support-muted);
+        font-size: 1rem;
     }
 }

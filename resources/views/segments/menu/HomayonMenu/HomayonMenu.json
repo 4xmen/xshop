@@ -1,10 +1,15 @@
 {
     "name": "HomayonMenu",
-    "version": "1.1",
+    "version": "2.1",
     "author": "xStack",
     "email": "xshop@xstack.ir",
     "license": "GPL-3.0-or-later",
-    "url": "https:\/\/xstack.ir",
-    "author_url": "https:\/\/4xmen.ir",
-    "packages": []
+    "url": "https://xstack.ir",
+    "author_url": "https://4xmen.ir",
+    "packages": [],
+    "legacy": true,
+    "replacement": "SiteHeader",
+    "variants": [
+        "default"
+    ]
 }

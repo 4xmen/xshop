@@ -1,68 +1,99 @@
+const aparatReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const aparatFinePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-document.addEventListener('DOMContentLoaded', function () {
+const mountAparatGallery = (root) => {
+    const list = root.querySelector('.aparat-list');
+    const mainImage = root.querySelector('#aparat-main-image, .aparat-main-image');
+    if (!list || root.dataset.aparatMounted === '1') {
+        return;
+    }
+    root.dataset.aparatMounted = '1';
 
-    const aparatList = document.querySelector('.aparat-list');
-    let isScrolling = false;
-    let startX;
-    let scrollLeft;
-    const scrollSpeed = 150; // Adjust this value to change scroll speed
-    let moveInterval;
-    let me;
-
-    document.querySelectorAll('.aparat-link')?.forEach(function (el) {
-        el.addEventListener('click', function (e) {
+    list.querySelectorAll('.aparat-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            if (!mainImage) {
+                return;
+            }
             e.preventDefault();
-            document.querySelector('#aparat-main-image').setAttribute('src', this.getAttribute('href'));
+            mainImage.setAttribute('src', link.getAttribute('href'));
+            const alt = link.querySelector('img')?.getAttribute('alt');
+            if (alt) {
+                mainImage.setAttribute('alt', alt);
+            }
+            list.querySelectorAll('.aparat-link').forEach((other) => other.removeAttribute('aria-current'));
+            link.setAttribute('aria-current', 'true');
         });
     });
 
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startScroll = 0;
+    let pointerX = null;
+    let timer = null;
 
-    aparatList.addEventListener('mousemove', (e) => {
-        me = e;
+    list.addEventListener('mousedown', (e) => {
+        dragging = true;
+        moved = false;
+        startX = e.pageX;
+        startScroll = list.scrollLeft;
     });
 
-    aparatList.addEventListener('mousedown', (e) => {
-        isScrolling = true;
-        startX = e.pageX - aparatList.offsetLeft;
-        scrollLeft = aparatList.scrollLeft;
-    });
-
-    aparatList.addEventListener('mouseleave', () => {
-        isScrolling = false;
-        try {
-            clearInterval(moveInterval);
-        } catch (e) {
+    list.addEventListener('mousemove', (e) => {
+        pointerX = e.clientX;
+        if (!dragging) {
+            return;
         }
-
+        const walk = (e.pageX - startX) * 2;
+        if (Math.abs(walk) > 6) {
+            moved = true;
+            e.preventDefault();
+            list.scrollLeft = startScroll - walk;
+        }
     });
-    aparatList.addEventListener('mouseenter', () => {
-        moveInterval = setInterval( () => {
-            if (!isScrolling) {
-                const rect = aparatList.getBoundingClientRect();
-                const isLeftSide = me.clientX - rect.left < rect.width / 5;
-                const isRightSide = me.clientX > rect.right - rect.width / 5;
-                console.log(isRightSide);
 
-                if (isLeftSide && aparatList.scrollLeft > 0) {
-                    aparatList.scrollLeft -= scrollSpeed;
-                } else if (isRightSide && aparatList.scrollLeft < aparatList.scrollWidth - aparatList.clientWidth ) {
-                    aparatList.scrollLeft += scrollSpeed;
-                }
+    list.addEventListener('click', (e) => {
+        if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+        }
+    }, true);
+
+    window.addEventListener('mouseup', () => {
+        dragging = false;
+    });
+
+    list.addEventListener('mouseenter', () => {
+        if (aparatReducedMotion() || !aparatFinePointer()) {
+            return;
+        }
+        clearInterval(timer);
+        timer = setInterval(() => {
+            if (dragging || pointerX === null) {
+                return;
             }
-        },1100);
+            const rect = list.getBoundingClientRect();
+            const step = Math.max(150, rect.width / 4);
+            if (pointerX - rect.left < rect.width / 5) {
+                list.scrollBy({left: -step, behavior: 'smooth'});
+            } else if (pointerX > rect.right - rect.width / 5) {
+                list.scrollBy({left: step, behavior: 'smooth'});
+            }
+        }, 1100);
     });
 
-    aparatList.addEventListener('mouseup', () => {
-        isScrolling = false;
+    list.addEventListener('mouseleave', () => {
+        dragging = false;
+        pointerX = null;
+        clearInterval(timer);
     });
+};
 
-    aparatList.addEventListener('mousemove', (e) => {
-        if (!isScrolling) return;
-        e.preventDefault();
-        const x = e.pageX - aparatList.offsetLeft;
-        const walk = (x - startX) * 2;
-        aparatList.scrollLeft = scrollLeft - walk;
-    });
+const mountAllAparatGalleries = () => document.querySelectorAll('.AparatGallery').forEach(mountAparatGallery);
 
-
-});
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountAllAparatGalleries);
+} else {
+    mountAllAparatGalleries();
+}

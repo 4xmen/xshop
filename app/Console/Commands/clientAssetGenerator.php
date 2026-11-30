@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Part;
+use App\Services\ComponentRegistry;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
@@ -38,6 +39,8 @@ class clientAssetGenerator extends Command
         $vars['xshop-text'] = $gfxes['text'] ?? '#111111';
         $vars['xshop-border-radius'] = $gfxes['border-radius'] ?? '7px';
         $vars['xshop-shadow'] = $gfxes['shadow'] ?? '2px 2px 4px #777777';
+        $vars['xshop-primary-ink'] = readableColor($vars['xshop-primary'], $vars['xshop-background']);
+        $vars['xshop-secondary-ink'] = readableColor($vars['xshop-secondary'], $vars['xshop-background']);
 
 
         // prepare client.scss and add gfx variable
@@ -75,7 +78,18 @@ class clientAssetGenerator extends Command
 
         }
         // add parts scss & js
+        $used = [];
         foreach (Part::select('segment','part')->distinct()->get() as $part) {
+            $used[] = $part;
+            $entry = ComponentRegistry::find($part->segment, $part->part);
+            $replacement = $entry['replacement'] ?? $entry['base'] ?? null;
+            foreach ($replacement ? ComponentRegistry::all() : [] as $segment => $parts) {
+                if (isset($parts[$replacement])) {
+                    $used[] = (object)['segment' => $segment, 'part' => $replacement];
+                }
+            }
+        }
+        foreach ($used as $part) {
             if (filesize(__DIR__ . '/../../../resources/views/segments/' . $part->segment . '/' . $part->part . '/' . $part->part . '.scss') > 10) {
                 $variables .= '@use "../views/segments/' . $part->segment . '/'
                     . $part->part . '/' . $part->part . '";' . PHP_EOL;

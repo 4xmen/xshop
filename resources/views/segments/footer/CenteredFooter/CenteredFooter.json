@@ -1,0 +1,17 @@
+{
+    "name": "CenteredFooter",
+    "version": "1.0",
+    "author": "xStack",
+    "email": "xshop@xstack.ir",
+    "license": "GPL-3.0-or-later",
+    "url": "https:\/\/xstack.ir",
+    "author_url": "https:\/\/4xmen.ir",
+    "description": "Airy centered footer with logo, one row of links, social icons and copyright.",
+    "packages": [],
+    "legacy": false,
+    "replacement": null,
+    "variants": [
+        "centered"
+    ],
+    "base": "SiteFooter"
+}

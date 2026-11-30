@@ -1,42 +1,30 @@
-<section id='CurveCategories' class=' live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-
-
-    <div id="curve-cat-top">
-
-    </div>
-    <div>
-        {{--        class="{{gfx()['container']}}"--}}
-
-        <h1 class="text-center">
-            {{getSetting($part->area_name . '_' . $part->part.'_title')}}
-        </h1>
-        <div id="curve-slider-cat-container">
-
-            <div id="crc-nxt" class="sld-btn">
-                <i class="ri-arrow-right-line"></i>
+@php
+    $cats = collect(getCategorySubCatsBySetting($data->area_name . '_' . $data->part . '_category'));
+    $catTitle = partSetting($data, 'title');
+@endphp
+<x-ui.section :data="$data" id="CurveCategories" :container="false" spacing="flush">
+    <div class="curve-cat-edge curve-cat-edge--top" aria-hidden="true"></div>
+    <div class="curve-cat-body">
+        <x-ui.heading :title="$catTitle" align="center" class="{{ gfx()['container'] ?? 'container' }}"/>
+        @if($cats->isEmpty())
+            <div class="{{ gfx()['container'] ?? 'container' }}">
+                <x-ui.empty icon="ri-folder-3-line" :message="__('No categories yet')"/>
             </div>
-            <div id="crc-prv" class="sld-btn">
-                <i class="ri-arrow-left-line"></i>
-            </div>
-
-            <div id="curve-slider-cat">
-                @foreach(getCategorySubCatsBySetting($part->area_name . '_' . $part->part.'_category') as $cat)
+        @else
+            <x-ui.slider id="curve-slider-cat" class="curve-cat-slider"
+                         :items="['xs' => 1, 'sm' => 2, 'lg' => 3, 'xl' => 5]" :autoplay="true" :interval="8000"
+                         :controls="true" :center="true" :edge="40" :gutter="12"
+                         :label="filled($catTitle) ? $catTitle : __('Categories')">
+                @foreach($cats as $cat)
                     <div class="item slider-content">
-                        <div class="curve-cat-item">
-                            <a href="{{$cat->webUrl()}}">
-                                <img src="{{$cat->imgUrl()}}" alt="{{$cat->name}}">
-                                <h4>
-                                    {{$cat->name}}
-                                </h4>
-                            </a>
-                        </div>
+                        <a href="{{ $cat->webUrl() }}" class="curve-cat-item">
+                            <x-ui.image :src="$cat->imgUrl()" :alt="$cat->name" width="400" height="500"/>
+                            <span class="curve-cat-name">{{ $cat->name }}</span>
+                        </a>
                     </div>
                 @endforeach
-            </div>
-        </div>
+            </x-ui.slider>
+        @endif
     </div>
-
-    <div id="curve-cat-bottom">
-
-    </div>
-</section>
+    <div class="curve-cat-edge curve-cat-edge--bottom" aria-hidden="true"></div>
+</x-ui.section>

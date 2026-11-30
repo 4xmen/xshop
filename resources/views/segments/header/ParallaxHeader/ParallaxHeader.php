@@ -3,30 +3,34 @@
 namespace Resources\Views\Segments;
 
 use App\Models\Part;
-use App\Models\Setting;
+use App\Support\PartSetting;
 use Illuminate\Support\Facades\File;
 
 class ParallaxHeader
 {
-    public static function onAdd(Part $part = null)
+    public static function onAdd(?Part $part = null)
     {
+        if ($part === null) {
+            return;
+        }
+        PartSetting::add($part, 'jpg', 'FILE', null, __('Default image'), 6);
+        PartSetting::select($part, 'layout', [
+            'center' => __('Centered title'),
+            'pin' => __('Title with content card'),
+        ], 'center', __('Layout'), 6);
 
-        $setting = new Setting();
-        $setting->section = 'theme';
-        $setting->key = $part->area_name . '_' . $part->part.'_jpg';
-        $setting->value = null;
-        $setting->type = 'FILE';
-        $setting->size = 12;
-        $setting->title =  $part->area_name . ' ' . $part->part.' default image';
-        $setting->save();
-
-        File::copy(__DIR__.'/../../default-assets/bg.jpg',public_path('upload/images/').$part->area_name . '.' . $part->part.'.jpg');
+        $source = __DIR__ . '/../../default-assets/bg.jpg';
+        $target = public_path('upload/images/') . $part->area_name . '.' . $part->part . '.jpg';
+        if (File::exists($source) && !File::exists($target)) {
+            File::copy($source, $target);
+        }
     }
-    public static function onRemove(Part $part = null)
+
+    public static function onRemove(?Part $part = null)
     {
-        Setting::where('key',$part->area_name . '_' . $part->part.'_jpg')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+
+    public static function onMount(?Part $part = null)
     {
         return $part;
     }

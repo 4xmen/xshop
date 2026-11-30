@@ -1,267 +1,338 @@
+@use "../../../../sass/foundation" as *;
+
 .StoriesDefault {
-    padding-top: 2em;
-    // scss
-    .story-default-list {
-        padding: 0;
-        list-style: none;
-        display: flex;
-        flex-direction: row;
-        gap: .5rem;
+    padding-block: var(--x-space-5);
+    color: var(--x-text);
 
-        .story-default-item {
-            cursor: pointer;
-            width: 72px;
-            height: 72px;
-            padding: 2px;
-            border-radius: 50%;
-            background: linear-gradient(
-                    to right,
-                    #feda75,
-                    #fa7e1e,
-                    #d62976,
-                    #962fbf,
-                    #4f5bd5
-            );
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+    .story-default-title {
+        margin: 0 0 var(--x-space-3);
+        font-size: var(--x-fs-base);
+        font-weight: var(--x-fw-bold);
 
-            img {
-                width: 64px;
-                height: 64px;
-                object-fit: cover;
-                border-radius: 50%;
-                border: 2px solid var(--xshop-background);
+        a {
+            color: inherit;
+            text-decoration: none;
+            @include focus-ring;
+
+            @include hover {
+                color: var(--x-primary-ink);
             }
         }
     }
 
+    .story-default-list {
+        display: flex;
+        gap: var(--x-space-3);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding-block: var(--x-space-1) var(--x-space-2);
+        scrollbar-width: none;
+        @include reset-list;
+    }
 
-    // story-modal.scss - Instagram-like Story Modal
-    #story-modal {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: #00000077;
-        backdrop-filter: blur(7px);
-        z-index: 9999;
+    .story-default-item {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--x-space-1);
+        width: 4.75rem;
+    }
+
+    .story-default-trigger {
+        display: flex;
         align-items: center;
         justify-content: center;
-        flex-direction: column;
+        width: 4.5rem;
+        height: 4.5rem;
+        padding: 3px;
+        border: 0;
+        border-radius: var(--x-radius-pill);
+        background: conic-gradient(from 210deg, var(--x-secondary), var(--x-primary), var(--x-secondary));
+        cursor: pointer;
+        @include transition(transform);
+        @include focus-ring;
+
+        @include hover {
+            transform: scale(1.05);
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 3px solid var(--x-bg);
+            border-radius: var(--x-radius-pill);
+            background: var(--x-surface-2);
+        }
+    }
+
+    .story-default-name {
+        max-width: 100%;
         overflow: hidden;
+        color: var(--x-muted);
+        font-size: var(--x-fs-xs);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .story-modal {
+        position: fixed;
+        inset: 0;
+        z-index: var(--x-z-modal);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: var(--x-overlay);
+        backdrop-filter: blur(7px);
 
         &.active {
             display: flex;
         }
+    }
 
-        .modal-content {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            max-width: 500px;
-            margin: 0 auto;
-            background: #000;
-            display: flex;
-            flex-direction: column;
+    .modal-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        max-width: 31.25rem;
+        overflow: hidden;
+        background: var(--x-black);
+        color: var(--x-white);
 
-            // Black overlay behind content (prevents flash)
-            &::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: #000;
-                z-index: 1;
-            }
-        }
-
-        // Progress Bars
-        .progress-container {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            right: 12px;
-            display: flex;
-            gap: 4px;
-            z-index: 10;
-
-            .progress-bar {
-                flex: 1;
-                height: 3px;
-                background: rgba(255, 255, 255, 0.4);
-                border-radius: 2px;
-                overflow: hidden;
-
-                .fill {
-                    height: 100%;
-                    width: 0%;
-                    background: #fff;
-                    transition: width 0.05s linear;
-                }
-            }
-        }
-
-        // Slides Container
-        .slides {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 2;
-
-            .slide {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                opacity: 0;
-                visibility: hidden;
-                transition: opacity 0.3s ease;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-
-                &.active {
-                    opacity: 1;
-                    visibility: visible;
-                    z-index: 3;
-
-                    video {
-                        object-fit: cover;
-                    }
-                }
-
-                // Hide video when not active (prevent loading flash)
-                &:not(.active) video {
-                    display: none;
-                }
-
-                img, video {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: contain;
-                    background: #000;
-                }
-
-                // Header: Title + Description
-                .story-header {
-                    padding: 20px 16px 8px;
-                    color: #fff;
-                    z-index: 5;
-
-                    h3 {
-                        font-size: 15px;
-                        font-weight: 600;
-                        margin: 0 0 4px;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                    }
-
-                    p {
-                        font-size: 13px;
-                        margin: 0;
-                        opacity: 0.85;
-                        display: -webkit-box;
-                        -webkit-line-clamp: 2;
-                        -webkit-box-orient: vertical;
-                        overflow: hidden;
-                        line-height: 1.4;
-                    }
-                }
-
-                // Footer: Like + Comment
-                .story-footer {
-                    padding: 1rem;
-                    display: flex;
-                    position: relative;
-                    left: 0;
-                    right: 0;
-                    bottom: 40px;
-                    justify-content: space-between;
-                    color: #fff;
-                    font-size: 14px;
-                    font-weight: 500;
-
-                    .like, .comment {
-                        display: flex;
-                        align-items: center;
-                        gap: 6px;
-                        font-size: 25px;
-                        i{
-                            cursor: pointer;
-                        }
-
-                        &::before {
-                            font-size: 18px;
-                        }
-                    }
-
-                    //.like::before   { content: '❤️'; }
-                    //.comment::before { content: '💬'; }
-                }
-            }
-        }
-
-        // Navigation Zones (Left/Right click)
-        .nav-zone {
-            position: absolute;
-            top: 0;
-            bottom: 6rem;
-            width: 35%;
-            z-index: 8;
-            cursor: pointer;
-
-            &.prev {
-                inset-inline-start: 0;
-            }
-
-            &.next {
-                inset-inline-end: 0;
-            }
-        }
-
-        // Close Button
-        .close-btn {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 36px;
-            height: 36px;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(8px);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 45px;
-            font-weight: 300;
-            cursor: pointer;
-            z-index: 11;
-            transition: background 0.2s;
-
-            &:hover {
-                background: rgba(0, 0, 0, 0.7);
-            }
-        }
-
-        .comment{
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -30px;
+        @include up(md) {
+            height: min(100%, 56rem);
+            border-radius: var(--x-radius-lg);
         }
     }
-}
 
-.v-toast--bottom{
-    z-index: 99999;
+    .progress-container {
+        position: absolute;
+        inset-block-start: var(--x-space-3);
+        inset-inline: var(--x-space-3);
+        z-index: 10;
+        display: flex;
+        gap: var(--x-space-1);
+        direction: ltr;
+    }
+
+    .progress-bar {
+        flex: 1;
+        height: 3px;
+        overflow: hidden;
+        border-radius: var(--x-radius-pill);
+        background: color-mix(in srgb, var(--x-white) 40%, transparent);
+
+        .fill {
+            display: block;
+            width: 0;
+            height: 100%;
+            background: var(--x-white);
+        }
+    }
+
+    .slides {
+        position: relative;
+        flex: 1;
+        overflow: hidden;
+        @include reset-list;
+    }
+
+    .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        visibility: hidden;
+        opacity: 0;
+        @include transition(opacity, visibility);
+
+        &.active {
+            z-index: 3;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        &:not(.active) video {
+            display: none;
+        }
+
+        img,
+        video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--x-black);
+            object-fit: contain;
+        }
+
+        &.active video {
+            object-fit: cover;
+        }
+    }
+
+    .story-footer {
+        position: relative;
+        z-index: 9;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--x-space-3);
+        padding: var(--x-space-6) var(--x-space-4) var(--x-space-3);
+        background: linear-gradient(to top, color-mix(in srgb, var(--x-black) 70%, transparent), transparent);
+
+        h3 {
+            margin: 0 0 var(--x-space-1);
+            font-size: var(--x-fs-base);
+            font-weight: var(--x-fw-bold);
+        }
+
+        p {
+            margin: 0;
+            font-size: var(--x-fs-sm);
+            opacity: 0.85;
+            @include line-clamp(2);
+        }
+    }
+
+    .story-caption {
+        min-width: 0;
+    }
+
+    .like {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: var(--x-space-2);
+        min-height: var(--x-control-h);
+        padding-inline: var(--x-space-2);
+        border: 0;
+        border-radius: var(--x-radius-pill);
+        background: transparent;
+        color: inherit;
+        font-size: var(--x-fs-xl);
+        cursor: pointer;
+        @include focus-ring;
+
+        b {
+            font-size: var(--x-fs-base);
+        }
+
+        &.liked i,
+        &:hover i {
+            color: var(--x-danger);
+        }
+    }
+
+    .comment {
+        position: relative;
+        z-index: 9;
+        display: flex;
+        gap: var(--x-space-2);
+        padding: 0 var(--x-space-4) var(--x-space-4);
+        background: color-mix(in srgb, var(--x-black) 70%, transparent);
+
+        input {
+            flex: 1;
+            min-width: 0;
+            min-height: var(--x-control-h);
+            padding-inline: var(--x-space-3);
+            border: 1px solid color-mix(in srgb, var(--x-white) 25%, transparent);
+            border-radius: var(--x-radius-pill);
+            background: color-mix(in srgb, var(--x-white) 8%, transparent);
+            color: var(--x-white);
+            font-size: var(--x-fs-sm);
+
+            &::placeholder {
+                color: color-mix(in srgb, var(--x-white) 65%, transparent);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--x-focus);
+                outline-offset: 1px;
+            }
+        }
+
+        button {
+            display: inline-flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            width: var(--x-control-h);
+            height: var(--x-control-h);
+            border: 0;
+            border-radius: var(--x-radius-pill);
+            background: var(--x-primary);
+            color: var(--x-on-primary);
+            font-size: 1.15rem;
+            cursor: pointer;
+            @include focus-ring;
+        }
+    }
+
+    .nav-zone {
+        position: absolute;
+        inset-block: 2rem 9rem;
+        z-index: 8;
+        width: 35%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid var(--x-white);
+            outline-offset: -4px;
+        }
+
+        &.prev {
+            inset-inline-start: 0;
+        }
+
+        &.next {
+            inset-inline-end: 0;
+        }
+    }
+
+    .close-btn,
+    .story-sound {
+        position: absolute;
+        inset-block-start: var(--x-space-6);
+        z-index: 11;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--x-control-h);
+        height: var(--x-control-h);
+        padding: 0;
+        border: 0;
+        border-radius: var(--x-radius-pill);
+        background: color-mix(in srgb, var(--x-black) 50%, transparent);
+        backdrop-filter: blur(8px);
+        color: var(--x-white);
+        font-size: 1.5rem;
+        cursor: pointer;
+        @include transition(background-color);
+        @include focus-ring;
+
+        @include hover {
+            background: color-mix(in srgb, var(--x-black) 70%, transparent);
+        }
+    }
+
+    .close-btn {
+        inset-inline-end: var(--x-space-3);
+    }
+
+    .story-sound {
+        inset-inline-start: var(--x-space-3);
+
+        &[hidden] {
+            display: none;
+        }
+    }
 }

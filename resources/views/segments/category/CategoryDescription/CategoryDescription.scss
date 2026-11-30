@@ -1,3 +1,35 @@
+@use "../../../../sass/foundation" as *;
+
 .CategoryDescription {
-    // scss
+    .cat-desc {
+        display: grid;
+        align-items: center;
+        gap: var(--x-gap);
+
+        @include cq-up(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .cat-desc-text {
+        min-inline-size: 0;
+
+        .x-head {
+            margin-block-end: var(--x-space-3);
+        }
+    }
+
+    .cat-desc-body {
+        color: var(--x-muted);
+        line-height: var(--x-lh-base);
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    .cat-desc-media img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        border-radius: var(--x-radius);
+    }
 }

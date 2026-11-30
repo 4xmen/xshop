@@ -1,39 +1,223 @@
-.MeloContact {
-    padding: 2rem 0;
-    h1{
-        border-bottom: 1px solid var(--xshop-primary);
-    }
-    .pin-box{
-        background: var(--xshop-secondary);
-        border-radius: var(--xshop-border-radius);
-        min-height: 400px;
-        position: relative;
-        color: var(--xshop-diff2);
+@use "../../../../sass/foundation" as *;
 
-        i.icon{
-            position: absolute;
-            inset-inline-end: -1%;
-            top: -10%;
-            font-size:128px;
-            opacity: .3;
-            transform: rotateZ(-17deg);
+.MeloContact {
+    .melo-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-5);
+        align-items: stretch;
+
+        @include cq-up(md) {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        }
+    }
+
+    .pin-box {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-3);
+        min-width: 0;
+        min-height: 16rem;
+        overflow: hidden;
+        padding: var(--x-space-5);
+        border-radius: var(--x-radius-lg);
+        background: var(--x-secondary);
+        color: var(--x-on-secondary);
+
+        @include cq-up(md) {
+            min-height: 25rem;
         }
 
-        .social{
+        .icon {
             position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset-block-start: calc(var(--x-space-4) * -1);
+            inset-inline-end: calc(var(--x-space-2) * -1);
+            font-size: 8rem;
+            line-height: 1;
+            opacity: 0.2;
+            transform: rotate(-17deg);
+            pointer-events: none;
+        }
 
-            a,a:visited{
-                color: var(--xshop-diff2);
+        .x-empty {
+            position: relative;
+            margin: auto;
+            color: inherit;
+        }
+    }
 
+    .melo-pin-title {
+        position: relative;
+        margin: 0;
+        color: inherit;
+        font-size: var(--x-fs-lg);
+        font-weight: var(--x-fw-bold);
+        overflow-wrap: anywhere;
+    }
 
-                i{
-                    font-size: 30px;
+    .melo-pin-body {
+        position: relative;
+        line-height: var(--x-lh-base);
+        overflow-wrap: anywhere;
+
+        a {
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    .social {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--x-space-2);
+        margin-block-start: auto;
+        @include reset-list;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: var(--x-control-h);
+            height: var(--x-control-h);
+            border-radius: 50%;
+            color: inherit;
+            font-size: var(--x-fs-xl);
+            text-decoration: none;
+            @include transition(background-color);
+            @include focus-ring;
+
+            @include hover {
+                background: color-mix(in srgb, var(--x-on-secondary) 15%, transparent);
+            }
+        }
+    }
+
+    .melo-form-wrap {
+        min-width: 0;
+    }
+
+    .melo-form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+    }
+
+    .melo-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--x-space-3);
+
+        @include cq-up(sm) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .melo-field {
+        min-width: 0;
+    }
+
+    .melo-field--full {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        margin-block-end: var(--x-space-1);
+        color: var(--x-text);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-medium);
+    }
+
+    .form-control {
+        min-height: var(--x-control-h);
+        border-color: var(--x-border-strong);
+        border-radius: var(--x-radius-sm);
+        background-color: var(--x-surface);
+        color: var(--x-text);
+
+        &:focus {
+            border-color: var(--x-primary);
+            box-shadow: 0 0 0 3px var(--x-primary-soft);
+        }
+
+        &.is-invalid {
+            border-color: var(--x-danger);
+        }
+    }
+
+    textarea.form-control {
+        min-height: 9.5rem;
+    }
+
+    .melo-posts {
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-4);
+        margin-block-start: var(--x-space-7);
+    }
+
+    .melo-post {
+        display: grid;
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+        align-items: center;
+        gap: var(--x-space-3);
+
+        @include cq-up(md) {
+            grid-template-columns: 10rem minmax(0, 1fr);
+            gap: var(--x-space-5);
+
+            &:nth-child(even) {
+                grid-template-columns: minmax(0, 1fr) 10rem;
+
+                .melo-post__media {
+                    order: 2;
                 }
             }
         }
     }
 
+    .melo-post__media {
+        display: block;
+        overflow: hidden;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        aspect-ratio: 4 / 3;
+
+        img {
+            @include cover;
+        }
+    }
+
+    .melo-post__body {
+        min-width: 0;
+
+        h3 {
+            margin: 0;
+            font-size: var(--x-fs-lg);
+            font-weight: var(--x-fw-bold);
+            overflow-wrap: anywhere;
+
+            a {
+                color: var(--x-text);
+                text-decoration: none;
+                @include focus-ring;
+
+                @include hover {
+                    color: var(--x-primary-ink);
+                }
+            }
+        }
+
+        p {
+            margin: var(--x-space-1) 0 0;
+            color: var(--x-muted);
+            @include line-clamp(3);
+        }
+    }
 }

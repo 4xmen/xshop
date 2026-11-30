@@ -17,11 +17,11 @@ var nestedHandle = function () {
                 plus.addEventListener('click',function () {
                     this.parentNode.querySelector(':scope > ul').classList.toggle('active');
                     if (this.classList.contains('ri-arrow-down-wide-line')){
-                        span.classList.remove('ri-arrow-down-wide-line');
-                        span.classList.add('ri-arrow-up-wide-line');
+                        this.classList.remove('ri-arrow-down-wide-line');
+                        this.classList.add('ri-arrow-up-wide-line');
                     }else{
-                        span.classList.remove('ri-arrow-up-wide-line');
-                        span.classList.add('ri-arrow-down-wide-line');
+                        this.classList.remove('ri-arrow-up-wide-line');
+                        this.classList.add('ri-arrow-down-wide-line');
 
                     }
                 });

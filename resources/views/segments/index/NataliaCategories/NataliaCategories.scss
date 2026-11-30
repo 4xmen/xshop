@@ -1,58 +1,57 @@
+@use "../../../../sass/foundation" as *;
+
 .NataliaCategories {
-    // scss
-    direction: ltr;
-
-    .nata-bg{
-        background-repeat: no-repeat;
-        background-size: 100% auto;
-        position: relative;
-        top: -3rem;
-        padding-bottom: 5rem;
-        margin-bottom: -3rem;
-        img{
-            width: 75%;
-            display: none;
-        }
-
+    .nata-content {
+        align-items: center;
     }
 
-    h1{
-        font-size: 29px;
-        margin-bottom: 2rem;
-    }
-    h2{
-        font-size: 19px;
-        font-weight: 400;
-        margin-bottom: 2rem;
-    }
+    .nata-list {
+        @include reset-list;
+        display: flex;
+        flex-direction: column;
+        gap: var(--x-space-2);
 
-    .nata-content{
-        ul{
-            margin-bottom: 4rem;
-            list-style: none;
-            li{
-                padding: .5rem;
-                img{
-                    width: 35px;
-                    padding: 4px;
-                    display: inline-block;
-                    background: var(--xshop-secondary);
-                    border-radius: 50%;
-                }
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--x-space-3);
+            min-height: var(--x-control-h);
+            color: var(--x-text);
+            font-size: var(--x-fs-lg);
+            text-decoration: none;
+            @include focus-ring;
+
+            @include hover {
+                color: var(--x-primary-ink);
             }
         }
     }
 
-    /*-768px width*/
-    @media (max-width: 768px) {
-        .nata-bg{
-            background-image: none !important;
-            padding-bottom: 0;
+    .nata-icon {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: var(--x-space-1);
+        border-radius: var(--x-radius-pill);
+        background: var(--x-secondary);
 
-            img{
-                display: block;
-                margin: auto;
-            }
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    .nata-bg {
+        display: flex;
+        justify-content: center;
+
+        img {
+            width: min(100%, 32rem);
+            height: auto;
         }
     }
 }

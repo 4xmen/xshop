@@ -1,11 +1,12 @@
 @use "remixicon/fonts/remixicon.css";
 /*--- webfont start --*/
 @use "vazirmatn/Vazirmatn-font-face.css";
+@use "@fontsource-variable/inter/index.css";
 //@use "vazir-xui/font-face.css";
 @use 'glightbox/dist/css/glightbox.css';
 /*--- webfont end --*/
 
 * {
-    font-family: 'Vazirmatn', sans-serif;
+    font-family: var(--x-font, 'Inter Variable', 'Vazirmatn', sans-serif);
 }
 

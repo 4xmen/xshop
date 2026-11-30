@@ -1,193 +1,109 @@
-#CurvePosts {
-    position: relative;
-    background: var(--curve-posts-slider-bg);
+@use "../../../../sass/foundation" as *;
 
+.CurvePosts {
+    overflow: hidden;
+    background: var(--curve-posts-slider-bg, var(--x-secondary));
+    color: var(--x-on-secondary);
 
-    h1{
-        position: relative;
-        z-index: 33;
-        margin-bottom: 1rem;
-        font-size: 30px;
-        font-weight: 300;
+    .x-title,
+    .x-link {
+        color: inherit;
     }
-    #curve-post-top, #curve-post-bottom {
-        height: 10rem;
+
+    .curve-edge {
         position: relative;
-        background: transparent;
+        height: clamp(2.5rem, 6vw, 5rem);
         overflow: hidden;
 
-    }
-
-    #curve-post-top {
-
-        margin-bottom: -4.5rem;
-
-        z-index: 15;
-
-        &:before {
-            content: " ";
+        &::before {
+            content: "";
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
+            inset-inline: 0;
             height: 700%;
-            background: var(--xshop-background);
             border-radius: 50%;
+            background: var(--x-bg);
             transform: scaleX(1.75);
         }
 
-    }
+        &--top {
+            margin-block-end: var(--x-space-4);
 
-    #curve-post-bottom {
-        margin-top: -2.5rem;
-        z-index: 10;
+            &::before {
+                inset-block-end: 0;
+            }
+        }
 
-        &:before {
-            content: " ";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 700%;
-            background: var(--xshop-background);
-            border-radius: 50%;
-            transform: scaleX(1.75);
+        &--bottom {
+            margin-block-start: var(--x-space-6);
+
+            &::before {
+                inset-block-start: 0;
+            }
         }
     }
 
-    #curve-slider-post-container {
-        height: 35vh;
+    .curve-slider-post-container {
+        position: relative;
 
-        #curve-slider-post{
-            //width: 100vw;
-            //left: 0;
-            //right: 0;
-        }
-
-        .slider-content {
-            transform: translateX(25%);
-        }
-
-        &:before, &:after {
-            content: ' ';
+        &::before,
+        &::after {
+            content: "";
             position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 45%;
-            z-index: 9;
+            z-index: 3;
+            inset-block: 0;
+            width: 12%;
             pointer-events: none;
         }
 
-        &:before {
-            background: linear-gradient(90deg, var(--curve-posts-slider-bg) 20%, rgba(0, 0, 0, 0) 100%);
+        &::before {
             left: 0;
+            background: linear-gradient(to right, var(--curve-posts-slider-bg, var(--x-secondary)), transparent);
         }
 
-        &:after {
-            background: linear-gradient(-90deg, var(--curve-posts-slider-bg) 20%, rgba(0, 0, 0, 0) 100%);
+        &::after {
             right: 0;
-        }
-
-
-        .sld-btn,.tns-nav{
-            z-index: 90;
-            position: absolute;
-            top: 75%;
-            cursor: pointer;
-            i{
-                font-size: 35px;
-            }
-        }
-
-        #crp-nxt{
-            right:calc(50% - 120px);
-            transform: translateX(-50%);
-        }
-        #crp-prv{
-            left:calc(50% - 120px);
-            transform: translateX(50%);
-        }
-
-        .tns-nav{
-            display: flex !important;
-            width: 150px;
-            left:calc(50% - 75px);
-            height: 50px;
-
-            align-items: center;
-            justify-content: space-evenly;
-            button{
-                display: inline-block;
-                margin: 3px;
-                width: 10px;
-                height: 10px;
-                border-radius: var(--xshop-border-radius);
-                background: #00000044;
-                border: 0;
-            }
-
-            .tns-nav-active{
-
-                background: var(--xshop-primary);
-            }
+            background: linear-gradient(to left, var(--curve-posts-slider-bg, var(--x-secondary)), transparent);
         }
     }
 
     .curve-post-item {
-        height: 35vh;
         position: relative;
-        img {
-            height: 100%;
-            width: 100%;
-            object-fit: cover;
-        }
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+        border-radius: var(--x-radius);
+        background: var(--x-surface-2);
+        color: var(--x-text);
+        text-decoration: none;
+        @include focus-ring;
 
-        h4{
-            position: absolute;
-            bottom: 45%;
-            left: 0;
-            right: 0;
-            width: 100%;
-            text-align: center;
-            z-index: 33;
-            background: var(--xshop-background);
-            padding: .5rem;
-            transition: 300ms;
-            font-weight: 400;
+        img {
+            @include cover;
+        }
+    }
+
+    .curve-post-title {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        padding: var(--x-space-3);
+        background: var(--x-bg);
+        font-size: var(--x-fs-sm);
+        font-weight: var(--x-fw-medium);
+        text-align: center;
+        @include line-clamp(2);
+        @include transition(opacity, transform);
+    }
+
+    @include pointer-fine {
+        .curve-post-title {
+            inset-block-end: 45%;
             opacity: 0;
         }
 
-        &:hover{
-            h4{
-                opacity: 1;
-            }
-        }
-
-
-
-    }
-
-    #curve-all-posts{
-        background: #ffffff;
-        color: black;
-        position: absolute;
-        right: 30%;
-        top: 175px;
-        z-index: 98;
-        width: 45px;
-        height: 45px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        opacity: .35;
-
-        &:hover{
+        .curve-post-item:hover .curve-post-title,
+        .curve-post-item:focus-visible .curve-post-title {
             opacity: 1;
         }
-        i{
-            font-size: 30px;
-        }
     }
-
 }

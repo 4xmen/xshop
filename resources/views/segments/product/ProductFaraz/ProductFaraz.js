@@ -1,20 +1,39 @@
-document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.comment-reply')?.forEach(function (el) {
-        el.addEventListener('click', function () {
-            const id = this.getAttribute('data-id');
-            document.querySelector('#parent_id').value = id;
-            document.querySelectorAll('.faraz-single-comment')?.forEach(function (el2) {
-                el2.classList.remove('on-reply');
-            });
-            el.closest('.faraz-single-comment').classList.add('on-reply')
+import GLightbox from 'glightbox';
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (document.querySelector('.ProductFaraz .glightbox')) {
+        GLightbox({
+            selector: '.ProductFaraz .glightbox',
+            loop: false,
+            zoomable: true,
         });
-    });
-    document.querySelector('#faraz-more')?.addEventListener('click',function (e) {
-        e.preventDefault();
-      this.parentNode.style.display = 'none';
-      document.querySelector('.read-more').style.maxHeight = '50vh';
-      setTimeout(function () {
-          document.querySelector('.read-more').style.overflowY = 'auto';
-      },500);
+    }
+
+    document.querySelectorAll('.ProductFaraz').forEach((root) => {
+        const parent = root.querySelector('#parent_id');
+
+        root.addEventListener('click', (e) => {
+            const reply = e.target.closest('.comment-reply');
+            if (!reply || !root.contains(reply)) {
+                return;
+            }
+            if (parent) {
+                parent.value = reply.dataset.id;
+            }
+            root.querySelectorAll('.faraz-single-comment.on-reply').forEach((item) => item.classList.remove('on-reply'));
+            reply.closest('.faraz-single-comment')?.classList.add('on-reply');
+            root.querySelector('#comment-form textarea')?.focus();
+        });
+
+        const more = root.querySelector('#faraz-more');
+        const panel = root.querySelector('.read-more');
+        more?.addEventListener('click', () => {
+            if (!panel) {
+                return;
+            }
+            panel.hidden = false;
+            more.setAttribute('aria-expanded', 'true');
+            more.hidden = true;
+        });
     });
 });
