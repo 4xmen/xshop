@@ -1,10 +1,41 @@
+/* Local tokens */
 #LinePreloader {
-    // scss
+    --lp-accent: var(--xshop-primary);
+    --lp-accent-2: var(--xshop-secondary, var(--xshop-primary));
+    --lp-size: 3px;
+    --lp-ease: cubic-bezier(.2, 0, 0, 1);
+
     position: fixed;
-    top: 0;
-    inset-inline-start: 0;
-    height: 3px;
-    width: 0;
-    background: var(--xshop-primary);
-    z-index: 999;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 1031;
+    block-size: var(--lp-size);
+    pointer-events: none;
+    transition: opacity 320ms var(--lp-ease);
+
+    &.is-done {
+        opacity: 0;
+    }
+
+    /* Bar */
+    .lp-bar {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, var(--lp-accent-2), var(--lp-accent));
+        transform: scaleX(var(--lp-progress, 0));
+        transform-origin: left center;
+        box-shadow: 0 0 8px color-mix(in srgb, var(--lp-accent) 55%, transparent);
+        transition: transform 240ms var(--lp-ease);
+    }
+
+    [dir=rtl] & .lp-bar {
+        background: linear-gradient(to left, var(--lp-accent-2), var(--lp-accent));
+        transform-origin: right center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .lp-bar {
+            transition: none;
+        }
+    }
 }
