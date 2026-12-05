@@ -1,77 +1,85 @@
-<section class='SimplePost content live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+<section class="SimplePost content live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
-        <div class="p-2">
-           <span class="float-end text-muted">
-                    {{__("Time spend")}}: {{$post->spendTime()}}
-           </span>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item">
-                        <a href="{{homeUrl()}}">
-                            {{config('app.name')}}
-                        </a>
+        <article class="pa">
+            {{-- Heading --}}
+            <header>
+                <nav aria-label="breadcrumb">
+                    <ol class="pa-crumbs">
+                        <li><a href="{{homeUrl()}}">{{config('app.name')}}</a></li>
+                        <li><a href="{{$post->mainGroup->webUrl()}}">{{$post->mainGroup->name}}</a></li>
+                        <li aria-current="page"><span>{{$post->title}}</span></li>
+                    </ol>
+                </nav>
+                @unless(findArea($data->area_name, $post)?->use_default)
+                    <h1 class="pa-title">{{$post->title}}</h1>
+                    @if($post->subtitle)
+                        <p class="pa-lead">{{$post->subtitle}}</p>
+                    @endif
+                @endunless
+                <ul class="pa-meta">
+                    <li>
+                        <i class="ri-calendar-line" aria-hidden="true"></i>
+                        <time datetime="{{$post->created_at->toAtomString()}}">{{$post->created_at->ldate('Y/m/d H:i')}}</time>
                     </li>
-                    <li class="breadcrumb-item">
-                        <a href="{{$post->mainGroup->webUrl()}}">
-                            {{$post->mainGroup->name}}
-                        </a>
+                    <li title="{{__("Time spend")}}">
+                        <i class="ri-time-line" aria-hidden="true"></i>
+                        {{$post->spendTime()}}
                     </li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                        {{$post->title}}
+                    <li title="{{__("Comments")}}">
+                        <i class="ri-chat-3-line" aria-hidden="true"></i>
+                        {{number_format($post->approvedComments()->count())}}
                     </li>
-                </ol>
-            </nav>
-            <img src="{{$post->orgUrl()}}" alt="{{$post->title}}" class="img-fluid" loading="lazy">
-            <p class="text-muted my-3">
-                {{$post->subtitle}}
-            </p>
-            <div class="row text-center">
-                <div class="col-md">
-                    <i class="ri-calendar-line"></i>
-                    {{$post->created_at->ldate('Y/m/d H:i')}}
-                </div>
-                <div class="col-md">
-                    <i class="ri-message-line"></i>
-                    {{number_format($post->approvedComments()->count())}}
-                </div>
-                <div class="col-md">
-                    <i class="ri-eye-line"></i>
-                    {{number_format($post->view)}}
-                </div>
-                @if($post->tags()->count() > 0)
-                    <div class="col-md-6">
-                        {{__("Tags")}}:
-                        @foreach($post->tags as $tag)
-                            <a href="{{tagUrl($tag->slug)}}" class="tag me-2">
-                                <i class="ri-price-tag-line"></i>
-                                {{$tag->name}}
-                            </a>
-                        @endforeach
-                    </div>
-                @endif
-                @if(config('app.xlang.active'))
-                    <div class="col-md-1">
+                    <li>
+                        <i class="ri-eye-line" aria-hidden="true"></i>
+                        {{number_format($post->view)}}
+                    </li>
+                    @if(config('app.xlang.active'))
                         @foreach(\App\Models\XLang::all() as $lang)
-                            @if($lang->tag != app()->getLocale() && ($post->getTranslation('body',$lang) != null && strlen($post->getTranslation('body',$lang)) > 10)  )
-                                <a href="{{$post->webUrlLang($lang->tag)}}">
-                                    {{$lang->emoji}}
-                                </a>
+                            @if($lang->tag != app()->getLocale() && ($post->getTranslation('body',$lang) != null && strlen($post->getTranslation('body',$lang)) > 10))
+                                <li>
+                                    <a href="{{$post->webUrlLang($lang->tag)}}" hreflang="{{$lang->tag}}">{{$lang->emoji}}</a>
+                                </li>
                             @endif
                         @endforeach
-                    </div>
-                @endif
-            </div>
-            <hr>
-            <div class="post-content">
-                @if($post->table_of_contents)
+                    @endif
+                </ul>
+            </header>
+
+            {{-- Cover --}}
+            @if($post->hasMedia())
+                <figure class="pa-hero">
+                    <img src="{{$post->orgUrl()}}" alt="{{$post->title}}">
+                </figure>
+            @endif
+
+            {{-- Table of contents --}}
+            @if($post->table_of_contents)
+                <details class="pa-toc" open>
+                    <summary>
+                        <span>{{__("Table of contents")}}</span>
+                        <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+                    </summary>
                     {!! $post->tableOfContents() !!}
-                    {!! fixShortCode($post->bodyContent()) !!}
-                @else
+                </details>
+            @endif
 
-                    {!! fixShortCode($post->body) !!}
-                @endif
+            {{-- Body --}}
+            <div class="post-content">
+                {!! fixShortCode($post->table_of_contents ? $post->bodyContent() : $post->body) !!}
             </div>
 
-        </div>
+            {{-- Tags --}}
+            @if($post->tags->isNotEmpty())
+                <footer class="pa-tags">
+                    <span>{{__("Tags")}}</span>
+                    @foreach($post->tags as $tag)
+                        <a href="{{tagUrl($tag->slug)}}" class="tag">
+                            <i class="ri-price-tag-3-line" aria-hidden="true"></i>
+                            {{$tag->name}}
+                        </a>
+                    @endforeach
+                </footer>
+            @endif
+        </article>
     </div>
 </section>
