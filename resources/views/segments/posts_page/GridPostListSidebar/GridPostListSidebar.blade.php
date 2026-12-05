@@ -1,79 +1,52 @@
-<section class='GridPostListSidebar content live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php($key = $data->area_name.'_'.$data->part)
+<section class="GridPostListSidebar content live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        @if(\App\Models\Post::where('status',1)->where('is_pinned',1)->count() < 0 )
-            <div class="row pinned-posts">
-                @foreach(\App\Models\Post::where('status',1)->where('is_pinned',1)->limit(2)->get() as $post)
-                    <div class="col-md-6 p-1">
-                        <div class="post-item">
-                            <div class="corner">
-                                {{$post->mainGroup->name}}
-                            </div>
-                            <a href="{{$post->webUrl()}}">
-                                <img src="{{$post->orgUrl()}}" alt="{{$post->title}}"
-                                     title="{{implode(',',$post->tags->pluck('name')->toArray()??'')}}" loading="lazy">
-                            </a>
-                            <div class="detail">
-                                <h4>
-                                    {{$post->title}}
-                                </h4>
-                                <span>
-                                {{$post->created_at->ldate('Y-m-d l')}}
-                            </span>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-            <hr>
+        {{-- Title row, when no default header shows it --}}
+        @if(!findArea($data->area_name)?->use_default)
+            <header class="gps-head">
+                <h1 class="gps-title">{{$title ?? __("Posts")}}</h1>
+                <span class="gps-count">{{number_format($posts->total())}} {{__("Posts")}}</span>
+            </header>
         @endif
-        <div class="row" >
-            @if(!getSetting($data->area_name.'_'.$data->part.'_invert'))
-                <div class="col-lg-3 p-0">
-                    @include('segments.posts_page.GridPostListSidebar.inc.sidebar')
-                </div>
-            @endif
-            <div class="col-lg-9">
-                <div class="row" id="list-row">
+
+        <div class="gps-layout @if(getSetting($key.'_invert')) is-inverted @endif">
+            {{-- Post cards --}}
+            <div class="gps-main">
+                <div class="gps-grid" id="list-row">
                     @foreach($posts as $post)
-                        <div class="col-md-4">
-                            <div class="grid-post-item">
-                                <div class="corner">
-                                    {{$post->mainGroup->name}}
-                                </div>
-                                <a href="{{$post->webUrl()}}">
-                                    <img src="{{$post->imgUrl()}}" alt="{{$post->title}}" loading="lazy">
-                                    <h4>
-                                        {{$post->title}}
-                                    </h4>
-                                </a>
-                                <div class="text-muted py-2">
+                        <article class="grid-post-item">
+                            <a class="gpi-media" href="{{$post->webUrl()}}" tabindex="-1" aria-hidden="true">
+                                <img src="{{$post->imgUrl()}}" alt="{{$post->title}}" loading="lazy">
+                            </a>
+                            <span class="gpi-chip">{{$post->mainGroup->name}}</span>
+                            <div class="gpi-body">
+                                <h2 class="gpi-title">
+                                    <a href="{{$post->webUrl()}}">{{$post->title}}</a>
+                                </h2>
+                                @if($post->subtitle)
+                                    <p class="gpi-text">{{$post->subtitle}}</p>
+                                @endif
+                                <div class="gpi-meta">
                                     <span>
-                                        <i class="ri-calendar-line"></i>
-                                        {{$post->created_at->ldate('Y/m/d l')}}
+                                        <i class="ri-calendar-line" aria-hidden="true"></i>
+                                        {{$post->created_at->ldate('Y/m/d')}}
                                     </span>
-                                    <span class="float-end">
-                                        <i class="ri-eye-line"></i>
+                                    <span>
+                                        <i class="ri-eye-line" aria-hidden="true"></i>
                                         {{number_format($post->view)}}
                                     </span>
                                 </div>
-                                <p>
-                                    {{$post->subtitle}}
-                                    <br>
-                                </p>
-                                <a href="{{$post->webUrl()}}" class="btn btn-outline-primary my-2 btn-sm">
-                                    {{__("Read more")}}
-                                </a>
                             </div>
-                        </div>
+                        </article>
                     @endforeach
                 </div>
                 @include('website.inc.website-lazy-pagination',['items' => $posts])
             </div>
-            @if(getSetting($data->area_name.'_'.$data->part.'_invert'))
-                <div class="col-lg-3 p-0">
-                    @include('segments.posts_page.GridPostListSidebar.inc.sidebar')
-                </div>
-            @endif
+
+            {{-- Sidebar --}}
+            <div class="gps-aside">
+                @include('segments.posts_page.GridPostListSidebar.inc.sidebar')
+            </div>
         </div>
     </div>
 </section>
