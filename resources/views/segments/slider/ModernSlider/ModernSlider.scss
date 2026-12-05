@@ -1,88 +1,255 @@
+/* Local tokens */
 .ModernSlider {
-    // scss
-    .modern-slider {
-        height: 85vh;
-        background-size: cover;
+    --ms-text: var(--modern-slider-color, var(--xshop-text));
+    --ms-muted: color-mix(in srgb, var(--ms-text) 64%, transparent);
+    --ms-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
+    --ms-surface: color-mix(in srgb, var(--xshop-primary) 6%, var(--xshop-background));
+    --ms-media: color-mix(in srgb, var(--xshop-text) 5%, var(--xshop-background));
+    --ms-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+    --ms-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(1rem, 3vw, 2rem);
+
+    .ms-frame {
         position: relative;
+        overflow: hidden;
+        border: 1px solid var(--ms-line);
+        border-radius: 1rem;
+        background: var(--ms-surface);
+    }
 
+    .ms-slide:dir(rtl) {
+        direction: rtl;
+    }
 
-        &:before, &:after {
-            content: ' ';
-            position: absolute;
-            z-index: 1;
-            top: 30%;
-            inset-inline-end: 8%;
-            bottom: 0;
-            width: 500px;
-            height: 35%;
-            border-left: 3px solid;
-            border-bottom: 3px solid;
-            border-color: var(--xshop-primary);
-            transform: rotate(-15deg);
-            border-image-outset: 0;
-            border-image-repeat: stretch;
-            border-image-slice: 30;
-            border-image-width: 3px;
+    .ms-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: stretch;
+        min-block-size: clamp(24rem, 62vh, 36rem);
+    }
+
+    /* Text column */
+    .ms-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: clamp(1.5rem, 4vw, 3.5rem);
+        padding-block-end: 5rem;
+        color: var(--ms-text);
+
+        > * {
             opacity: 0;
-            transition-duration: 700ms;
-            transition-delay: 550ms;
-            transition-timing-function: cubic-bezier(.25, .25, .75, .75);
+            transform: translateY(.75rem);
+            transition: opacity 320ms var(--ms-ease), transform 320ms var(--ms-ease);
         }
 
-        &:after {
-
-            border-image-source: linear-gradient(to right, transparent 83%, var(--xshop-primary) 83%, var(--xshop-primary) 100%);
+        > :nth-child(2) {
+            transition-delay: 80ms;
         }
 
-        &:before {
-            border-image-source: linear-gradient(to left, transparent 83%, var(--xshop-secondary) 83%, var(--xshop-secondary) 100%);
+        > :nth-child(3) {
+            transition-delay: 160ms;
+        }
+
+        > :nth-child(4) {
+            transition-delay: 240ms;
         }
     }
 
-    .modern-slide-item {
-        transform: scale(0);
-        position: absolute;
-        inset-inline-end: 12%;
-        top: 40%;
-        width: 350px;
-        max-width: 80%;
-        transition-duration: 500ms;
-        transition-delay: 250ms;
-        transition-timing-function: cubic-bezier(.25, .25, .75, .75);
-        color: var(--modern-slider-color);
-
-
+    .ms-eyebrow {
+        direction: ltr;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        color: var(--xshop-primary);
     }
 
+    .ms-body {
+        font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.25rem);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -.01em;
+        text-wrap: balance;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        > * {
+            font: inherit;
+            margin: 0;
+        }
+    }
+
+    .ms-subtitle {
+        margin: 0;
+        max-inline-size: 32rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--ms-muted);
+
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .ms-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-block-size: 3rem;
+        padding-inline: 1.5rem;
+        margin-block-start: .5rem;
+        border-radius: .75rem;
+        background: var(--xshop-primary);
+        color: var(--xshop-diff);
+        font-size: .875rem;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: var(--ms-shadow);
+        transition: background-color 200ms var(--ms-ease), transform 120ms var(--ms-ease), opacity 320ms var(--ms-ease);
+
+        &:hover {
+            background: var(--xshop-secondary);
+            color: var(--xshop-diff);
+        }
+
+        &:active {
+            transform: scale(.97);
+        }
+
+        &:dir(rtl) i {
+            transform: scaleX(-1);
+        }
+    }
+
+    /* Image column */
+    .ms-media {
+        position: relative;
+        overflow: hidden;
+        background: var(--ms-media);
+
+        img {
+            position: absolute;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            transform: scale(1.06);
+            transition: transform 1.2s var(--ms-ease);
+        }
+    }
+
+    /* Active slide state */
     .tns-slide-active {
-        .modern-slide-item {
+        .ms-content > * {
+            opacity: 1;
+            transform: none;
+        }
+
+        .ms-media img {
             transform: scale(1);
         }
+    }
 
-        .modern-slider {
-            &:before, &:after {
-                opacity: 1;
-            }
+    /* Arrows and dots */
+    .ms-controls {
+        position: absolute;
+        inset-block-end: 1.25rem;
+        inset-inline-start: clamp(1.5rem, 4vw, 3.5rem);
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+    }
+
+    .ms-dots {
+        display: flex;
+        gap: .375rem;
+    }
+
+    .ms-dot {
+        inline-size: .5rem;
+        block-size: .5rem;
+        padding: 0;
+        border: 0;
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--xshop-text) 22%, transparent);
+        transition: inline-size 200ms var(--ms-ease), background-color 200ms var(--ms-ease);
+
+        &.is-active {
+            inline-size: 1.5rem;
+            background: var(--xshop-primary);
+        }
+    }
+
+    .ms-arrow {
+        display: inline-grid;
+        place-items: center;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        padding: 0;
+        border: 1px solid var(--ms-line);
+        border-radius: 50%;
+        background: var(--xshop-background);
+        color: var(--xshop-text);
+        font-size: 1.125rem;
+        transition: border-color 200ms var(--ms-ease), color 200ms var(--ms-ease), transform 120ms var(--ms-ease);
+
+        &:hover {
+            border-color: var(--xshop-primary);
+            color: var(--xshop-primary);
+        }
+
+        &:active {
+            transform: scale(.94);
+        }
+
+        &:dir(rtl) i {
+            display: inline-block;
+            transform: scaleX(-1);
+        }
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--xshop-primary);
+        outline-offset: 2px;
+    }
+}
+
+/* Mobile: image on top, text under it */
+@media (max-width: 767.98px) {
+    .ModernSlider {
+        .ms-grid {
+            grid-template-columns: minmax(0, 1fr);
+            min-block-size: 0;
+        }
+
+        .ms-media {
+            order: -1;
+            aspect-ratio: 4 / 3;
+        }
+
+        .ms-content {
+            padding: 1.25rem 1.25rem 4.5rem;
+        }
+
+        .ms-controls {
+            inset-inline-start: 1.25rem;
         }
     }
 }
 
-
-/*-1000px width*/
-@media (max-width: 1000px) {
-    #ModernSlider {
-
-        .modern-slider {
-            background-position: right center ;
-            background-size: auto 100% ;
-        }
-    }
-    .modern-slider {
-        &:before, &:after {
-            opacity: 1;
-            max-width: 95%;
-            top: 35% !important;
-            inset-inline-end: 6% !important;
+@media (prefers-reduced-motion: reduce) {
+    .ModernSlider {
+        .ms-content > *,
+        .ms-media img {
+            transition: none;
         }
     }
 }
