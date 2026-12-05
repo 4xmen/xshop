@@ -1,15 +1,91 @@
+/* Local tokens */
 .LittleFooter {
-    // scss
-    padding: 1rem 0;
+    --ltf-text: var(--xshop-text);
+    --ltf-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
+    --ltf-line: color-mix(in srgb, var(--xshop-text) 12%, transparent);
+    --ltf-accent: var(--xshop-primary);
+    --ltf-on-accent: var(--xshop-diff, #fff);
+    --ltf-ease: cubic-bezier(.2, 0, 0, 1);
 
-    .col-md-4{
-        display: flex;
+    border-block-start: 1px solid var(--ltf-line);
+    color: var(--ltf-text);
+
+    .ltf-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         align-items: center;
+        gap: 1rem 2rem;
+        padding-block: 1.5rem;
     }
 
-    .social{
-        i{
-            font-size: 30px;
+    .ltf-copy {
+        margin: 0;
+        font-size: .875rem;
+        font-weight: 600;
+    }
+
+    .ltf-social {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .375rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: grid;
+            place-items: center;
+            inline-size: 2.5rem;
+            block-size: 2.5rem;
+            border-radius: 50%;
+            color: var(--ltf-muted);
+            font-size: 1.125rem;
+            text-decoration: none;
+            transition: background-color 120ms var(--ltf-ease), color 120ms var(--ltf-ease);
+
+            &:hover {
+                background: var(--ltf-accent);
+                color: var(--ltf-on-accent);
+            }
+        }
+    }
+
+    .ltf-text {
+        color: var(--ltf-muted);
+        font-size: .8125rem;
+        line-height: 1.6;
+        text-align: end;
+
+        p:last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--ltf-accent);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 767.98px) {
+        .ltf-bar {
+            grid-template-columns: minmax(0, 1fr);
+            justify-items: center;
+            text-align: center;
+        }
+
+        .ltf-social {
+            order: -1;
+        }
+
+        .ltf-text {
+            text-align: center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
         }
     }
 }

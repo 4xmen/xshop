@@ -1,50 +1,117 @@
+/* Local tokens */
 .WaveFooter {
-    margin-top: 3rem;
-    min-height: 300px;
-    position: relative;
-    .waves {
-        >use {
-            fill: var(--xshop-primary);
-            animation: move-forever  var(--speed) -2s linear infinite;
-            &:nth-child(2) {
-                animation-delay: -3s;
-                animation-duration: var(--speed2);
+    --wvf-bg: var(--xshop-primary);
+    --wvf-color: var(--xshop-diff, #fff);
+    --wvf-line: color-mix(in srgb, var(--wvf-color) 28%, transparent);
+    --wvf-ease: cubic-bezier(.2, 0, 0, 1);
+
+    margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--wvf-color);
+
+    /* Waves */
+    .wvf-waves {
+        display: block;
+        inline-size: 100%;
+        block-size: clamp(3.5rem, 10vw, 8rem);
+        margin-block-end: -1px;
+
+        use {
+            fill: var(--wvf-bg);
+            animation: wvf-move var(--speed, 7s) -2s linear infinite;
+
+            &:nth-child(1) {
+                opacity: .25;
             }
+
+            &:nth-child(2) {
+                opacity: .5;
+                animation-duration: var(--speed2, 10s);
+                animation-delay: -3s;
+            }
+
             &:nth-child(3) {
+                animation-duration: var(--speed3, 13s);
                 animation-delay: -4s;
-                animation-duration: var(--speed3);
             }
         }
     }
-    svg {
-        position: absolute;
-        left: 0;
-        bottom: 5rem;
-        width: 100%;
-        height: 30vw;
-        max-height: 200px;
+
+    /* Copyright band */
+    .wvf-band {
+        background: var(--wvf-bg);
     }
 
-    .content{
-        padding: 1rem;
-        background: var(--xshop-primary);
-        opacity: .96;
-        color: var(--xshop-diff);
-        height: 5rem;
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        text-align: center;
+    .wvf-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 1rem 1.5rem;
     }
 
+    .wvf-copy {
+        margin: 0;
+        font-size: .9375rem;
+        font-weight: 500;
+    }
+
+    .wvf-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: grid;
+            place-items: center;
+            inline-size: 2.5rem;
+            block-size: 2.5rem;
+            border: 1px solid var(--wvf-line);
+            border-radius: 50%;
+            color: inherit;
+            font-size: 1.125rem;
+            text-decoration: none;
+            transition: background-color 120ms var(--wvf-ease), color 120ms var(--wvf-ease);
+
+            &:hover {
+                background: var(--wvf-color);
+                color: var(--wvf-bg);
+            }
+        }
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--wvf-color);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 575.98px) {
+        .wvf-inner {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .wvf-waves use {
+            animation: none;
+        }
+
+        * {
+            transition: none !important;
+        }
+    }
 }
 
-@keyframes move-forever {
-    0% {
-        transform: translate(-90px, 0%);
+@keyframes wvf-move {
+    from {
+        transform: translateX(-90px);
     }
-    100% {
-        transform: translate(85px, 0%);
+
+    to {
+        transform: translateX(85px);
     }
 }

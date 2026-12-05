@@ -1,49 +1,38 @@
 @cache('wave_footer'. cacheNumber(), 90)
-<footer class='WaveFooter live-setting' data-live="{{$data->area_name.'_'.$data->part}}"
-        style="--speed: {{getSetting($data->area_name.'_'.$data->part.'_speed')}}s;
-        --speed2: {{getSetting($data->area_name.'_'.$data->part.'_speed2')}}s;
-        --speed3: {{getSetting($data->area_name.'_'.$data->part.'_speed3')}}s">
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        xmlns:xlink="http://www.w3.org/1999/xlink"
-        viewBox="0 24 150 28"
-        preserveAspectRatio="none"
-    >
+@php
+    $key = $data->area_name.'_'.$data->part;
+    $speeds = [];
+    foreach (['speed' => '', 'speed2' => '2', 'speed3' => '3'] as $name => $suffix) {
+        $value = getSetting($key.'_'.$name);
+        if (is_numeric($value) && $value > 0) {
+            $speeds[] = '--speed'.$suffix.':'.$value.'s';
+        }
+    }
+@endphp
+<footer class="WaveFooter live-setting" data-live="{{$key}}" style="{{implode(';', $speeds)}}">
+    <svg class="wvf-waves" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-            <path
-                id="gentle-wave"
-                d="M-160 44c30 0
-        58-18 88-18s
-        58 18 88 18
-        58-18 88-18
-        58 18 88 18
-        v44h-352z"
-            />
+            <path id="wvf-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/>
         </defs>
-        <g class="waves">
-            <use
-                xlink:href="#gentle-wave"
-                x="50"
-                y="0"
-                fill-opacity=".2"
-            />
-            <use
-                xlink:href="#gentle-wave"
-                x="50"
-                y="3"
-                fill-opacity=".5"
-            />
-            <use
-                xlink:href="#gentle-wave"
-                x="50"
-                y="6"
-                fill-opacity=".9"
-            />
+        <g>
+            <use href="#wvf-wave" x="48" y="0"/>
+            <use href="#wvf-wave" x="48" y="3"/>
+            <use href="#wvf-wave" x="48" y="6"/>
         </g>
     </svg>
-    <div class="content">
-        <div class="{{gfx()['container']}}">
-            {{getSetting('copyright')}}        </div>
+    <div class="wvf-band">
+        <div class="{{gfx()['container']}} wvf-inner">
+            <p class="wvf-copy">{{getSetting('copyright')}}</p>
+            <ul class="wvf-social">
+                @foreach(getSettingsGroup('social_') ?? [] as $k => $social)
+                    <li>
+                        <a href="{{$social}}" aria-label="{{$k}}">
+                            <i class="ri-{{$k}}-line"></i>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
     </div>
 </footer>
 @endcache

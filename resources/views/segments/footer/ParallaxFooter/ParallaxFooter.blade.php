@@ -1,48 +1,46 @@
 @cache('parallax_footer'. cacheNumber(), 90)
-<footer class='ParallaxFooter live-setting' data-live="{{$data->area_name.'_'.$data->part}}" style="background-image: url('{{asset('upload/images/'.$data->area_name.'.'.$data->part.'.jpg')}}')">
+@php
+    $key = $data->area_name.'_'.$data->part;
+    $bg = 'upload/images/'.$data->area_name.'.'.$data->part.'.jpg';
+@endphp
+<footer class="ParallaxFooter live-setting" data-live="{{$key}}"
+        @if(file_exists(public_path($bg))) style="--pf-image:url('{{asset($bg)}}')" @endif>
     <div class="{{gfx()['container']}}">
-        <div class="row">
 
-            <div class="col-md-5">
-                <h3>
-                    {{config('app.name')}}
-                </h3>
-                <p class="px-4">
-                    {{getSetting($data->area_name.'_'.$data->part.'_text')}}
-                </p>
+        {{-- Brand, links and extra text --}}
+        <div class="pf-grid">
+            <div class="pf-brand">
+                <h3 class="pf-heading">{{config('app.name')}}</h3>
+                <p>{{getSetting($key.'_text')}}</p>
             </div>
-            <div class="col-md-5">
-                <h3>
-                    {{getSetting($data->area_name.'_'.$data->part.'_title2')}}
-                </h3>
-                <ul class="ps-5">
-                    @foreach( getGroupPostsBySetting($data->area_name.'_'.$data->part.'_group',5) as $post )
+            <div class="pf-col">
+                <h3 class="pf-heading">{{getSetting($key.'_title2')}}</h3>
+                <ul class="pf-links">
+                    @foreach(getGroupPostsBySetting($key.'_group', 5) as $post)
                         <li>
-                            <a href="{{$post->webUrl()}}">
-                                {{Str::limit($post->title,40)}}
-                            </a>
+                            <a href="{{$post->webUrl()}}">{{$post->title}}</a>
                         </li>
                     @endforeach
                 </ul>
             </div>
-            <div class="col-md-2">
-                {!! getSetting($data->area_name.'_'.$data->part.'_last') !!}
+            <div class="pf-last">
+                {!! getSetting($key.'_last') !!}
             </div>
         </div>
+
+        {{-- Socials and copyright --}}
+        <div class="pf-bottom">
+            <p class="pf-copy">{{getSetting('copyright')}}</p>
+            <ul class="pf-social">
+                @foreach(getSettingsGroup('social_') ?? [] as $k => $social)
+                    <li>
+                        <a href="{{$social}}" aria-label="{{$k}}">
+                            <i class="ri-{{$k}}-line"></i>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
     </div>
-    <div class="p2 text-center">
-        <ul class="social text-center">
-            @foreach(getSettingsGroup('social_')??[] as $k => $social)
-                <li class="d-inline-block mx-2">
-                    <a href="{{$social}}">
-                        <i class="ri-{{$k}}-line"></i>
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-    </div>
-    <p class="text-center">
-        {{getSetting('copyright')}}
-    </p>
 </footer>
 @endcache

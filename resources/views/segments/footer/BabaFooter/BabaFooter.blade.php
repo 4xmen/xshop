@@ -1,63 +1,62 @@
-<footer class="BabaFooter live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
+@php($key = $data->area_name.'_'.$data->part)
+<footer class="BabaFooter live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <hr>
-        <div class="row">
-            <div class="col-lg-6">
-                <div class="row baba-list pt-4">
-                    @foreach(range(1,3) as $i)
-                        <div class="col-md">
-                            <h3 class="toggle">
-                                {{getSetting($data->area_name.'_'.$data->part.'_title'.$i)}}
-                            </h3>
-                            <ul class="content">
-                                @foreach( getGroupPostsBySetting($data->area_name.'_'.$data->part.'_group'.$i,10) as $post )
-                                    <li>
-                                        <a href="{{$post->webUrl()}}">
-                                            {{Str::limit($post->title,15)}}
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endforeach
 
-                </div>
-            </div>
-            <div class="col-lg-6 text-end">
-                <img src="{{asset('assets/upload/logo.svg')}}" class="logo" alt="[logo]">
-                <br>
-                {{__("Contact us")}}:
-                <a href="tel:{{getSetting('tel')}}">
-                    {{getSetting('tel')}}
+        {{-- Brand and link columns --}}
+        <div class="bf-top">
+            <div class="bf-brand">
+                <a href="{{route('client.welcome')}}" class="bf-logo">
+                    <img src="{{asset('upload/images/'.(file_exists(public_path('upload/images/logo.png')) ? 'logo.png' : 'logo.svg'))}}" alt="{{config('app.name')}}">
                 </a>
-                <div class="images">
-                    {!! getSetting($data->area_name.'_'.$data->part.'_images') !!}
+                @if(getSetting('tel'))
+                    <a href="tel:{{getSetting('tel')}}" class="bf-tel">
+                        <i class="ri-phone-line"></i>
+                        <span>{{__("Contact us")}}:</span>
+                        <bdi>{{getSetting('tel')}}</bdi>
+                    </a>
+                @endif
+                <div class="bf-badges">
+                    {!! getSetting($key.'_images') !!}
                 </div>
             </div>
-
-        </div>
-        <div class="p-2 text-muted">
-            {!! getSetting($data->area_name.'_'.$data->part.'_text') !!}
-        </div>
-        <hr>
-        <div class="row">
-            <div class="col-md py-3">
-                {{getSetting('copyright')}}
+            <div class="bf-cols">
+                @foreach(range(1,3) as $i)
+                    <div class="bf-col">
+                        <h3 class="bf-heading">
+                            <button type="button" class="bf-toggle" aria-expanded="false">
+                                {{getSetting($key.'_title'.$i)}}
+                                <i class="ri-arrow-down-s-line"></i>
+                            </button>
+                        </h3>
+                        <ul class="bf-links">
+                            @foreach(getGroupPostsBySetting($key.'_group'.$i, 10) as $post)
+                                <li>
+                                    <a href="{{$post->webUrl()}}">{{$post->title}}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endforeach
             </div>
-            <div class="col-md">
-                <div class="col-md text-end">
-                    <ul class="social">
-                        @foreach(getSettingsGroup('social_')??[] as $k => $social)
-                            <li class="d-inline-block mx-2">
-                                <a href="{{$social}}">
-                                    <i class="ri-{{$k}}-line"></i>
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
+        </div>
 
+        {{-- About text --}}
+        <div class="bf-text">
+            {!! getSetting($key.'_text') !!}
+        </div>
+
+        {{-- Copyright and socials --}}
+        <div class="bf-bottom">
+            <p class="bf-copy">{{getSetting('copyright')}}</p>
+            <ul class="bf-social">
+                @foreach(getSettingsGroup('social_') ?? [] as $k => $social)
+                    <li>
+                        <a href="{{$social}}" aria-label="{{$k}}">
+                            <i class="ri-{{$k}}-line"></i>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
         </div>
     </div>
 </footer>
