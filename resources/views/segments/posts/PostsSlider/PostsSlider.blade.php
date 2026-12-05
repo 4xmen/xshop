@@ -1,36 +1,29 @@
 <section class='PostsSlider live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
-        <h1>
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h1>
 
-    </div>
-
-    <div id="posts-slider-container">
-
-        <div id="posts-slider">
-
-
-            @foreach( getPostsQueryBySetting($data->area_name.'_'.$data->part.'_query',10) as $post )
-                <div class="item slider-content">
-                    <div class="post-slider">
-
-                        <a href="{{$post->webUrl()}}">
-                            <img src="{{$post->orgUrl()}}" alt=" {{$post->title}}" loading="lazy">
-                            <h3>
-                                {{$post->title}}
-                            </h3>
-                        </a>
-                    </div>
-                </div>
-            @endforeach
+        {{-- Heading and arrows --}}
+        <div class="pst-head">
+            <h2 class="pst-title">{{getSetting($data->area_name.'_'.$data->part.'_title')}}</h2>
+            <div class="pst-arrows">
+                <button type="button" class="pst-prev" aria-label="{{__("Previous")}}">
+                    <i class="ri-arrow-left-s-line"></i>
+                </button>
+                <button type="button" class="pst-next" aria-label="{{__("Next")}}">
+                    <i class="ri-arrow-right-s-line"></i>
+                </button>
+            </div>
         </div>
 
-    </div>
-    <div id="pst-nxt" class="sld-btn">
-        <i class="ri-arrow-right-line"></i>
-    </div>
-    <div id="pst-prv" class="sld-btn">
-        <i class="ri-arrow-left-line"></i>
+        {{-- Scrollable row of posts --}}
+        <div class="pst-rail">
+            @foreach(getPostsQueryBySetting($data->area_name.'_'.$data->part.'_query',10) as $post)
+                <article class="pst-item">
+                    <img src="{{$post->imgUrl()}}" alt="{{$post->title}}" loading="lazy">
+                    <h3 class="pst-name">
+                        <a href="{{$post->webUrl()}}">{{$post->title}}</a>
+                    </h3>
+                </article>
+            @endforeach
+        </div>
     </div>
 </section>

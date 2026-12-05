@@ -1,62 +1,37 @@
-import {tns} from "tiny-slider/src/tiny-slider";
-
-var postsSlider;
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('#posts-slider')?.forEach(function (el) {
-        if (el.classList.contains('.tns-slider')) {
-            console.log('ignore');
-            return 'ignore';
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.PostsSlider').forEach(function (root) {
+        const rail = root.querySelector('.pst-rail');
+        const prev = root.querySelector('.pst-prev');
+        const next = root.querySelector('.pst-next');
+        if (!rail || !prev || !next) {
+            return;
         }
-        postsSlider = tns({
-            container: el,
-            autoplay: true,
-            autoplayButton: false,
-            // nextButton: false,
-            controls: false,
-            mouseDrag: true,
-            autoplayTimeout: 5000,
-            gutter: 10,
-            responsive: {
-                560: {
-                    items: 2,
-                    edgePadding: 30,
-                },
-                768: {
-                    items: 3,
-                    edgePadding: 40,
-                },
-                1000: {
-                    items: 4,
-                    edgePadding: 50,
-                },
-                1400: {
-                    items: 5,
-                    edgePadding: 60,
-                },
-                1700: {
-                    items: 6,
-                    edgePadding: 60,
-                },
 
-            },
-            // speed:10000,
+        /* Scroll one card at a time, mirrored in RTL */
+        const step = function (dir) {
+            const item = rail.querySelector('.pst-item');
+            const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+            const size = item ? item.getBoundingClientRect().width + gap : rail.clientWidth;
+            const rtl = getComputedStyle(rail).direction === 'rtl';
+            rail.scrollBy({left: size * dir * (rtl ? -1 : 1)});
+        };
+        prev.addEventListener('click', function () {
+            step(-1);
         });
-    });
+        next.addEventListener('click', function () {
+            step(1);
+        });
 
-    document.querySelector('#pst-nxt')?.addEventListener('click',function () {
-        if (document.documentElement.getAttribute('dir') === 'rtl'){
-            postsSlider.goTo('prev');
-        }else{
-            postsSlider.goTo('next');
-        }
+        /* Disable arrows at the ends, hide them when nothing overflows */
+        const sync = function () {
+            const max = rail.scrollWidth - rail.clientWidth;
+            const pos = Math.abs(rail.scrollLeft);
+            root.querySelector('.pst-arrows').classList.toggle('is-hidden', max < 2);
+            prev.disabled = pos < 2;
+            next.disabled = pos > max - 2;
+        };
+        rail.addEventListener('scroll', sync, {passive: true});
+        new ResizeObserver(sync).observe(rail);
+        sync();
     });
-    document.querySelector('#pst-prv')?.addEventListener('click',function () {
-        if (document.documentElement.getAttribute('dir') !== 'rtl'){
-            postsSlider.goTo('prev');
-        }else{
-            postsSlider.goTo('next');
-        }
-    });
-
 });

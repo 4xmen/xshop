@@ -1,40 +1,36 @@
-<section class="ShahedPosts live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
+<section class="ShahedPosts live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
+    <div class="{{gfx()['container']}}">
 
-    <div class="blog py-5">
-        <div class="{{gfx()['container']}} px-4 px-xxl-5">
+        {{-- Heading and blog link --}}
+        <div class="sh-head">
+            <h2 class="sh-title">{{getSetting($data->area_name.'_'.$data->part.'_title')}}</h2>
+            <a href="{{route('client.posts')}}" class="sh-more">
+                {{__("Read the Blog")}}
+                <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
 
-            <header class="d-flex flex-wrap align-items-end justify-content-between mb-4">
-                <div>
-                    <h1>{{getSetting($data->area_name.'_'.$data->part.'_title')}}</h1>
-                </div>
-
-                <a href="{{route('client.posts')}}" class="d-inline-flex align-items-center gap-2 mb-2">
-                    {{__("Read the Blog")}}
-                    <i class="ri-arrow-right-line"></i>
-                </a>
-            </header>
-
-            <div class="row g-4">
-
-                @foreach(\App\Models\Post::with('mainGroup')->where('status',1)->orderByDesc('updated_at')->limit(3)->get() as $post)
-
-                <div class="col-12 col-md-6 col-lg-4">
-                    <article>
-                        <a href="{{$post->webUrl()}}">
-                            <img src="{{$post->imgUrl()}}" alt="Skincare products on a table">
-                        </a>
-
-                        <p class="meta"><a href="{{$post->mainGroup->webUrl()}}">{{$post->mainGroup->name}}</a> · {{__("Time spend")}}: {{$post->spendTime()}}</p>
-                        <h2>
-                            <a href="#">{{$post->title}}</a>
-                        </h2>
-                    </article>
-                </div>
-                @endforeach
-
-
-            </div>
+        {{-- Latest posts --}}
+        <div class="sh-grid">
+            @foreach(\App\Models\Post::with('mainGroup')->where('status',1)->orderByDesc('updated_at')->limit(3)->get() as $post)
+                <article class="sh-card">
+                    <a href="{{$post->webUrl()}}" class="sh-media" tabindex="-1" aria-hidden="true">
+                        <img src="{{$post->imgUrl()}}" alt="" loading="lazy">
+                    </a>
+                    <p class="sh-meta">
+                        @if($post->mainGroup)
+                            <a href="{{$post->mainGroup->webUrl()}}" class="sh-group">{{$post->mainGroup->name}}</a>
+                        @endif
+                        <span class="sh-time" title="{{__("Time spend")}}">
+                            <i class="ri-time-line"></i>
+                            {{$post->spendTime()}}
+                        </span>
+                    </p>
+                    <h3 class="sh-name">
+                        <a href="{{$post->webUrl()}}">{{$post->title}}</a>
+                    </h3>
+                </article>
+            @endforeach
         </div>
     </div>
-
 </section>
