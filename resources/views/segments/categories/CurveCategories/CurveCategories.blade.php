@@ -1,42 +1,29 @@
-<section id='CurveCategories' class=' live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+<section class='CurveCategories live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+    <div class="{{gfx()['container']}}">
 
+        {{-- Heading --}}
+        <h2 class="cc-title">{{getSetting($data->area_name.'_'.$data->part.'_title')}}</h2>
 
-    <div id="curve-cat-top">
-
-    </div>
-    <div>
-        {{--        class="{{gfx()['container']}}"--}}
-
-        <h1 class="text-center">
-            {{getSetting($part->area_name . '_' . $part->part.'_title')}}
-        </h1>
-        <div id="curve-slider-cat-container">
-
-            <div id="crc-nxt" class="sld-btn">
-                <i class="ri-arrow-right-line"></i>
-            </div>
-            <div id="crc-prv" class="sld-btn">
-                <i class="ri-arrow-left-line"></i>
-            </div>
-
-            <div id="curve-slider-cat">
-                @foreach(getCategorySubCatsBySetting($part->area_name . '_' . $part->part.'_category') as $cat)
-                    <div class="item slider-content">
-                        <div class="curve-cat-item">
-                            <a href="{{$cat->webUrl()}}">
-                                <img src="{{$cat->imgUrl()}}" alt="{{$cat->name}}">
-                                <h4>
-                                    {{$cat->name}}
-                                </h4>
-                            </a>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
+        {{-- Scrollable row of round categories --}}
+        <div class="cc-rail">
+            @foreach(getCategorySubCatsBySetting($data->area_name.'_'.$data->part.'_category') as $cat)
+                <a href="{{$cat->webUrl()}}" class="cc-item">
+                    <span class="cc-media">
+                        <img src="{{$cat->imgUrl()}}" alt="{{$cat->name}}" loading="lazy">
+                    </span>
+                    <span class="cc-name">{{$cat->name}}</span>
+                </a>
+            @endforeach
         </div>
-    </div>
 
-    <div id="curve-cat-bottom">
-
+        {{-- Arrows --}}
+        <div class="cc-arrows">
+            <button type="button" class="cc-prev" aria-label="{{__("Previous")}}">
+                <i class="ri-arrow-left-s-line"></i>
+            </button>
+            <button type="button" class="cc-next" aria-label="{{__("Next")}}">
+                <i class="ri-arrow-right-s-line"></i>
+            </button>
+        </div>
     </div>
 </section>
