@@ -49,8 +49,11 @@ class ProductFaraz
         Setting::where('key',$part->area_name . '_' . $part->part.'_color')->first()?->delete();
         Setting::where('key',$part->area_name . '_' . $part->part.'_bg')->first()?->delete();
     }
-    public static function onMount(Part $part = null)
+    public static function onMount(Part $part = null, $model = null)
     {
+        $part->comments = $model?->approvedComments()->with('children')->whereNull('parent_id')->orderBy('id', 'desc')->get() ?? [];
+        $part->commentable_type = $model ? get_class($model) : null;
+        $part->commentable_id = $model?->id;
         return $part;
     }
 }

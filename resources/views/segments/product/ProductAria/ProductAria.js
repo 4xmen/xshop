@@ -1,78 +1,41 @@
 import GLightbox from 'glightbox';
-import {tns} from "tiny-slider/src/tiny-slider";
 
-var ariaImgSlider, ariaRelativeSlider;
-document.addEventListener('DOMContentLoaded',function () {
+document.addEventListener('DOMContentLoaded', function () {
+    const root = document.querySelector('#ProductAria');
+    if (!root) {
+        return;
+    }
 
-
-
-    GLightbox({
-        selector: '.glightbox',
-        loop: false,
+    // Lightbox
+    const lightbox = GLightbox({
+        selector: '#ProductAria .ar-lb',
+        loop: true,
         zoomable: true,
     });
-
-
-    const el = document.querySelector('#rel-products');
-
-    ariaImgSlider = tns({
-        container: '#aria-img-slider',
-        items: 3,
-        autoplay: true,
-        autoplayButton: false,
-        // nextButton: false,
-        controls: false,
-        autoplayHoverPause: false,
-        mouseDrag: true,
-        gutter: 5,
-        slideBy: 1,
-        autoplayTimeout: 5000,
-        // speed:10000,
-    });
-    ariaRelativeSlider = tns({
-        container: '#rel-products',
-        items: 3,
-        autoplay: true,
-        autoplayButton: false,
-        // nextButton: false,
-        controls: false,
-        autoplayHoverPause: false,
-        mouseDrag: true,
-        gutter: 5,
-        slideBy: 1,
-        autoplayTimeout: 5000,
-        responsive:{
-            560:{
-                items: 1,
-            },
-            768:{
-                items: 2,
-            },
-            1000:{
-                items: 4,
-            },
-            1400:{
-                items: 5,
-            },
-
-        }
-        // speed:10000,
+    const main = root.querySelector('#aria-main-img');
+    const sources = [...root.querySelectorAll('.ar-lb')];
+    main?.addEventListener('click', function (e) {
+        e.preventDefault();
+        const index = sources.findIndex(a => a.getAttribute('href') === main.getAttribute('href'));
+        lightbox.openAt(Math.max(index, 0));
     });
 
-    el.addEventListener('mouseenter', () => {
-        ariaRelativeSlider.pause();
+    // Thumbnails
+    const thumbs = root.querySelectorAll('.ar-thumb');
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+            main.setAttribute('href', thumb.dataset.href);
+            main.querySelector('img').setAttribute('src', thumb.dataset.href);
+            thumbs.forEach(t => t.classList.toggle('is-active', t === thumb));
+        });
     });
 
-    el.addEventListener('mouseleave', () => {
-        ariaRelativeSlider.play();
+    // Related rail
+    const rail = root.querySelector('.ar-rail');
+    root.querySelectorAll('.ar-nav button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const rtl = getComputedStyle(rail).direction === 'rtl' ? -1 : 1;
+            rail.scrollBy({left: rail.clientWidth * .8 * btn.dataset.dir * rtl});
+        });
     });
-
-    document.querySelectorAll('#aria-img-slider a')?.forEach(function (el) {
-        el.addEventListener('click',function (e) {
-          e.preventDefault();
-          document.querySelector('#aria-main-img').setAttribute('href',el.getAttribute('href'));
-          document.querySelector('#aria-main-img img').setAttribute('src',el.querySelector('img').getAttribute('src'));
-        })
-    });
-
 });
