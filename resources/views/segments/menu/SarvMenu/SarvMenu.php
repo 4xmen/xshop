@@ -55,7 +55,7 @@ class SarvMenu
         $setting = new Setting();
         $setting->section = 'theme';
         $setting->key = $part->area_name . '_' . $part->part.'_color';
-        $setting->value = '#dddddd';
+        $setting->value = '#333333';
         $setting->type = 'COLOR';
         $setting->data = json_encode(['name' => 'sarv-color']);
         $setting->size = 4;

@@ -1,29 +1,35 @@
-<nav id='SideMenu' class=' live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-<div class="text-center py-3" id="side-menu-logo">
-        <a href="{{url('/')}}">
-            <img src="{{asset('upload/images/logo.svg')}}" alt="logo">
-            {{--                <i class="ri-apple-line "></i>--}}
+@php($smMenu = getMenuBySetting($data->area_name.'_'.$data->part.'_menu'))
+<nav id="SideMenu" class="live-setting" data-live="{{$data->area_name.'_'.$data->part}}" aria-label="{{__('Main menu')}}">
+    {{-- Logo and mobile toggle --}}
+    <div class="sm-head">
+        <a class="sm-logo" id="side-menu-logo" href="{{url('/')}}">
+            <img src="{{asset('upload/images/logo.svg')}}" alt="{{config('app.name')}}">
         </a>
+        <button type="button" class="sm-toggle" id="side-menu-btn" aria-controls="sm-body" aria-expanded="false" aria-label="{{__('Menu')}}">
+            <i class="ri-menu-line"></i>
+        </button>
     </div>
-    <div id="side-menu-btn">
-        <i class="ri-menu-line"></i>
-    </div>
-    <ul>
-        @foreach(getMenuBySetting($data->area_name.'_'.$data->part.'_menu')->items as $item)
-            <li>
-                @if($item->meta == null)
-                    <a href="{{$item->dest->webUrl()}}">
+
+    <div class="sm-body" id="sm-body">
+        {{-- Menu links --}}
+        <ul class="sm-links">
+            @foreach($smMenu ? $smMenu->items : [] as $item)
+                <li>
+                    <a href="{{$item->webUrl()}}">
+                        @if(!empty($item->icon))
+                            <i class="{{$item->icon}}"></i>
+                        @endif
                         {{$item->title}}
                     </a>
-                @else
-                    <a href="{{$item->meta}}">
-                        {{$item->title}}
-                    </a>
-                @endif
-            </li>
-        @endforeach
-    </ul>
-    <div class="p-2" id="side-menu-content">
-        {!! getSetting($data->area_name.'_'.$data->part.'_text') !!}
+                </li>
+            @endforeach
+        </ul>
+
+        {{-- Custom text from settings --}}
+        @if(!empty(getSetting($data->area_name.'_'.$data->part.'_text')))
+            <div class="sm-content" id="side-menu-content">
+                {!! getSetting($data->area_name.'_'.$data->part.'_text') !!}
+            </div>
+        @endif
     </div>
 </nav>
