@@ -1,9 +1,14 @@
 import GLightbox from 'glightbox';
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
+    if (!document.querySelector('.GallaryGrid .gg-item')) {
+        return;
+    }
+
+    // Lightbox
     GLightbox({
-        selector: '.glightbox',
-        loop: false,
+        selector: '.GallaryGrid .gg-item',
+        loop: true,
         zoomable: true,
     });
 });
