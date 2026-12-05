@@ -1,88 +1,201 @@
+/* Local tokens */
 .MinooProductGrid {
+    --mpg-text: var(--xshop-text);
+    --mpg-muted: color-mix(in srgb, var(--xshop-text) 55%, transparent);
+    --mpg-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --mpg-media: color-mix(in srgb, var(--xshop-text) 5%, var(--mpg-surface));
+    --mpg-accent: var(--xshop-primary);
+    --mpg-on-accent: var(--xshop-diff, #fff);
+    --mpg-ease: cubic-bezier(.2, 0, 0, 1);
 
-    //border: 1px solid silver;
-    //box-shadow: var(--xshop-shadow);
-    border-radius: var(--xshop-border-radius);
     position: relative;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: .875rem;
+    block-size: 100%;
+    color: var(--mpg-text);
 
-    img {
-        width: 100%;
-        height: 40vh;
-        object-fit: cover;
-    }
-
-    h3 {
-        margin-top: 1rem;
-        text-align: start;
-        font-size: 20px;
-        font-weight: 300;
-        color: var(--xshop-text);
-        height: 1.3em;
+    /* Image frame */
+    .mpg-media {
+        position: relative;
+        aspect-ratio: 4 / 5;
         overflow: hidden;
-    }
+        border-radius: 1rem;
+        background: var(--mpg-media);
 
-    .prices {
-        display: grid;
-        grid-auto-columns: minmax(0, 1fr);
-        grid-auto-flow: column;
-        text-align: start;
-
-        span {
-            display: block;
-            padding: .5rem;
+        img {
+            position: absolute;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            transition: opacity 320ms var(--mpg-ease), transform 320ms var(--mpg-ease);
         }
 
-    }
-
-    .fav-btn, .compare-btn {
-        //position: absolute;
-        //inset-inline-start: -12%;
-        //top: 3%;
-        width: 40px;
-        height: 40px;
-        background: #ffffff55;
-        font-size: 25px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 4;
-        cursor: pointer;
-        transition: .4s;
-
-        &:hover {
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
+        .img-2 {
+            opacity: 0;
         }
-    }
-
-    .fav-btn {
-        top: calc(3% + 50px);
-
-
-
-    }
-
-    .btns {
-        display: flex;
-        flex: 1;
-
-        .add-to-card {
-            flex-grow: 4;
-        }
-    }
-
-    .img-2 {
-        position: absolute;
-        left: 0;
-        right: 0;
-        opacity: 0;
-        transition: 500ms;
     }
 
     &:hover {
+        .mpg-media img {
+            transform: scale(1.03);
+        }
+
         .img-2 {
             opacity: 1;
+        }
+    }
+
+    /* Favorite and compare */
+    .mpg-actions {
+        position: absolute;
+        inset-block-start: .75rem;
+        inset-inline-end: .75rem;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+
+        button {
+            display: grid;
+            place-items: center;
+            inline-size: 2.5rem;
+            block-size: 2.5rem;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--mpg-surface) 88%, transparent);
+            color: var(--mpg-text);
+            font-size: 1.125rem;
+            backdrop-filter: blur(6px);
+            cursor: pointer;
+            transition: background-color 120ms var(--mpg-ease), color 120ms var(--mpg-ease);
+
+            &:hover {
+                background: var(--mpg-accent);
+                color: var(--mpg-on-accent);
+            }
+        }
+    }
+
+    /* Cart bar over the image */
+    .mpg-cart {
+        position: absolute;
+        inset-inline: .75rem;
+        inset-block-end: .75rem;
+        z-index: 2;
+        transition: opacity 200ms var(--mpg-ease), transform 200ms var(--mpg-ease);
+
+        a,
+        span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            block-size: 2.75rem;
+            border-radius: .75rem;
+            background: var(--mpg-accent);
+            color: var(--mpg-on-accent);
+            font-size: .9375rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: filter 120ms var(--mpg-ease);
+        }
+
+        a:hover {
+            filter: brightness(1.08);
+        }
+
+        .is-disabled {
+            background: color-mix(in srgb, var(--mpg-surface) 88%, transparent);
+            color: var(--mpg-muted);
+            backdrop-filter: blur(6px);
+            cursor: not-allowed;
+        }
+    }
+
+    @media (hover: hover) {
+        .mpg-actions button,
+        .mpg-cart {
+            opacity: 0;
+        }
+
+        .mpg-cart {
+            transform: translateY(.5rem);
+        }
+
+        &:hover,
+        &:focus-within {
+            .mpg-actions button,
+            .mpg-cart {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    }
+
+    /* Text */
+    .mpg-body {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+        padding-inline: .25rem;
+    }
+
+    .mpg-title {
+        display: -webkit-box;
+        margin: 0;
+        overflow: hidden;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.35;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+            }
+        }
+    }
+
+    .prices {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: .25rem .5rem;
+    }
+
+    .price {
+        font-weight: 700;
+    }
+
+    .old-price {
+        color: var(--mpg-muted);
+        font-size: .8125rem;
+        text-decoration: line-through;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--mpg-accent);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
+        }
+
+        &:hover .mpg-media img {
+            transform: none;
         }
     }
 }

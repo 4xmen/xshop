@@ -1,79 +1,188 @@
+/* Local tokens */
 .ShivaProductGrid {
-    // scss
-    border: 1px solid silver;
-    box-shadow: var(--xshop-shadow);
-    border-radius: var(--xshop-border-radius);
+    --spg-text: var(--xshop-text);
+    --spg-muted: color-mix(in srgb, var(--xshop-text) 55%, transparent);
+    --spg-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --spg-media: color-mix(in srgb, var(--xshop-primary) 8%, var(--spg-surface));
+    --spg-accent: var(--xshop-primary);
+    --spg-on-accent: var(--xshop-diff, #fff);
+    --spg-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+    --spg-shadow-lg: 0 12px 32px rgb(0 0 0 / 14%);
+    --spg-ease: cubic-bezier(.2, 0, 0, 1);
+
     position: relative;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    block-size: 100%;
+    padding: .5rem;
+    border-radius: 1rem;
+    background: var(--spg-surface);
+    color: var(--spg-text);
+    box-shadow: var(--spg-shadow);
+    transition: box-shadow 200ms var(--spg-ease);
 
-    img{
-        width: 100%;
-        transition: 500ms;
+    &:hover {
+        box-shadow: var(--spg-shadow-lg);
+
+        .spg-media img {
+            transform: scale(1.06);
+        }
     }
 
-    h3 {
-        margin-top: 1rem;
-        text-align: center;
-        font-size: 20px;
-        font-weight: 300;
-        color: var(--xshop-text);
-        height: 2.5em;
+    /* Image frame */
+    .spg-media {
+        position: relative;
+        aspect-ratio: 1;
         overflow: hidden;
+        border-radius: .75rem;
+        background: var(--spg-media);
+
+        img {
+            inline-size: 100%;
+            block-size: 100%;
+            padding: 1.25rem;
+            object-fit: contain;
+            transition: transform 320ms var(--spg-ease);
+        }
     }
 
+    /* Price chip */
     .prices {
         position: absolute;
-        width: 100%;
-        display: grid;
-        grid-auto-columns: minmax(0, 1fr);
-        grid-auto-flow: column;
-        text-align: center;
-        inset-inline-end: 0;
-        top: 0;
-        border-radius: var(--xshop-border-radius);
-        span {
-            display: block;
-            padding: .5rem;
-            background: rgba(255, 255, 255, 0.76);
-            color: black;
-        }
-
+        inset-block-start: .75rem;
+        inset-inline-start: .75rem;
+        display: flex;
+        flex-direction: column;
+        max-inline-size: calc(100% - 4.5rem);
+        padding: .375rem .75rem;
+        border-radius: .5rem;
+        background: color-mix(in srgb, var(--spg-surface) 92%, transparent);
+        line-height: 1.25;
+        box-shadow: var(--spg-shadow);
+        backdrop-filter: blur(6px);
     }
 
-    .fav-btn, .compare-btn {
+    .price {
+        font-size: .9375rem;
+        font-weight: 700;
+    }
+
+    .old-price {
+        color: var(--spg-muted);
+        font-size: .75rem;
+        text-decoration: line-through;
+    }
+
+    /* Favorite and compare */
+    .spg-actions {
         position: absolute;
-        inset-inline-end: -12%;
-        top: 60%;
-        width: 40px;
-        height: 40px;
-        background: #ffffff55;
-        font-size: 25px;
+        inset-block-start: .75rem;
+        inset-inline-end: .75rem;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+
+        button {
+            display: grid;
+            place-items: center;
+            inline-size: 2.5rem;
+            block-size: 2.5rem;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: var(--spg-surface);
+            color: var(--spg-text);
+            font-size: 1.125rem;
+            box-shadow: var(--spg-shadow);
+            cursor: pointer;
+            transition: background-color 120ms var(--spg-ease), color 120ms var(--spg-ease);
+
+            &:hover {
+                background: var(--spg-accent);
+                color: var(--spg-on-accent);
+            }
+        }
+    }
+
+    /* Text and cart */
+    .spg-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: .75rem;
+        padding: .5rem;
+    }
+
+    .spg-title {
+        display: -webkit-box;
+        min-block-size: 2.7em;
+        margin: 0;
+        overflow: hidden;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.35;
+        text-align: center;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+            }
+        }
+    }
+
+    .spg-cart {
+        position: relative;
+        z-index: 2;
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 50%;
-        z-index: 4;
-        cursor: pointer;
-        transition: .4s;
+        gap: .5rem;
+        block-size: 2.75rem;
+        margin-block-start: auto;
+        border: 1px solid color-mix(in srgb, var(--spg-accent) 40%, transparent);
+        border-radius: .75rem;
+        color: var(--spg-accent);
+        font-size: .9375rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 120ms var(--spg-ease), color 120ms var(--spg-ease);
 
         &:hover {
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
+            background: var(--spg-accent);
+            color: var(--spg-on-accent);
+        }
+
+        &.is-disabled {
+            border-color: transparent;
+            background: color-mix(in srgb, var(--spg-text) 6%, transparent);
+            color: var(--spg-muted);
+            cursor: not-allowed;
         }
     }
 
-    .fav-btn {
-        top: calc(60% + 50px);
-
-
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--spg-accent);
+        outline-offset: 2px;
     }
 
-    &:hover {
-        .fav-btn, .compare-btn {
-            inset-inline-end: 3%;
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
         }
-        img{
-            transform: scale(1.35) rotateZ(7deg);
+
+        &:hover .spg-media img {
+            transform: none;
         }
     }
 }
