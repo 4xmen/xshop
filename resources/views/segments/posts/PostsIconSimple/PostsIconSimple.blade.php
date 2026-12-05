@@ -1,31 +1,41 @@
-<section class='PostsIconSimple py-4 live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php
+    $key = $data->area_name.'_'.$data->part;
+    $group = getGroupBySetting($key);
+@endphp
+<section class='PostsIconSimple live-setting' data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <h1>
-            <a href="{{getGroupBySetting($data->area_name.'_'.$data->part)?->webUrl()}}">
-                {{getGroupBySetting($data->area_name.'_'.$data->part)?->name}}
-            </a>
-        </h1>
-        <p>
-           {{getGroupBySetting($data->area_name.'_'.$data->part)?->description}}
-        </p>
-        <div class="row">
-            @foreach(getGroupPostsBySetting($data->area_name.'_'.$data->part, getSetting($data->area_name.'_'.$data->part.'_limit')) as $post)
-            <div class="col-md-4">
-                <i class="{{$post->icon}}"></i>
-                <h3>
-                    {{$post->title}}
-                </h3>
 
-                <p>
-                   {{$post->subtitle}}
-                </p>
-
-                <a href="{{$post?->webUrl()}}" class="btn btn-outline-primary w-100">
-                    {{__("Read more")}}
-                </a>
+        {{-- Heading --}}
+        @if($group)
+            <div class="pis-head">
+                <h2 class="pis-title">
+                    <a href="{{$group->webUrl()}}">{{$group->name}}</a>
+                </h2>
+                @if($group->description)
+                    <p class="pis-desc">{{strip_tags($group->description)}}</p>
+                @endif
             </div>
-            @endforeach
+        @endif
 
+        {{-- Icon cards --}}
+        <div class="pis-grid">
+            @foreach(getGroupPostsBySetting($key, getSetting($key.'_limit') ?: 3) as $post)
+                <article class="pis-card">
+                    <span class="pis-icon" aria-hidden="true">
+                        <i class="{{$post->icon ?: 'ri-article-line'}}"></i>
+                    </span>
+                    <h3 class="pis-name">
+                        <a href="{{$post->webUrl()}}">{{$post->title}}</a>
+                    </h3>
+                    @if($post->subtitle)
+                        <p class="pis-sub">{{$post->subtitle}}</p>
+                    @endif
+                    <span class="pis-link" aria-hidden="true">
+                        {{__("Read more")}}
+                        <i class="ri-arrow-right-line"></i>
+                    </span>
+                </article>
+            @endforeach
         </div>
     </div>
 </section>

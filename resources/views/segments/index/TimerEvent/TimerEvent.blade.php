@@ -1,28 +1,29 @@
-<section class="TimerEvent live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
+@php($img = 'upload/images/'.$data->area_name.'.'.$data->part.'.jpg')
+<section class="TimerEvent live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
+        <div class="tev-card @if(!file_exists(public_path($img))) is-text-only @endif">
 
-        <div class="contents">
-            <h4 class="my-3 text-center">
-                {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-            </h4>
-            <div class="row p-0">
-                <div class="col-md-4">
-                    <img src="{{asset('upload/images/'.$data->area_name.'.'.$data->part.'.jpg')}}" alt="next marasem"
-                         class="img-fluid">
+            {{-- Event photo --}}
+            @if(file_exists(public_path($img)))
+                <div class="tev-media">
+                    <img src="{{asset($img)}}" alt="{{getSetting($data->area_name.'_'.$data->part.'_title')}}" loading="lazy">
                 </div>
-                <div class="col-md-8">
-                    <div id="countdown">
-                        <div id="dcd" data-text="{{__("Day(s)")}}">0</div>
-                        <div id="hcd" data-text="{{__("Hour(s)")}}">0</div>
-                        <div id="mcd" data-text="{{__("Minute(s)")}}">0</div>
-                        <div id="scd" data-text="{{__("Second(s)")}}">0</div>
-                    </div>
-                    <div class="pe-5">
-                        {!! getSetting($data->area_name.'_'.$data->part.'_last') !!}
-                    </div>
+            @endif
+
+            {{-- Title, countdown and details --}}
+            <div class="tev-body">
+                <h2 class="tev-title">{{getSetting($data->area_name.'_'.$data->part.'_title')}}</h2>
+                <div class="tev-countdown" role="timer" aria-live="off">
+                    <div class="tev-unit"><span class="tev-num" data-unit="d">00</span><small>{{__("Day(s)")}}</small></div>
+                    <div class="tev-unit"><span class="tev-num" data-unit="h">00</span><small>{{__("Hour(s)")}}</small></div>
+                    <div class="tev-unit"><span class="tev-num" data-unit="m">00</span><small>{{__("Minute(s)")}}</small></div>
+                    <div class="tev-unit"><span class="tev-num" data-unit="s">00</span><small>{{__("Second(s)")}}</small></div>
+                </div>
+                <div class="tev-text">
+                    {!! getSetting($data->area_name.'_'.$data->part.'_last') !!}
                 </div>
             </div>
         </div>
-        <input type="hidden" id="count-down-time-timestamp" value="{{ getSetting($data->area_name.'_'.$data->part.'_date')}}">
+        <input type="hidden" class="tev-time" id="count-down-time-timestamp" value="{{ getSetting($data->area_name.'_'.$data->part.'_date')}}">
     </div>
 </section>

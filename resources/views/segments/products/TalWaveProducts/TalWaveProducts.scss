@@ -1,58 +1,111 @@
+/* Local tokens */
 .TalWaveProducts {
-    margin-top: 1rem;
-    // scss
-    overflow-x: hidden;
-    .content{
-        background: var(--tal-bg-color);
-        color: var(--tal-text-color);
+    --tw-bg: var(--tal-bg-color, var(--xshop-primary));
+    --tw-on: var(--tal-text-color, #fff);
+    --tw-ease: cubic-bezier(.2, 0, 0, 1);
+
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    background: var(--tw-bg);
+    color: var(--tw-on);
+
+    /* Soft light in the corners */
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        inline-size: 40rem;
+        block-size: 40rem;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, color-mix(in srgb, var(--tw-on) 16%, transparent), transparent);
+        pointer-events: none;
     }
 
-    svg{
-        width: calc(176% + 1.3px);
-        height: 171px;
-        transform: rotateY(180deg) rotateZ(180deg);
-        display: block;
-        left: 50%;
+    &::before {
+        inset-block-start: -24rem;
+        inset-inline-start: -14rem;
+    }
+
+    &::after {
+        inset-block-end: -26rem;
+        inset-inline-end: -14rem;
+    }
+
+    > * {
         position: relative;
+        z-index: 1;
     }
 
-    h1{
-        text-align: center;
-        font-weight: 400;
-        font-size: 35px;
-    }
-
-    ul{
-        list-style: none;
-        padding-bottom: 2rem;
+    /* Heading and tabs */
+    .tw-head {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-around;
+        gap: 1.25rem;
+        margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
+        text-align: center;
+    }
 
-        li{
-            cursor: pointer;
-            padding: .5rem;
-            border-bottom: 1px solid transparent;
-            &.active{
-                //text-shadow: 3px 3px 0px #000000;
-                border-bottom: 1px solid var(--tal-text-color);
-            }
+    .tw-title {
+        margin: 0;
+        font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+        font-weight: 700;
+        letter-spacing: -.01em;
+    }
+
+    .tw-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .5rem;
+    }
+
+    .tw-tab {
+        block-size: 2.5rem;
+        padding-inline: 1.25rem;
+        border: 1px solid color-mix(in srgb, var(--tw-on) 40%, transparent);
+        border-radius: 999px;
+        background: transparent;
+        color: inherit;
+        font-size: .9375rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 200ms var(--tw-ease), color 200ms var(--tw-ease), border-color 200ms var(--tw-ease);
+
+        &:hover {
+            border-color: var(--tw-on);
+        }
+
+        &[aria-selected="true"] {
+            border-color: var(--tw-on);
+            background: var(--tw-on);
+            color: var(--tw-bg);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--tw-on);
+            outline-offset: 2px;
         }
     }
 
-    .tal-tab{
-        display: none;
+    /* Cards */
+    .tw-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(.75rem, 2vw, 1.5rem);
+        color: var(--xshop-text);
+    }
 
-        &.active{
-            display: block;
+    @media (max-width: 991.98px) {
+        .tw-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-
-        padding-bottom: 2rem;
-    }
-    .xshop-product-item{
-        color: var(--tal-bg-color);
-        background: var(--tal-text-color);
-        margin-bottom: 1rem;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+        .tw-tab {
+            transition: none;
+        }
+    }
 }

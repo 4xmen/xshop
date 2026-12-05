@@ -1,18 +1,49 @@
+/* Local tokens */
 #PreloaderImage {
-    // scss
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 999999;
-    background: var(--xshop-background);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    --pi-bg: var(--xshop-background, #fff);
+    --pi-size: clamp(8rem, 36vmin, 16rem);
 
-    img{
-        max-height: 40vh;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: grid;
+    place-items: center;
+    background: var(--pi-bg);
+    animation: pi-failsafe 320ms 10s forwards;
+
+    /* Image */
+    .pi-frame {
+        display: grid;
+        place-items: center;
+        inline-size: var(--pi-size);
+        block-size: var(--pi-size);
+        animation: pi-in 320ms cubic-bezier(.2, 0, 0, 1) both;
     }
 
+    img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: contain;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pi-frame {
+            animation: none;
+        }
+    }
+}
+
+/* Motion */
+@keyframes pi-in {
+    from {
+        opacity: 0;
+        transform: scale(.92);
+    }
+}
+
+@keyframes pi-failsafe {
+    to {
+        visibility: hidden;
+        opacity: 0;
+    }
 }

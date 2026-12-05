@@ -1,29 +1,93 @@
-#app{
-    padding-bottom: 75px;
+/* Room for the panel at the bottom of the page */
+#app {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
 }
-.BottomPanel {
-    // scss
-    position: fixed;
-    z-index: 99;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--xshop-background);
-    ul{
-        width: 100%;
-        padding: 0 1rem;
-        margin: 0;
-        display: flex;
-        flex-direction: row;
-        justify-content: space-evenly;
 
+/* Local tokens */
+.BottomPanel {
+    --bp-text: var(--xshop-text);
+    --bp-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
+    --bp-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --bp-accent: var(--xshop-primary);
+    --bp-ease: cubic-bezier(.2, 0, 0, 1);
+
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 99;
+    display: flex;
+    justify-content: center;
+    padding: 0 .75rem calc(.75rem + env(safe-area-inset-bottom));
+    pointer-events: none;
+
+    /* Floating dock */
+    .bp-dock {
+        inline-size: min(100%, 36rem);
+        border: 1px solid color-mix(in srgb, var(--xshop-text) 8%, transparent);
+        border-radius: 1.5rem;
+        background: color-mix(in srgb, var(--bp-surface) 88%, transparent);
+        box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+        backdrop-filter: blur(12px);
+        pointer-events: auto;
+    }
+
+    ul {
+        display: flex;
+        margin: 0;
+        padding: .375rem;
         list-style: none;
-        li{
-            text-align: center;
-            margin-bottom: 0;
-            i{
-                font-size: 2.2rem;
-            }
+    }
+
+    li {
+        flex: 1 1 0;
+        min-inline-size: 0;
+    }
+
+    a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .125rem;
+        block-size: 3.5rem;
+        padding-inline: .25rem;
+        border-radius: 1.125rem;
+        color: var(--bp-muted);
+        text-decoration: none;
+        transition: background-color 120ms var(--bp-ease), color 120ms var(--bp-ease);
+
+        i {
+            font-size: 1.375rem;
+            line-height: 1;
+        }
+
+        span {
+            max-inline-size: 100%;
+            overflow: hidden;
+            font-size: .75rem;
+            font-weight: 500;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &:hover {
+            color: var(--bp-text);
+        }
+
+        &.is-active {
+            background: color-mix(in srgb, var(--bp-accent) 12%, transparent);
+            color: var(--bp-accent);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--bp-accent);
+            outline-offset: -2px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
         }
     }
 }

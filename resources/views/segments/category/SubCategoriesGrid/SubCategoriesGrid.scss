@@ -1,49 +1,110 @@
+/* Local tokens */
 .SubCategoriesGrid {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    .row{
-        [class^="col-md"]{
-            padding: 2px;
-        }
-    }
-    .sub-category{
-        height: 300px;
-        width: 100%;
-        position: relative;
-        overflow: hidden;
-        border-radius: var(--xshop-border-radius);
-        img{
-            position: absolute;
-            height: 300px;
-            width: 100%;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            object-fit: cover;
-            transition: 400ms;
-        }
-        h4{
-            z-index: 3;
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            text-align: center;
-            background: #ffffff33;
-            backdrop-filter: blur(4px);
-            margin: 0;
-            padding: 1rem;
-            transition: 400ms;
-        }
+    --scg-accent: var(--xshop-primary);
+    --scg-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --scg-ease: cubic-bezier(.2, 0, 0, 1);
 
-        &:hover{
-            h4{
-                background: #ffffff88;
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+
+    .scg-title {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);
+        font-weight: 700;
+    }
+
+    /* Child category cards */
+    .scg-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .scg-card {
+        display: grid;
+        gap: .625rem;
+        padding: .5rem .5rem .875rem;
+        border-radius: 1rem;
+        background: var(--scg-surface);
+        color: inherit;
+        text-align: center;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+        transition: box-shadow 200ms var(--scg-ease), translate 200ms var(--scg-ease);
+
+        &:hover {
+            box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+            translate: 0 -.25rem;
+
+            img {
+                transform: scale(1.05);
             }
 
-            img{
-                transform: scale(1.3) rotateZ(15deg);
+            .scg-name {
+                color: var(--scg-accent);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--scg-accent);
+            outline-offset: 3px;
+        }
+    }
+
+    .scg-media {
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: .75rem;
+        background: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+
+        img {
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            transition: transform 320ms var(--scg-ease);
+        }
+    }
+
+    .scg-name {
+        display: -webkit-box;
+        overflow: hidden;
+        padding-inline: .25rem;
+        font-weight: 600;
+        line-height: 1.35;
+        transition: color 200ms var(--scg-ease);
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    @media (max-width: 575.98px) {
+        .scg-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: .625rem;
+        }
+
+        .scg-card {
+            padding: .375rem .375rem .625rem;
+        }
+
+        .scg-name {
+            font-size: .8125rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .scg-card,
+        .scg-media img,
+        .scg-name {
+            transition: none;
+        }
+
+        .scg-card:hover {
+            translate: none;
+
+            img {
+                transform: none;
             }
         }
     }

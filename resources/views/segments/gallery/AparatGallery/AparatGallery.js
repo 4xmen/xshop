@@ -1,68 +1,61 @@
+import GLightbox from 'glightbox';
 
 document.addEventListener('DOMContentLoaded', function () {
+    const root = document.querySelector('#AparatGallery');
+    const main = root?.querySelector('#aparat-main-image');
+    if (!main) {
+        return;
+    }
 
-    const aparatList = document.querySelector('.aparat-list');
-    let isScrolling = false;
-    let startX;
-    let scrollLeft;
-    const scrollSpeed = 150; // Adjust this value to change scroll speed
-    let moveInterval;
-    let me;
+    const links = [...root.querySelectorAll('.aparat-link')];
+    const current = root.querySelector('.ap-current');
+    const caption = root.querySelector('.ap-caption');
+    let index = 0;
 
-    document.querySelectorAll('.aparat-link')?.forEach(function (el) {
-        el.addEventListener('click', function (e) {
+    // Stage
+    function show(i) {
+        index = (i + links.length) % links.length;
+        const link = links[index];
+        main.style.animation = 'none';
+        main.offsetWidth;
+        main.style.animation = '';
+        main.setAttribute('src', link.getAttribute('href'));
+        main.setAttribute('alt', link.dataset.title);
+        current.textContent = index + 1;
+        caption.textContent = link.dataset.title;
+        links.forEach(function (l, k) {
+            l.classList.toggle('is-active', k === index);
+            k === index ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current');
+        });
+        link.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'});
+    }
+
+    links.forEach(function (link, i) {
+        link.addEventListener('click', function (e) {
             e.preventDefault();
-            document.querySelector('#aparat-main-image').setAttribute('src', this.getAttribute('href'));
+            show(i);
         });
     });
 
-
-    aparatList.addEventListener('mousemove', (e) => {
-        me = e;
+    root.querySelectorAll('.ap-arrow').forEach(function (btn) {
+        btn.addEventListener('click', () => show(index + Number(btn.dataset.step)));
     });
 
-    aparatList.addEventListener('mousedown', (e) => {
-        isScrolling = true;
-        startX = e.pageX - aparatList.offsetLeft;
-        scrollLeft = aparatList.scrollLeft;
-    });
-
-    aparatList.addEventListener('mouseleave', () => {
-        isScrolling = false;
-        try {
-            clearInterval(moveInterval);
-        } catch (e) {
+    root.querySelector('.ap-stage').addEventListener('keydown', function (e) {
+        const rtl = getComputedStyle(root).direction === 'rtl' ? -1 : 1;
+        const step = {ArrowRight: rtl, ArrowLeft: -rtl}[e.key];
+        if (step) {
+            show(index + step);
         }
-
-    });
-    aparatList.addEventListener('mouseenter', () => {
-        moveInterval = setInterval( () => {
-            if (!isScrolling) {
-                const rect = aparatList.getBoundingClientRect();
-                const isLeftSide = me.clientX - rect.left < rect.width / 5;
-                const isRightSide = me.clientX > rect.right - rect.width / 5;
-                console.log(isRightSide);
-
-                if (isLeftSide && aparatList.scrollLeft > 0) {
-                    aparatList.scrollLeft -= scrollSpeed;
-                } else if (isRightSide && aparatList.scrollLeft < aparatList.scrollWidth - aparatList.clientWidth ) {
-                    aparatList.scrollLeft += scrollSpeed;
-                }
-            }
-        },1100);
     });
 
-    aparatList.addEventListener('mouseup', () => {
-        isScrolling = false;
+    // Lightbox
+    const lightbox = GLightbox({
+        elements: links.map(l => ({href: l.getAttribute('href'), type: 'image', title: l.dataset.title})),
+        loop: true,
+        zoomable: true,
     });
-
-    aparatList.addEventListener('mousemove', (e) => {
-        if (!isScrolling) return;
-        e.preventDefault();
-        const x = e.pageX - aparatList.offsetLeft;
-        const walk = (x - startX) * 2;
-        aparatList.scrollLeft = scrollLeft - walk;
-    });
-
-
+    lightbox.on('slide_before_change', ({current}) => show(current.index));
+    root.querySelector('.ap-zoom').addEventListener('click', () => lightbox.openAt(index));
+    main.addEventListener('click', () => lightbox.openAt(index));
 });

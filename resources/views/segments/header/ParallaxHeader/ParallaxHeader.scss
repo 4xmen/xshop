@@ -1,13 +1,56 @@
+/* Local tokens */
 .ParallaxHeader {
-    background-size: cover;
-    background-attachment: fixed;
-    height: 250px;
-    color: var(--xshop-diff);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    --ph-text: #ffffff;
+    --ph-overlay: linear-gradient(180deg, rgb(0 0 0 / 55%), rgb(0 0 0 / 35%));
 
-    h2{
-        opacity: .4;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-block-size: clamp(14rem, 30vw, 22rem);
+    background-color: var(--xshop-secondary);
+    background-size: cover;
+    background-position: center;
+    color: var(--ph-text);
+    text-align: center;
+
+    /* Dark overlay for readable text */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--ph-overlay);
+    }
+
+    .ph-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .75rem;
+        padding-block: 3rem;
+    }
+
+    .ph-title {
+        margin: 0;
+        font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+        font-weight: 700;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    .ph-subtitle {
+        margin: 0;
+        max-inline-size: 40rem;
+        font-size: clamp(1rem, .95rem + .3vw, 1.125rem);
+        line-height: 1.6;
+        opacity: .85;
+    }
+}
+
+/* Fixed background only where it scrolls smoothly */
+@media (hover: hover) and (min-width: 992px) {
+    .ParallaxHeader {
+        background-attachment: fixed;
     }
 }

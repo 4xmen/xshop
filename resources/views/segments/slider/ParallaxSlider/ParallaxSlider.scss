@@ -1,47 +1,190 @@
-#ParallaxSlider {
+/* Local tokens */
+.ParallaxSlider {
+    --ps-h: clamp(26rem, 80vh, 48rem);
+    --ps-text: var(--parallax-color, var(--xshop-text));
+    --ps-muted: color-mix(in srgb, var(--ps-text) 66%, transparent);
+    --ps-card: color-mix(in srgb, var(--xshop-background) 84%, transparent);
+    --ps-card-line: color-mix(in srgb, #ffffff 50%, transparent);
+    --ps-shadow: 0 12px 32px rgb(0 0 0 / 14%);
+    --ps-ease: cubic-bezier(.2, 0, 0, 1);
 
-    .tns-inner{
-        direction: ltr;
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--xshop-text) 6%, var(--xshop-background));
+
+    .ps-slide:dir(rtl) {
+        direction: rtl;
     }
 
-
-    #ParallaxSliderTns > div{
+    .ps-frame {
         position: relative;
         overflow: hidden;
-        height: 750px;
+        block-size: var(--ps-h);
     }
 
-    .parallax-slide-item{
+    /* Moving background layer, taller than the slide */
+    .ps-bg {
+        position: absolute;
+        inset-inline: 0;
+        inset-block: -15% -15%;
+        background-size: cover;
+        background-position: center;
+        will-change: transform;
+    }
+
+    .ps-inner {
+        position: relative;
+        z-index: 1;
         display: flex;
         align-items: center;
-        justify-content: start;
-        width: 100%;
-        height: 750px;
-        color: var(--parallax-color);
+        block-size: 100%;
     }
-    // scss
-    .parallax-slider {
+
+    /* Glass caption card */
+    .ps-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .75rem;
+        inline-size: min(100%, 30rem);
+        padding: clamp(1.25rem, 3vw, 2rem);
+        border: 1px solid var(--ps-card-line);
+        border-radius: 1rem;
+        background: var(--ps-card);
+        backdrop-filter: blur(16px);
+        box-shadow: var(--ps-shadow);
+        color: var(--ps-text);
+        opacity: 0;
+        transform: translateY(1rem);
+        transition: opacity 320ms var(--ps-ease) 150ms, transform 320ms var(--ps-ease) 150ms;
+    }
+
+    .ps-body {
+        font-size: clamp(1.25rem, 1.05rem + .9vw, 1.875rem);
+        font-weight: 700;
+        line-height: 1.3;
+        text-wrap: balance;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        > * {
+            font: inherit;
+            margin: 0;
+        }
+    }
+
+    .ps-subtitle {
+        margin: 0;
+        font-size: .875rem;
+        line-height: 1.6;
+        color: var(--ps-muted);
+
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .ps-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-block-size: 2.75rem;
+        padding-inline: 1.25rem;
+        margin-block-start: .25rem;
+        border-radius: .75rem;
+        background: var(--xshop-primary);
+        color: var(--xshop-diff);
+        font-size: .875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 200ms var(--ps-ease), transform 120ms var(--ps-ease);
+
+        &:hover {
+            background: var(--xshop-secondary);
+            color: var(--xshop-diff);
+        }
+
+        &:active {
+            transform: scale(.97);
+        }
+
+        &:dir(rtl) i {
+            transform: scaleX(-1);
+        }
+    }
+
+    .tns-slide-active .ps-card {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Vertical dots on the end side */
+    .ps-dots {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 750px;
-        background-size: 100% auto;
-        background-position: center 0;
-
-
-    }
-    .main-content{
-        position: relative;
+        inset-inline-end: 1.5rem;
+        inset-block-start: 50%;
         z-index: 2;
-        max-width: 80%;
-        width: 500px;
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        padding: .5rem;
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--xshop-background) 70%, transparent);
+        backdrop-filter: blur(12px);
+        transform: translateY(-50%);
+    }
+
+    .ps-dot {
+        inline-size: .5rem;
+        block-size: .5rem;
+        padding: 0;
+        border: 0;
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--xshop-text) 28%, transparent);
+        transition: block-size 200ms var(--ps-ease), background-color 200ms var(--ps-ease);
+
+        &.is-active {
+            block-size: 1.5rem;
+            background: var(--xshop-primary);
+        }
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--xshop-primary);
+        outline-offset: 2px;
     }
 }
 
-/*-1000px width*/
-@media (max-width: 1000px) {
-    .parallax-slider{
-        background-size: auto 125vh !important;
+/* Mobile: card at the bottom, dots under it */
+@media (max-width: 767.98px) {
+    .ParallaxSlider {
+        --ps-h: clamp(22rem, 72vh, 34rem);
+
+        .ps-inner {
+            align-items: flex-end;
+            padding-block-end: 3rem;
+        }
+
+        .ps-dots {
+            inset-block: auto 1rem;
+            inset-inline: 50% auto;
+            flex-direction: row;
+            transform: translateX(-50%);
+        }
+
+        .ps-dot.is-active {
+            block-size: .5rem;
+            inline-size: 1.5rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ParallaxSlider .ps-card {
+        transition: none;
     }
 }

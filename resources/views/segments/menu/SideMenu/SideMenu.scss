@@ -1,121 +1,170 @@
+/* Local tokens */
 #SideMenu {
-    // scss
+    --sm-w: 17.5rem;
+    --sm-bar-h: 4rem;
+    --sm-bg: var(--side-menu-bg-color, var(--xshop-background));
+    --sm-text: var(--xshop-text);
+    --sm-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
+    --sm-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
+    --sm-hover: color-mix(in srgb, var(--xshop-primary) 10%, transparent);
+    --sm-ease: cubic-bezier(.2, 0, 0, 1);
+
     position: fixed;
-    overflow: hidden;
-    overflow-y: auto;
-    z-index: 8;
-    background: var(--side-menu-bg-color);
-    width: 20rem;
-    bottom: 0;
-    top: 0;
+    inset-block: 0;
     inset-inline-start: 0;
+    z-index: 1020;
+    display: flex;
+    flex-direction: column;
+    inline-size: var(--sm-w);
+    background: var(--sm-bg);
+    color: var(--sm-text);
+    border-inline-end: 1px solid var(--sm-line);
 
-    img {
-        width: 50% !important;
-        height: auto !important;
+    a {
+        color: inherit;
+        text-decoration: none;
     }
 
-    ul {
-        list-style: none;
-        padding: 0;
-
-        li {
-            transition: 600ms;
-
-            a {
-                padding: .75rem 1rem;
-                display: block;
-            }
-
-            text-align: center;
-
-            &:hover {
-                background: var(--xshop-secondary);
-
-                a {
-                    color: var(--xshop-diff);
-                }
-            }
-
-            &.current-page {
-                background: var(--xshop-primary);
-
-                a {
-                    color: var(--xshop-diff);
-                }
-            }
-        }
+    :focus-visible {
+        outline: 2px solid var(--xshop-primary);
+        outline-offset: 2px;
     }
 
-    #side-menu-btn {
+    /* Logo */
+    .sm-head {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.5rem 1.5rem;
+    }
+
+    .sm-logo img {
+        display: block;
+        block-size: 4.5rem;
+        inline-size: auto;
+        max-inline-size: 10rem;
+        object-fit: contain;
+    }
+
+    .sm-toggle {
         display: none;
     }
-}
 
-main {
-    position: relative;
-    inset-inline-start: 20rem;
-    width: calc(100% - 20rem);
-}
-
-
-/*-1024px width*/
-@media (max-width: 1024px) {
-    main {
-        position: static;
-        width: auto;
+    .sm-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-block-size: 0;
+        overflow-y: auto;
     }
 
-    #SideMenu {
-        inset-inline-start: 0;
-        width: 100%;
-        bottom: auto;
-        overflow: visible !important;
-        //position: relative;
+    /* Links */
+    .sm-links {
+        list-style: none;
+        margin: 0;
+        padding: .5rem 1rem;
 
-        #side-menu-logo {
-            float: left;
+        a {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            block-size: 2.75rem;
+            margin-block-end: .25rem;
+            padding-inline: 1rem;
+            border-radius: .5rem;
+            font-size: .9375rem;
+            font-weight: 500;
+            color: var(--sm-muted);
+            transition: background-color 120ms, color 120ms;
 
-            img {
-                width: auto !important;
-                height: 48px !important;
-                margin-right: 1rem;
-                margin-left: 1rem;
+            i {
+                font-size: 1.25rem;
             }
-        }
-
-        ul {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: var(--xshop-background);
-
-            li {
-                text-align: start;
-            }
-
-            &.active {
-                display: block;
-            }
-        }
-
-        #side-menu-btn {
-            display: block !important;
-            float: right;
-            padding: 1.7rem 2rem;
 
             &:hover {
-                background: var(--xshop-primary);
-                color: var(--xshop-diff);
+                background: var(--sm-hover);
+                color: var(--xshop-primary);
             }
         }
 
-        #side-menu-content {
-            display: none !important;
+        .current-page a {
+            background: var(--xshop-primary);
+            color: var(--xshop-diff);
         }
     }
 
+    /* Custom text */
+    .sm-content {
+        margin-block-start: auto;
+        padding: 1.5rem;
+        border-block-start: 1px solid var(--sm-line);
+        font-size: .875rem;
+        line-height: 1.7;
+        color: var(--sm-muted);
 
+        > :last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    /* Tablet and mobile: a top bar with a drop down */
+    @media (max-width: 991.98px) {
+        inset-block-end: auto;
+        inset-inline: 0;
+        inline-size: auto;
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--sm-line);
+
+        .sm-head {
+            justify-content: space-between;
+            block-size: var(--sm-bar-h);
+            padding: 0 1rem;
+        }
+
+        .sm-logo img {
+            block-size: 2.5rem;
+        }
+
+        .sm-toggle {
+            display: inline-grid;
+            place-items: center;
+            inline-size: 2.75rem;
+            block-size: 2.75rem;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: inherit;
+            font-size: 1.375rem;
+
+            &:hover {
+                background: var(--sm-hover);
+            }
+        }
+
+        .sm-body {
+            display: none;
+            max-block-size: calc(100dvh - var(--sm-bar-h));
+            border-block-start: 1px solid var(--sm-line);
+            box-shadow: 0 16px 40px rgb(0 0 0 / 12%);
+        }
+
+        &.is-open .sm-body {
+            display: flex;
+        }
+
+        .sm-links {
+            padding-block: 1rem;
+        }
+    }
+}
+
+/* Page content sits beside the panel */
+main {
+    margin-inline-start: 17.5rem;
+    inline-size: auto;
+
+    @media (max-width: 991.98px) {
+        margin-inline-start: 0;
+        margin-block-start: 4rem;
+    }
 }

@@ -1,47 +1,67 @@
+/* Local tokens */
 .GisooVideo {
-    position: relative;
-    min-height: 60vh;
-    &:before{
-        position: absolute;
-        content: ' ';
-        background: #ffffff33;
-        backdrop-filter: blur(12px);
-        width: 45%;
-        right: -25%;
-        top: 0;
-        z-index: 70;
-        bottom: .5rem;
-        transform: skewX(var(--gisso-deg-1));
-    }
-    &:after{
-        position: absolute;
-        content: ' ';
-        background: #ffffff33;
-        backdrop-filter: blur(12px);
-        width: 45%;
-        left: -25%;
-        top: 0;
-        z-index: 70;
-        bottom: .5rem;
-        transform: skewX(var(--gisso-deg-2));
-    }
-    // scss
-    video{
+    --gsv-skew-start: var(--gisso-deg-2, 35deg);
+    --gsv-skew-end: var(--gisso-deg-1, 35deg);
+    --gsv-glass: rgb(255 255 255 / 18%);
+    --gsv-edge: rgb(255 255 255 / 35%);
+
+    .gsv-frame {
         position: relative;
-        width: 100%;
-        z-index: 60;
-        min-height: 60vh;
+        isolation: isolate;
+        aspect-ratio: 21 / 9;
+        max-block-size: 85vh;
+        min-block-size: 18rem;
+        overflow: hidden;
+        background: var(--xshop-secondary);
+    }
+
+    .gsv-video {
+        position: absolute;
+        inset: 0;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
         object-fit: cover;
     }
 
-    /*-500px width*/
-    @media (max-width: 500px) {
-        &:before{
-            right: -45%;
-        }
-        &:after{
-            left: -45%;
-        }
+    /* Frosted panels sliding in from both sides */
+    .gsv-glass {
+        position: absolute;
+        inset-block: 0;
+        z-index: 1;
+        inline-size: 42%;
+        border: 1px solid var(--gsv-edge);
+        background: var(--gsv-glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        pointer-events: none;
     }
 
+    .gsv-glass-start {
+        inset-inline-start: -26%;
+        transform: skewX(var(--gsv-skew-start));
+    }
+
+    .gsv-glass-end {
+        inset-inline-end: -26%;
+        transform: skewX(var(--gsv-skew-end));
+    }
+
+    @media (max-width: 767.98px) {
+        .gsv-frame {
+            aspect-ratio: 4 / 3;
+        }
+
+        .gsv-glass {
+            inline-size: 40%;
+        }
+
+        .gsv-glass-start {
+            inset-inline-start: -32%;
+        }
+
+        .gsv-glass-end {
+            inset-inline-end: -32%;
+        }
+    }
 }

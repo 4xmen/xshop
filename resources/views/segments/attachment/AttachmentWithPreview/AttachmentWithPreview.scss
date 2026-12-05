@@ -1,12 +1,516 @@
+/* Local tokens */
 .AttachmentWithPreview {
-    padding: 2rem 0;
-    h1{
-        font-weight: 300;
-        font-size: 30px;
+    --awp-accent: var(--xshop-primary);
+    --awp-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --awp-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
+    --awp-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
+    --awp-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --awp-stage: #0e0f12;
+    --awp-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+
+    /* Breadcrumb */
+    .awp-crumbs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .25rem .5rem;
+        margin: 0 0 1rem;
+        padding: 0;
+        color: var(--awp-muted);
+        font-size: .8125rem;
+        list-style: none;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            min-inline-size: 0;
+        }
+
+        li + li::before {
+            color: var(--awp-line);
+            content: '/';
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 120ms var(--awp-ease);
+
+            &:hover {
+                color: var(--awp-accent);
+            }
+        }
+
+        span {
+            max-inline-size: 28ch;
+            overflow: hidden;
+            color: var(--xshop-text, #111);
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     }
 
-    p{
-        line-height: 2em;
-        text-align: justify;
+    /* Title */
+    .awp-head {
+        max-inline-size: 60rem;
+        margin-block-end: 1.5rem;
+    }
+
+    .awp-title {
+        margin: 0;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -.01em;
+    }
+
+    .awp-lead {
+        margin: .5rem 0 0;
+        color: var(--awp-muted);
+        font-size: 1.0625rem;
+        line-height: 1.7;
+    }
+
+    /* Layout */
+    .awp-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+
+        @media (min-width: 992px) {
+            grid-template-columns: minmax(0, 1fr) 18rem;
+            gap: 2rem;
+        }
+    }
+
+    .awp-main {
+        display: grid;
+        gap: 1.5rem;
+        min-inline-size: 0;
+    }
+
+    @media (max-width: 991.98px) {
+        .awp-card {
+            order: -1;
+        }
+    }
+
+    /* File card */
+    .awp-card {
+        --k: var(--awp-muted);
+
+        display: grid;
+        gap: 1rem;
+        padding: 1.25rem;
+        border: 1px solid var(--awp-line);
+        border-radius: 1rem;
+        background: var(--awp-surface);
+
+        @media (min-width: 992px) {
+            position: sticky;
+            inset-block-start: 6rem;
+        }
+
+        &[data-kind=pdf] { --k: #d92d20; }
+        &[data-kind=doc] { --k: #1570ef; }
+        &[data-kind=sheet] { --k: #079455; }
+        &[data-kind=zip] { --k: #dc6803; }
+        &[data-kind=audio] { --k: #7a5af8; }
+        &[data-kind=video] { --k: #dd2590; }
+        &[data-kind=image] { --k: #0e9384; }
+    }
+
+    .awp-file {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+    }
+
+    .awp-icon {
+        display: grid;
+        place-items: center;
+        inline-size: 3.5rem;
+        block-size: 3.5rem;
+        border-radius: .75rem;
+        background: color-mix(in srgb, var(--k) 12%, transparent);
+        color: var(--k);
+        font-size: 1.75rem;
+    }
+
+    .awp-spec {
+        display: grid;
+        gap: .125rem;
+    }
+
+    .awp-size {
+        color: var(--awp-muted);
+        font-size: .875rem;
+    }
+
+    .awp-ext {
+        color: var(--k);
+        font-size: 1.25rem;
+        line-height: 1.2;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .awp-premium {
+        margin-inline-start: auto;
+        color: #079455;
+        font-size: 1.5rem;
+    }
+
+    .awp-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        min-block-size: 3rem;
+        padding-inline: 1.25rem;
+        border-radius: .75rem;
+        background: var(--awp-accent);
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        transition: filter 120ms var(--awp-ease), transform 120ms var(--awp-ease);
+
+        i {
+            font-size: 1.25rem;
+        }
+
+        &:hover {
+            color: #fff;
+            filter: brightness(1.08);
+        }
+
+        &:active {
+            transform: translateY(1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--awp-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    /* Audio preview */
+    .awp-audio .mp3-player {
+        padding: 1rem 1.25rem 1.25rem;
+        border: 1px solid var(--awp-line);
+        border-radius: 1rem;
+        background: var(--awp-surface);
+    }
+
+    .awp-audio .mp3-player .seek-container {
+        block-size: auto;
+        padding: .5rem 0 1rem;
+    }
+
+    .awp-audio .mp3-player .seekbar {
+        block-size: 6px;
+        margin: 0;
+        border-radius: 999px;
+        background: var(--awp-tint);
+        transition: block-size 120ms var(--awp-ease);
+    }
+
+    .awp-audio .mp3-player .seek-container:hover .seekbar {
+        block-size: 10px;
+    }
+
+    .awp-audio .mp3-player .progress-seek {
+        block-size: 100%;
+        border-radius: inherit;
+        background: var(--awp-accent);
+    }
+
+    .awp-audio .mp3-player .player-buttons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        direction: ltr;
+
+        > div {
+            min-inline-size: 3rem;
+            color: var(--awp-muted);
+            font-size: .8125rem;
+            font-variant-numeric: tabular-nums;
+
+            &:first-child {
+                margin-right: auto;
+            }
+
+            &:last-child {
+                margin-left: auto;
+                text-align: right;
+            }
+        }
+    }
+
+    .awp-audio .mp3-player .p-btn,
+    .awp-audio .mp3-player .play-pause {
+        display: grid;
+        place-items: center;
+        flex: none;
+        padding: 0;
+        border: 0;
+        transition: background-color 120ms var(--awp-ease), transform 120ms var(--awp-ease);
+
+        &:focus-visible {
+            outline: 2px solid var(--awp-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    .awp-audio .mp3-player .p-btn {
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        border-radius: .75rem;
+        background: transparent;
+        color: inherit;
+        font-size: 1.25rem;
+
+        &:hover {
+            background: var(--awp-tint);
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .awp-audio .mp3-player .sp {
+            display: none;
+        }
+    }
+
+    .awp-audio .mp3-player .play-pause {
+        inline-size: 3.5rem;
+        block-size: 3.5rem;
+        margin-inline: .5rem;
+        border-radius: 50%;
+        background: var(--awp-accent);
+        color: #fff;
+        font-size: 1.75rem;
+
+        i.ri-play-line {
+            inline-size: auto;
+        }
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+
+    /* Video preview */
+    .awp-video {
+        overflow: hidden;
+        border-radius: 1rem;
+        background: var(--awp-stage);
+    }
+
+    .awp-video .mp4-player {
+        padding: 0;
+        border-radius: 0;
+        background: var(--awp-stage);
+        color: #fff;
+    }
+
+    .awp-video .mp4-player:has(> .start) {
+        padding-block-start: 56.25%;
+    }
+
+    .awp-video .mp4-player .poster {
+        display: none;
+    }
+
+    .awp-video .mp4-player .video {
+        display: block;
+        inline-size: 100%;
+        max-block-size: 75vh;
+        border-radius: 0;
+        background: #000;
+        object-fit: contain;
+    }
+
+    .awp-video .mp4-player .start {
+        display: grid;
+        place-items: center;
+        inset: 0 0 auto;
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 16 / 9;
+        border-radius: 0;
+        background: radial-gradient(circle at center, color-mix(in srgb, #fff 8%, transparent), transparent 60%);
+        font-size: 0;
+        cursor: pointer;
+        transform: none;
+
+        i {
+            display: grid;
+            place-items: center;
+            inline-size: 4.5rem;
+            block-size: 4.5rem;
+            border-radius: 50%;
+            background: color-mix(in srgb, #fff 92%, transparent);
+            color: #111;
+            font-size: 2.25rem;
+            transition: transform 200ms var(--awp-ease), background-color 200ms var(--awp-ease), color 200ms var(--awp-ease);
+        }
+
+        i::before {
+            content: '\f00a';
+        }
+
+        &:hover i {
+            background: var(--awp-accent);
+            color: #fff;
+            transform: scale(1.06);
+        }
+    }
+
+    .awp-video .mp4-player .seek-container {
+        padding: 1rem 1.25rem 0;
+    }
+
+    .awp-video .mp4-player .seekbar {
+        block-size: 4px;
+        border-radius: 999px;
+        background: color-mix(in srgb, #fff 18%, transparent);
+        transition: block-size 120ms var(--awp-ease);
+
+        &:hover {
+            block-size: 8px;
+        }
+    }
+
+    .awp-video .mp4-player .progress-seek {
+        border-radius: inherit;
+        background: var(--awp-accent);
+    }
+
+    .awp-video .mp4-player .player-buttons {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        padding: .75rem 1.25rem 1rem;
+
+        > div {
+            min-inline-size: 3rem;
+            color: color-mix(in srgb, #fff 70%, transparent);
+            font-size: .8125rem;
+            font-variant-numeric: tabular-nums;
+
+            &:first-child {
+                margin-right: auto;
+            }
+
+            &:last-child {
+                margin-left: auto;
+                text-align: right;
+            }
+        }
+    }
+
+    .awp-video .mp4-player .p-btn,
+    .awp-video .mp4-player .play-pause {
+        display: grid;
+        place-items: center;
+        flex: none;
+        padding: 0;
+        border: 0;
+        color: #fff;
+        transition: background-color 120ms var(--awp-ease), transform 120ms var(--awp-ease);
+
+        &:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+    }
+
+    .awp-video .mp4-player .p-btn {
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        border-radius: .75rem;
+        background: transparent;
+        font-size: 1.25rem;
+
+        &:hover {
+            background: color-mix(in srgb, #fff 12%, transparent);
+        }
+    }
+
+    .awp-video .mp4-player .play-pause {
+        inline-size: 3.5rem;
+        block-size: 3.5rem;
+        margin-inline: .5rem;
+        border-radius: 50%;
+        background: var(--awp-accent);
+        font-size: 1.75rem;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+
+    /* Body */
+    .awp-body {
+        max-inline-size: 72ch;
+        line-height: 1.85;
+
+        > :first-child {
+            margin-block-start: 0;
+        }
+
+        > :last-child {
+            margin-block-end: 0;
+        }
+
+        h2,
+        h3,
+        h4 {
+            margin-block: 1.75rem .75rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        p,
+        ul,
+        ol {
+            margin-block: 0 1rem;
+        }
+
+        ul,
+        ol {
+            padding-inline-start: 1.25rem;
+        }
+
+        li::marker {
+            color: var(--awp-accent);
+        }
+
+        a {
+            color: var(--awp-accent);
+            text-underline-offset: .2em;
+        }
+
+        img {
+            max-inline-size: 100%;
+            block-size: auto;
+            border-radius: .75rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::after {
+            transition: none !important;
+        }
     }
 }

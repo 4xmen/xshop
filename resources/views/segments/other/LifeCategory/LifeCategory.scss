@@ -1,49 +1,168 @@
+/* Local tokens */
 .LifeCategory {
-    // scss
-    .life-grid-item{
-        background: var(--xshop-diff);
-        height: 200px;
-        position: relative;
-        border-radius: var(--xshop-border-radius);
-        overflow: hidden;
-        margin-bottom: 1.5rem;
-        img{
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            transition: 300ms;
-            opacity: .7;
+    --lfc-accent: var(--xshop-primary);
+    --lfc-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --lfc-ease: cubic-bezier(.2, 0, 0, 1);
 
-        }
-        .life-content{
-            position: relative;
-            z-index: 1;
-            height: 100%;
-            color: var(--xshop-diff2);
-            h2{
-                padding: .5rem 1rem;
-                opacity: .85;
-                background: linear-gradient(45deg, var(--xshop-primary) 0%, var(--xshop-secondary) 100%);
-                background-clip: text;
-                color: transparent;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+
+    /* Category cards */
+    .lfc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: 1.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .lfc-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        block-size: 100%;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: var(--lfc-surface);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+        transition: box-shadow 200ms var(--lfc-ease), translate 200ms var(--lfc-ease);
+
+        &:hover {
+            box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+            translate: 0 -.25rem;
+
+            img {
+                transform: scale(1.05);
+            }
+
+            .lfc-go {
+                background: var(--lfc-accent);
+                color: #fff;
             }
         }
 
-        &:hover{
-            img{
-                transform: scale(1.5) rotateZ(7deg)  translate(-5%,-5%);
+        &:focus-within {
+            outline: 2px solid var(--lfc-accent);
+            outline-offset: 3px;
+        }
+    }
+
+    .lfc-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+
+        img {
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            transition: transform 320ms var(--lfc-ease);
+        }
+    }
+
+    /* Product count chip on the photo */
+    .lfc-count {
+        position: absolute;
+        inset-block-start: .75rem;
+        inset-inline-start: .75rem;
+        padding: .25rem .625rem;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 88%);
+        color: #111;
+        font-size: .75rem;
+        font-weight: 600;
+        backdrop-filter: blur(6px);
+    }
+
+    .lfc-body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .lfc-name {
+        margin: 0;
+        min-inline-size: 0;
+        overflow: hidden;
+        font-size: 1.125rem;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+            }
+
+            &:focus-visible {
+                outline: none;
             }
         }
     }
 
-    .more{
-        position: absolute;
-        inset-inline-end: 1rem;
-        bottom: 1rem;
+    .lfc-go {
+        display: grid;
+        flex: none;
+        place-items: center;
+        inline-size: 2.25rem;
+        block-size: 2.25rem;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--lfc-accent) 12%, transparent);
+        color: var(--lfc-accent);
+        transition: background-color 200ms var(--lfc-ease), color 200ms var(--lfc-ease);
+
+        i:dir(rtl) {
+            transform: scaleX(-1);
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .lfc-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .75rem;
+        }
+
+        .lfc-body {
+            padding: .75rem;
+        }
+
+        .lfc-name {
+            font-size: 1rem;
+        }
+
+        .lfc-go {
+            inline-size: 2rem;
+            block-size: 2rem;
+        }
+
+        .lfc-count {
+            inset-block-start: .5rem;
+            inset-inline-start: .5rem;
+            font-size: .6875rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .lfc-card,
+        .lfc-media img,
+        .lfc-go {
+            transition: none;
+        }
+
+        .lfc-card:hover {
+            translate: none;
+
+            img {
+                transform: none;
+            }
+        }
     }
 }

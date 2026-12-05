@@ -1,7 +1,175 @@
-
+/* Local tokens */
 .GallaryGrid {
-    // scss
-    img{
-        border-radius: var(--xshop-border-radius);
+    --gg-accent: var(--xshop-primary);
+    --gg-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
+    --gg-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
+    --gg-tint: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+    --gg-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+
+    /* Title */
+    .gg-title {
+        margin: 0 0 1rem;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+        font-weight: 700;
+        letter-spacing: -.01em;
+    }
+
+    /* Intro */
+    .gg-intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+        margin-block-end: 1.5rem;
+        padding-block-end: 1.25rem;
+        border-block-end: 1px solid var(--gg-line);
+    }
+
+    .gg-text {
+        flex: 1 1 28rem;
+        max-inline-size: 68ch;
+        color: var(--gg-muted);
+        line-height: 1.8;
+
+        > :last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    .gg-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: .375rem;
+            min-block-size: 2rem;
+            padding-inline: .75rem;
+            border-radius: 999px;
+            background: var(--gg-tint);
+            font-size: .8125rem;
+            font-weight: 600;
+        }
+    }
+
+    /* Image grid */
+    .gg-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: dense;
+        gap: .5rem;
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: .75rem;
+        }
+
+        @media (min-width: 992px) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+    }
+
+    .gg-item {
+        position: relative;
+        display: block;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: .75rem;
+        background: var(--gg-tint);
+        color: #fff;
+
+        &:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+
+            @media (min-width: 768px) {
+                aspect-ratio: auto;
+
+                img {
+                    position: absolute;
+                    inset: 0;
+                }
+            }
+        }
+
+        img {
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            transition: transform 320ms var(--gg-ease);
+        }
+
+        &:hover img {
+            transform: scale(1.05);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--gg-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    .gg-cap {
+        position: absolute;
+        inset: auto 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        padding: 2rem .875rem .75rem;
+        background: linear-gradient(to top, color-mix(in srgb, #000 65%, transparent), transparent);
+        font-size: .875rem;
+        font-weight: 600;
+        opacity: 0;
+        transform: translateY(.5rem);
+        transition: opacity 200ms var(--gg-ease), transform 200ms var(--gg-ease);
+
+        span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        i {
+            display: grid;
+            flex: none;
+            place-items: center;
+            inline-size: 2rem;
+            block-size: 2rem;
+            margin-inline-start: auto;
+            border-radius: 50%;
+            background: color-mix(in srgb, #fff 20%, transparent);
+            font-size: 1rem;
+            backdrop-filter: blur(6px);
+        }
+    }
+
+    .gg-item:hover .gg-cap,
+    .gg-item:focus-visible .gg-cap {
+        opacity: 1;
+        transform: none;
+    }
+
+    @media (hover: none) {
+        .gg-cap {
+            display: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::after {
+            transition: none !important;
+        }
     }
 }

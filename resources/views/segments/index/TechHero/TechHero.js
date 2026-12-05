@@ -1,61 +1,55 @@
-import {tns} from "tiny-slider/src/tiny-slider";
-
-var HeroSliderX;
-
-document.addEventListener('DOMContentLoaded', () => {
-    try {
-        if (document.querySelectorAll('.SliderHero').length != 0) {
-
-            document.querySelectorAll('.SliderHero')?.forEach(function (el) {
-                if (el.classList.contains('.tns-slider')) {
-                    console.log('ignore');
-                    return 'ignore';
-                }
-                HeroSliderX = tns({
-                    container: el,
-                    items: 1,
-                    autoplay: true,
-                    autoplayButton: false,
-                    // nextButton: false,
-                    controls: false,
-                    autoplayHoverPause: false,
-                    mouseDrag: true,
-                    slideBy: 1,
-                    autoplayTimeout: 5000,
-                    // speed:10000,
-                });
-
-                el.addEventListener('mouseenter', () => {
-                    HeroSliderX.pause();
-                });
-
-                el.addEventListener('mouseleave', () => {
-                    HeroSliderX.play();
-                });
-                const previews = document.querySelectorAll('.prevw-item');
-
-                function setActivePreview(index) {
-                    previews.forEach((item, i) => {
-                        item.classList.toggle('active', i === index);
-                    });
-                }
-
-                setActivePreview(HeroSliderX.getInfo().displayIndex - 1);
-
-                HeroSliderX.events.on('indexChanged', (info) => {
-                    setActivePreview(info.displayIndex - 1);
-                });
-
-            });
-
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.TechHero').forEach(function (root) {
+        const rail = root.querySelector('.thr-rail');
+        const thumbs = root.querySelectorAll('.thr-thumb');
+        if (!rail || thumbs.length < 2) {
+            return;
         }
+        const count = thumbs.length;
+        const rtl = getComputedStyle(rail).direction === 'rtl';
+        let current = 0;
 
-    } catch {
-    }
+        const go = function (index) {
+            current = (index + count) % count;
+            rail.scrollTo({left: rail.clientWidth * current * (rtl ? -1 : 1)});
+        };
 
+        /* Highlight the thumbnail of the slide in view */
+        const sync = function () {
+            current = Math.round(Math.abs(rail.scrollLeft) / rail.clientWidth);
+            thumbs.forEach(function (thumb, i) {
+                thumb.toggleAttribute('aria-current', i === current);
+            });
+        };
+        rail.addEventListener('scroll', sync, {passive: true});
 
+        thumbs.forEach(function (thumb) {
+            thumb.addEventListener('click', function () {
+                go(parseInt(thumb.dataset.index, 10));
+            });
+        });
+
+        /* Autoplay every 5s, paused on hover, focus or hidden tab */
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+        let paused = false;
+        root.addEventListener('mouseenter', function () {
+            paused = true;
+        });
+        root.addEventListener('mouseleave', function () {
+            paused = false;
+        });
+        root.addEventListener('focusin', function () {
+            paused = true;
+        });
+        root.addEventListener('focusout', function () {
+            paused = false;
+        });
+        setInterval(function () {
+            if (!paused && !document.hidden) {
+                go(current + 1);
+            }
+        }, 5000);
+    });
 });
-
-window.nextHeroSlider = function (id){
-    HeroSliderX.goTo(id);
-}

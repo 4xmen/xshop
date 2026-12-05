@@ -1,12 +1,167 @@
+/* Local tokens */
 .SimpleAttachmentList {
-    // scss\
-    padding: 2rem 0;
-    .attach-table {
-        border-radius: var(--xshop-border-radius);
+    --sal-accent: var(--xshop-primary);
+    --sal-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --sal-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
+    --sal-muted: color-mix(in srgb, var(--xshop-text, #111) 62%, transparent);
+    --sal-tint: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
+    --sal-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+
+    /* Title */
+    .sal-head {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        margin-block-end: 1rem;
+    }
+
+    .sal-title {
+        margin: 0;
+        font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+        font-weight: 700;
+    }
+
+    .sal-count {
+        display: grid;
+        place-items: center;
+        min-inline-size: 1.75rem;
+        block-size: 1.75rem;
+        padding-inline: .5rem;
+        border-radius: 999px;
+        background: var(--sal-tint);
+        font-size: .8125rem;
+        font-weight: 700;
+    }
+
+    /* File rows */
+    .sal-list {
+        margin: 0;
+        padding: 0;
         overflow: hidden;
-        span{
-            color: var(--xshop-secondary);
+        border: 1px solid var(--sal-line);
+        border-radius: 1rem;
+        background: var(--sal-surface);
+        list-style: none;
+    }
+
+    .sal-row {
+        --k: var(--sal-muted);
+
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: .875rem 1rem;
+        transition: background-color 120ms var(--sal-ease);
+
+        & + & {
+            border-block-start: 1px solid var(--sal-line);
         }
 
+        &:hover {
+            background: var(--sal-tint);
+        }
+
+        &[data-kind=pdf] { --k: #d92d20; }
+        &[data-kind=doc] { --k: #1570ef; }
+        &[data-kind=sheet] { --k: #079455; }
+        &[data-kind=zip] { --k: #dc6803; }
+        &[data-kind=audio] { --k: #7a5af8; }
+        &[data-kind=video] { --k: #dd2590; }
+        &[data-kind=image] { --k: #0e9384; }
+    }
+
+    .sal-icon {
+        display: grid;
+        flex: none;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        border-radius: .75rem;
+        background: color-mix(in srgb, var(--k) 12%, transparent);
+        color: var(--k);
+        font-size: 1.375rem;
+    }
+
+    .sal-info {
+        display: grid;
+        flex: 1;
+        gap: .125rem;
+        min-inline-size: 0;
+    }
+
+    .sal-name {
+        overflow: hidden;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sal-premium {
+        color: #079455;
+        vertical-align: -.125em;
+    }
+
+    .sal-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: .375rem;
+        color: var(--sal-muted);
+        font-size: .8125rem;
+
+        b {
+            color: var(--k);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+    }
+
+    .sal-dl {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        gap: .375rem;
+        min-inline-size: 2.5rem;
+        block-size: 2.5rem;
+        padding-inline: .875rem;
+        border: 1px solid var(--sal-line);
+        border-radius: .75rem;
+        background: var(--sal-surface);
+        color: inherit;
+        font-size: .875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: border-color 120ms var(--sal-ease), background-color 120ms var(--sal-ease), color 120ms var(--sal-ease);
+
+        i {
+            font-size: 1.125rem;
+        }
+
+        &:hover {
+            border-color: var(--sal-accent);
+            background: var(--sal-accent);
+            color: #fff;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--sal-accent);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 575.98px) {
+            padding-inline: 0;
+
+            span {
+                display: none;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
+        }
     }
 }

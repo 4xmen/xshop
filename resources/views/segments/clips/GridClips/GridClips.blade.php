@@ -1,17 +1,12 @@
-<section class='GridClips live-setting' data-live="{{$data->area_name.'_'.$data->part}}" >
+<section class="GridClips live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
-        <div class="grid-video-container">
-            @foreach(\App\Models\Clip::where('status',1)->orderByDesc('id')->limit(4)->get() as $clip)
-                <div class="grid-clip-item">
-                    <i class="ri-file-video-line"></i>
-                    <a href="{{$clip->webUrl()}}">
-                        <img src="{{$clip->imgUrl()}}" loading="lazy" alt="{{$clip->title}}">
-                        <h3>
-                            {{$clip->title}}
-                        </h3>
-                    </a>
-                    {{--                <img src="{{$clip->imgUrl()}}" alt="">--}}
-                </div>
+        <div class="gcl-grid">
+            @foreach(\App\Models\Clip::where('status', 1)->orderByDesc('id')->limit(4)->get() as $clip)
+                <a href="{{$clip->webUrl()}}" class="gcl-item">
+                    <img src="{{$clip->imgUrl()}}" alt="" loading="lazy">
+                    <span class="gcl-badge" aria-hidden="true"><i class="ri-play-fill"></i></span>
+                    <h3 class="gcl-name">{{$clip->title}}</h3>
+                </a>
             @endforeach
         </div>
     </div>

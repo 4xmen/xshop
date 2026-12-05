@@ -1,118 +1,79 @@
-
-
 import GLightbox from 'glightbox';
-import {tns} from "tiny-slider/src/tiny-slider";
 
-var karenImgSlider, karenRelativeSlider;
-document.addEventListener('DOMContentLoaded',function () {
-
-        GLightbox({
-            selector: '.glightbox',
-            loop: false,
-            zoomable: true,
-        });
-
-    if (document.querySelector('#karen-img-slider') != null){
-    try {
-
-        const el = document.querySelector('#rel-products');
-        karenImgSlider = tns({
-            container: '#karen-img-slider',
-            items: 3,
-            autoplay: true,
-            autoplayButton: false,
-            // nextButton: false,
-            controls: false,
-            autoplayHoverPause: false,
-            mouseDrag: true,
-            gutter: 5,
-            slideBy: 1,
-            autoplayTimeout: 5000,
-            // speed:10000,
-        });
-        karenRelativeSlider = tns({
-            container: '#rel-products',
-            items: 3,
-            autoplay: true,
-            autoplayButton: false,
-            // nextButton: false,
-            controls: false,
-            autoplayHoverPause: false,
-            mouseDrag: true,
-            gutter: 5,
-            slideBy: 1,
-            autoplayTimeout: 5000,
-            responsive:{
-                560:{
-                    items: 1,
-                },
-                768:{
-                    items: 2,
-                },
-                1000:{
-                    items: 4,
-                },
-                1400:{
-                    items: 5,
-                },
-
-            }
-            // speed:10000,
-        });
-        el.addEventListener('mouseenter', () => {
-            karenRelativeSlider.pause();
-        });
-
-        el.addEventListener('mouseleave', () => {
-            karenRelativeSlider.play();
-        });
-    } catch {
+document.addEventListener('DOMContentLoaded', function () {
+    const root = document.querySelector('#ProductKaren');
+    if (!root) {
+        return;
     }
 
-
-
-    document.querySelectorAll('#karen-img-slider a')?.forEach(function (el) {
-        el.addEventListener('click',function (e) {
-            e.preventDefault();
-            document.querySelector('#karen-main-img').setAttribute('href',el.getAttribute('href'));
-            document.querySelector('#karen-main-img img').setAttribute('src',el.querySelector('img').getAttribute('src'));
-        })
+    // Lightbox
+    const lightbox = GLightbox({
+        selector: '#ProductKaren .kr-lb',
+        loop: true,
+        zoomable: true,
+    });
+    const main = root.querySelector('#karen-main-img');
+    const sources = [...root.querySelectorAll('.kr-lb')];
+    main?.addEventListener('click', function (e) {
+        e.preventDefault();
+        const index = sources.findIndex(a => a.getAttribute('href') === main.getAttribute('href'));
+        lightbox.openAt(Math.max(index, 0));
     });
 
+    // Thumbnails
+    const thumbs = root.querySelectorAll('.kr-thumb');
+    thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+            main.setAttribute('href', thumb.dataset.href);
+            main.querySelector('img').setAttribute('src', thumb.dataset.href);
+            thumbs.forEach(t => t.classList.toggle('is-active', t === thumb));
+        });
+    });
 
-    // tabs
-    const tabs = document.querySelectorAll('.navtab');
-    const contents = document.querySelectorAll('.tab-content');
-    const underline = document.querySelector('.underline');
+    // Tabs
+    const tabs = [...root.querySelectorAll('.kr-tab')];
+    const ink = root.querySelector('.kr-ink');
 
-    function updateUnderline() {
-        try {
-            const activeTab = document.querySelector('.navtab.active');
-            underline.style.width = `${activeTab.offsetWidth}px`;
-            underline.style.left = `${activeTab.offsetLeft}px`;
-        } catch {
+    function moveInk() {
+        const active = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+        if (!active || !ink) {
+            return;
         }
-
+        ink.style.width = active.offsetWidth + 'px';
+        ink.style.transform = `translateX(${active.offsetLeft}px)`;
     }
 
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            tabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            const target = tab.getAttribute('data-target');
-            contents.forEach(content => {
-                if (content.id === target) {
-                    content.classList.add('active');
-                } else {
-                    content.classList.remove('active');
-                }
-            });
-            updateUnderline();
+    function select(tab) {
+        tabs.forEach(function (t) {
+            const on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            root.querySelector('#' + t.getAttribute('aria-controls')).hidden = !on;
+        });
+        moveInk();
+    }
+
+    tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', function (e) {
+            const rtl = getComputedStyle(tab).direction === 'rtl';
+            const step = {ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1}[e.key];
+            if (step) {
+                const next = tabs[(i + step + tabs.length) % tabs.length];
+                select(next);
+                next.focus();
+            }
         });
     });
+    window.addEventListener('resize', moveInk);
+    moveInk();
 
-    window.addEventListener('resize', updateUnderline);
-    updateUnderline();
-    }
-
+    // Related rail
+    const rail = root.querySelector('.kr-rail');
+    root.querySelectorAll('.kr-nav button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const rtl = getComputedStyle(rail).direction === 'rtl' ? -1 : 1;
+            rail.scrollBy({left: rail.clientWidth * .8 * btn.dataset.dir * rtl});
+        });
+    });
 });

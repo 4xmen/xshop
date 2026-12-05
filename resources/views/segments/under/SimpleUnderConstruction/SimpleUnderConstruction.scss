@@ -1,37 +1,143 @@
+/* Local tokens */
 .SimpleUnderConstruction {
-    height: 100vh;
-    width: 100%;
-    background: rgb(254,255,0);
-    background: radial-gradient(circle, rgba(254,255,0,1) 0%, rgba(251,111,25,1) 100%);
+    --uc-accent: var(--xshop-primary);
+    --uc-text: var(--xshop-text, #111);
+    --uc-surface: #fff;
+    --uc-line: color-mix(in srgb, var(--uc-text) 10%, transparent);
+    --uc-muted: color-mix(in srgb, var(--uc-text) 62%, transparent);
+    --uc-tint: color-mix(in srgb, var(--uc-accent) 10%, transparent);
+    --uc-ease: cubic-bezier(.2, 0, 0, 1);
+
+    display: grid;
+    place-items: center;
+    min-block-size: 100svh;
+    padding: clamp(1.5rem, 5vw, 3rem) 1rem;
+    background:
+        radial-gradient(60rem 30rem at 50% -10%, color-mix(in srgb, var(--uc-accent) 16%, transparent), transparent 70%),
+        radial-gradient(40rem 24rem at 100% 110%, color-mix(in srgb, var(--uc-accent) 10%, transparent), transparent 70%),
+        color-mix(in srgb, var(--uc-text) 3%, #fff);
+    color: var(--uc-text);
     text-align: center;
-    color: #000;
 
-    h1,h2{
-        font-weight: 200;
-    }
-
-    .container{
-        padding-top: 10vh;
-    }
-
-    img{
-        height: 50vh;
-    }
-
-    .social-list{
-        list-style: none;
+    /* Card */
+    .uc-card {
+        position: relative;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        max-width: 500px;
-        margin: 1rem auto;
-        a{
+        gap: 1rem;
+        inline-size: min(100%, 40rem);
+        padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
+        border: 1px solid var(--uc-line);
+        border-radius: 1rem;
+        background: var(--uc-surface);
+        box-shadow: 0 24px 60px -32px rgba(10, 12, 16, .35);
+        overflow: hidden;
 
-            color: black;
+        &::before {
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline: 0;
+            block-size: .5rem;
+            background: repeating-linear-gradient(-45deg, var(--uc-accent) 0 .75rem, var(--uc-text) .75rem 1.5rem);
+            content: "";
+            opacity: .9;
+        }
+    }
 
-            i{
-                font-size: 35px;
+    /* Head */
+    .uc-title {
+        margin: 0;
+        font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -.02em;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    .uc-lead {
+        margin: 0;
+        max-inline-size: 32rem;
+        color: var(--uc-muted);
+        font-size: clamp(1rem, .95rem + .3vw, 1.125rem);
+        line-height: 1.7;
+        text-wrap: balance;
+    }
+
+    /* Illustration */
+    .uc-art {
+        block-size: clamp(9rem, 26vh, 14rem);
+        aspect-ratio: 1;
+        margin-block: .5rem;
+
+        img {
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: contain;
+        }
+    }
+
+    /* Message */
+    .uc-text {
+        max-inline-size: 34rem;
+        color: var(--uc-muted);
+        font-size: .9375rem;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+
+        > :last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    /* Contact */
+    .uc-social {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .5rem;
+        margin: .5rem 0 0;
+        padding: 1.25rem 0 0;
+        border-block-start: 1px solid var(--uc-line);
+        inline-size: 100%;
+        list-style: none;
+
+        a {
+            display: grid;
+            place-items: center;
+            inline-size: 3rem;
+            block-size: 3rem;
+            border: 1px solid var(--uc-line);
+            border-radius: 50%;
+            color: var(--uc-text);
+            font-size: 1.25rem;
+            text-decoration: none;
+            transition: background-color 160ms var(--uc-ease), border-color 160ms var(--uc-ease), color 160ms var(--uc-ease), transform 160ms var(--uc-ease);
+
+            &:hover {
+                border-color: var(--uc-accent);
+                background: var(--uc-tint);
+                color: var(--uc-accent);
+                transform: translateY(-2px);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--uc-accent);
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .uc-social {
+            gap: .375rem;
+
+            a {
+                inline-size: 2.75rem;
+                block-size: 2.75rem;
             }
         }
     }
 }
+

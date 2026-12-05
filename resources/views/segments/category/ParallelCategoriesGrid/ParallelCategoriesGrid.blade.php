@@ -1,26 +1,21 @@
-<section class='ParallelCategoriesGrid live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php($parallels = $category->parallelCategories())
+<section class="ParallelCategoriesGrid live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
-        @if(count($category->parallelCategories()) > 0)
-            <div>
-                <h3>
-                    {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-                </h3>
-                <div class="row">
-                    @foreach($category->parallelCategories() as $subCat)
-                        <div class="col-md">
-                            <div class="parallel-category">
-                                <a href="{{$subCat->webUrl()}}">
-                                    <img src="{{$subCat->imgUrl()}}" alt="{{$subCat->name}}" class="img-fluid"
-                                         loading="lazy">
-                                </a>
-                                <h4>
-                                    {{$subCat->name}}
-                                </h4>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
+        @if(count($parallels) > 0)
+            <h2 class="pcg-title">{{getSetting($data->area_name.'_'.$data->part.'_title')}}</h2>
+            <ul class="pcg-list">
+                @foreach($parallels as $subCat)
+                    <li>
+                        <a class="pcg-item" href="{{$subCat->webUrl()}}">
+                            <span class="pcg-thumb">
+                                <img src="{{$subCat->imgUrl()}}" alt="" loading="lazy">
+                            </span>
+                            <span class="pcg-name">{{$subCat->name}}</span>
+                            <i class="ri-arrow-right-s-line pcg-go" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
         @endif
     </div>
 </section>

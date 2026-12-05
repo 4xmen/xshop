@@ -1,48 +1,101 @@
+/* Local tokens */
 .SubGroupsGrid {
-    .row{
-        [class^="col-md"]{
-            padding: 2px;
+    --sgg-accent: var(--xshop-primary);
+    --sgg-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+
+    .sgg-title {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);
+        font-weight: 700;
+    }
+
+    /* Cover tiles with the name on a scrim */
+    .sgg-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .sgg-card {
+        position: relative;
+        display: grid;
+        align-items: end;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--xshop-text, #111) 8%, transparent);
+        color: #fff;
+        text-decoration: none;
+        isolation: isolate;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+        transition: box-shadow 200ms var(--sgg-ease);
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(0deg, rgb(0 0 0 / 70%), transparent 60%);
+        }
+
+        img {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            transition: transform 320ms var(--sgg-ease);
+        }
+
+        &:hover {
+            box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+
+            img {
+                transform: scale(1.05);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--sgg-accent);
+            outline-offset: 3px;
         }
     }
-    .sub-group{
-        height: 300px;
-        width: 100%;
-        position: relative;
+
+    .sgg-name {
         overflow: hidden;
-        border-radius: var(--xshop-border-radius);
-        img{
-            position: absolute;
-            height: 300px;
-            width: 100%;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            object-fit: cover;
-            transition: 400ms;
-        }
-        h4{
-            z-index: 3;
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            text-align: center;
-            background: #ffffff33;
-            backdrop-filter: blur(4px);
-            margin: 0;
-            padding: 1rem;
-            transition: 400ms;
+        padding: 1rem 1.125rem;
+        font-size: 1.125rem;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 575.98px) {
+        .sgg-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .625rem;
         }
 
-        &:hover{
-            h4{
-                background: #ffffff88;
-            }
+        .sgg-name {
+            padding: .75rem;
+            font-size: .9375rem;
+        }
+    }
 
-            img{
-                transform: scale(1.3) rotateZ(15deg);
-            }
+    @media (prefers-reduced-motion: reduce) {
+        .sgg-card,
+        .sgg-card img {
+            transition: none;
+        }
+
+        .sgg-card:hover img {
+            transform: none;
         }
     }
 }

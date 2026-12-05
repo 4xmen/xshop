@@ -1,62 +1,65 @@
-<section class="PedramProducts live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
+@php
+    $key = $data->area_name.'_'.$data->part;
+    $cats = getCategorySubCatsBySetting($key.'_category');
+    if (count($cats) == 0) {
+        $cats = \App\Models\Category::where('id', getSetting($key.'_category'))->get();
+    }
+    $decor = [];
+    foreach (['1', '2'] as $n) {
+        $file = 'upload/images/'.$data->area_name.'.'.$data->part.$n.'.png';
+        if (file_exists(public_path($file))) {
+            $decor[$n] = asset($file);
+        }
+    }
+@endphp
+<section class="PedramProducts live-setting" data-live="{{$key}}">
+    <div class="{{gfx()['container']}}">
+        <div class="pp-panel">
 
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
-        <path fill="{{getSetting($data->area_name.'_'.$data->part.'_color_bg')}}"
-              d="M194,99c186.7,0.7,305-78.3,306-97.2c1,18.9,119.3,97.9,306,97.2c114.3-0.3,194,0.3,194,0.3s0-91.7,0-100c0,0,0,0,0-0 L0,0v99.3C0,99.3,79.7,98.7,194,99z"></path>
-    </svg>
-    <img src="{{asset('upload/images/'.$data->area_name.'.'.$data->part.'2.png')}}" alt="[right]" class="right-img">
-    <img src="{{asset('upload/images/'.$data->area_name.'.'.$data->part.'1.png')}}" alt="[left]" class="left-img">
-    <div class="content">
-        <div class="{{gfx()['container']}}">
-            <h1>
-                {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-            </h1>
-            <div class="content2">
+            {{-- Decorative images --}}
+            @isset($decor['1'])
+                <img src="{{$decor['1']}}" alt="" class="pp-decor pp-decor-start" aria-hidden="true">
+            @endisset
+            @isset($decor['2'])
+                <img src="{{$decor['2']}}" alt="" class="pp-decor pp-decor-end" aria-hidden="true">
+            @endisset
 
-                <ul class="pedi-tab-control">
-                    @foreach(getCategorySubCatsBySetting($data->area_name.'_'.$data->part.'_category') as $k => $cat)
-                        <li data-id=".cat{{$cat->id}}" @if($k == 0 ) class="active" @endif>
-                            {{$cat->name}}
-                        </li>
-                    @endforeach
-                </ul>
-
-                @foreach(getCategorySubCatsBySetting($data->area_name.'_'.$data->part.'_category') as $k => $cat)
-                    <div class="cat{{$cat->id}} pedi-tab mp-4 @if($k == 0 ) active @endif">
-                        <div class="row">
-
-                            @foreach($cat->products()->where('status',1)->orderByDesc('id')->limit(6)->get() as $product)
-                                <div class="col-lg-6">
-                                    <a class="pedi-product" href="{{$product->webUrl()}}">
-                                        <img src="{{$product->thumbUrl()}}" alt="{{$product->name}}" class="float-start">
-                                        <span class="price">
-                                            {{$product->getPrice()}}
-                                        </span>
-                                        <h4>
-                                            {{$product->name}}
-                                        </h4>
-                                        <p>
-                                            {{\Illuminate\Support\Str::limit($product->excerpt)}}
-                                        </p>
-                                    </a>
-                                </div>
-                            @endforeach
-                        </div>
+            {{-- Heading and category tabs --}}
+            <div class="pp-head">
+                <h2 class="pp-title">{{getSetting($key.'_title')}}</h2>
+                @if(count($cats) > 1)
+                    <div class="pp-tabs" role="tablist">
+                        @foreach($cats as $k => $cat)
+                            <button type="button" role="tab" class="pp-tab"
+                                    id="{{$key}}-tab-{{$cat->id}}" aria-controls="{{$key}}-pane-{{$cat->id}}"
+                                    aria-selected="{{$k == 0 ? 'true' : 'false'}}" tabindex="{{$k == 0 ? 0 : -1}}">
+                                {{$cat->name}}
+                            </button>
+                        @endforeach
                     </div>
-                @endforeach
+                @endif
             </div>
-        </div>
 
+            {{-- One list of products per category --}}
+            @foreach($cats as $k => $cat)
+                <div class="pp-pane" role="tabpanel" id="{{$key}}-pane-{{$cat->id}}"
+                     aria-labelledby="{{$key}}-tab-{{$cat->id}}" @if($k != 0) hidden @endif>
+                    <div class="pp-list">
+                        @foreach($cat->products()->where('status',1)->orderByDesc('id')->limit(6)->get() as $product)
+                            <a class="pp-item" href="{{$product->webUrl()}}">
+                                <span class="pp-thumb">
+                                    <img src="{{$product->thumbUrl()}}" alt="{{$product->name}}" loading="lazy">
+                                </span>
+                                <span class="pp-info">
+                                    <span class="pp-name">{{$product->name}}</span>
+                                    <span class="pp-excerpt">{{strip_tags($product->excerpt)}}</span>
+                                </span>
+                                <span class="pp-price">{{$product->getPrice()}}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endforeach
+        </div>
     </div>
-    <svg
-        width="1000"
-        height="200"
-        viewBox="0 0 1000 200"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="none"
-        xmlns:svg="http://www.w3.org/2000/svg">
-        <path
-            style="fill:{{getSetting($data->area_name.'_'.$data->part.'_color_bg')}}"
-            d="M 0,0 H 1000 V 200 C 1000,200 457.30891,69.618505 188.97638,113.38583 120.58681,124.54075 0,200 0,200 Z"/>
-    </svg>
 </section>

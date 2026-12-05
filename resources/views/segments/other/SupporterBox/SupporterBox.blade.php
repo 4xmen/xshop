@@ -1,67 +1,42 @@
-<section class="SupporterBox live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
+@php($key = $data->area_name.'_'.$data->part)
+@php($cards = [
+    ['href' => getSetting($key.'_link1'), 'icon' => 'ri-chat-1-line', 'title' => getSetting($key.'_title1'), 'sub' => getSetting($key.'_subtitle1'), 'ltr' => false],
+    ['href' => getSetting($key.'_link2'), 'icon' => 'ri-store-2-line', 'title' => getSetting($key.'_title2'), 'sub' => getSetting($key.'_subtitle2'), 'ltr' => false],
+    ['href' => 'tel:'.getSetting('tel'), 'icon' => 'ri-phone-line', 'title' => getSetting('tel'), 'sub' => getSetting($key.'_subtitle3'), 'ltr' => true],
+    ['href' => 'mailto:'.getSetting('email'), 'icon' => 'ri-mail-line', 'title' => getSetting('email'), 'sub' => getSetting($key.'_subtitle4'), 'ltr' => true],
+])
+<section class="SupporterBox live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <div class="support row">
-            <div class="support-left col-lg-5">
-                <div class="support-status">
-                    <span class="support-dot"></span>
-                    {{getSetting($data->area_name.'_'.$data->part.'_title')}}
+        <div class="spb-panel">
+            <div class="spb-intro">
+                <p class="spb-status">
+                    <span class="spb-dot" aria-hidden="true"></span>
+                    {{getSetting($key.'_title')}}
+                </p>
+                <div class="spb-text">
+                    {!! getSetting($key.'_text') !!}
                 </div>
-                {!! getSetting($data->area_name.'_'.$data->part.'_text') !!}
             </div>
 
-            <div class="support-grid col-lg-8">
-                <div class="row">
-                    <div class="col-md-6">
-                        <a href="{{getSetting($data->area_name.'_'.$data->part.'_link1')}}" class="support-card ">
-                            <div class="support-icon">
-                                <i class="ri-chat-1-line"></i>
-                            </div>
-                            <div class="support-text">
-                                <strong>{{getSetting($data->area_name.'_'.$data->part.'_title1')}}</strong>
-                                <span>{{getSetting($data->area_name.'_'.$data->part.'_subtitle1')}}</span>
-                            </div>
-                            <i class="ri-arrow-right-up-line support-arrow"></i>
-                        </a>
-                    </div>
-                    <div class="col-md-6">
-                        <a href="{{getSetting($data->area_name.'_'.$data->part.'_link2')}}"
-                           class="support-card  col-md-6">
-                            <div class="support-icon">
-                                <i class="ri-info-card-line"></i>
-                            </div>
-                            <div class="support-text">
-                                <strong>{{getSetting($data->area_name.'_'.$data->part.'_title2')}}</strong>
-                                <span>{{getSetting($data->area_name.'_'.$data->part.'_subtitle2')}}</span>
-                            </div>
-                            <i class="ri-arrow-right-up-line support-arrow"></i>
-                        </a>
-                    </div>
-                    <div class="col-md-6">
-                        <a href="tel:{{getSetting('tel')}}" class="support-card  col-md-6">
-                            <div class="support-icon">
-                                <i class="ri-phone-line"></i>
-                            </div>
-                            <div class="support-text">
-                                <strong>{{getSetting('tel')}}</strong>
-                                <span>{{getSetting($data->area_name.'_'.$data->part.'_subtitle3')}}</span>
-                            </div>
-                            <i class="ri-arrow-right-up-line support-arrow"></i>
-                        </a>
-                    </div>
-                    <div class="col-md-6">
-                        <a href="mailto:{{getSetting('email')}}" class="support-card  col-md-6">
-                            <div class="support-icon">
-                                <i class="ri-mail-line"></i>
-                            </div>
-                            <div class="support-text">
-                                <strong>{{getSetting('email')}}</strong>
-                                <span>{{getSetting($data->area_name.'_'.$data->part.'_subtitle3')}}</span>
-                            </div>
-                            <i class="ri-arrow-right-up-line support-arrow"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+            {{-- Ways to reach the team --}}
+            <ul class="spb-grid">
+                @foreach($cards as $card)
+                    @if(!empty($card['title']))
+                        <li>
+                            <a href="{{$card['href']}}" class="spb-card">
+                                <span class="spb-icon"><i class="{{$card['icon']}}"></i></span>
+                                <span class="spb-info">
+                                    <strong @if($card['ltr']) dir="ltr" @endif>{{$card['title']}}</strong>
+                                    @if(!empty($card['sub']))
+                                        <small>{{$card['sub']}}</small>
+                                    @endif
+                                </span>
+                                <i class="ri-arrow-right-up-line spb-arrow" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    @endif
+                @endforeach
+            </ul>
         </div>
     </div>
 </section>

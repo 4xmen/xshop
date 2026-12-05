@@ -1,103 +1,80 @@
-<section class='OtherFooter mt-5 live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php
+    $key = $data->area_name.'_'.$data->part;
+    $mapData = array_pad(explode(',', (string) getSetting($key.'_loc')), 3, '');
+@endphp
+<section class="OtherFooter live-setting" data-live="{{$key}}">
+    <footer class="of-footer">
 
-
-    <footer id="footer" class="footer-1">
-        <div id="mapcContainer" @if(getSetting($data->area_name.'_'.$data->part.'_dark')) class="dark-mode" @endif>
-
-        </div>
-        @php($mapData = explode(',',getSetting($data->area_name.'_'.$data->part.'_loc')))
+        {{-- Map --}}
+        <div id="mapcContainer" class="of-map @if(getSetting($key.'_dark')) dark-mode @endif"></div>
         <input type="hidden" id="mapclat" value="{{$mapData[0]}}">
         <input type="hidden" id="mapclng" value="{{$mapData[1]}}">
         <input type="hidden" id="mapczoom" value="{{$mapData[2]}}">
-        <div class="main-footer widgets-dark typo-light">
-            <div class="container-fluid">
-                <div class="d-flex flex-md-row flex-column justify-content-between">
-                    <div class="address mt-3">
-                        <div class="address-box">
-                            <img src="{{asset('upload/images/logo.png')}}" class="footer-logo float-start m-4" alt="logo">
-                            <p>
-                                {!! getSetting($data->area_name.'_'.$data->part.'_first') !!}
-                            </p>
+
+        <div class="of-panel">
+            <div class="{{gfx()['container']}}">
+                <div class="of-grid">
+
+                    {{-- About --}}
+                    <div class="of-box of-about">
+                        <img src="{{asset('upload/images/'.(file_exists(public_path('upload/images/logo.png')) ? 'logo.png' : 'logo.svg'))}}" class="of-logo" alt="{{config('app.name')}}">
+                        <div class="of-text">
+                            {!! getSetting($key.'_first') !!}
                         </div>
                     </div>
-                    <div class="form" data-bs-theme="light">
+
+                    {{-- Contact form --}}
+                    <div class="of-form" data-bs-theme="light">
                         <form class="safe-form" method="post">
                             <input type="hidden" class="safe-url" data-url="{{route('client.send-contact')}}">
                             @csrf
-                            <h4 class="text-center  text-dark">
-                                {{__("Contact us")}}
-                            </h4>
-                            <div class="form-group">
-                                <label for="name">
-                                    {{__("Name")}}
-                                </label>
-                                <input type="text" required minlength="4" id="name" name="full_name" value="" class="form-control">
-                            </div>
-                            <div class="form-group">
-                                <label for="name">
-                                    {{__("Mobile")}}
-                                </label>
-                                <input type="tel" id="phone" name="phone" value="" required class="form-control">
-                            </div>
                             <input type="hidden" name="subject" value="{{__("Fast contact form")}}">
-                            <div class="form-group">
-                                <label for="email">
-                                    {{__("Email")}}
-                                </label>
-                                <input type="email" required id="email" name="email" value=""
-                                       class="form-control">
+                            <h4 class="of-form-title">{{__("Contact us")}}</h4>
+                            <div class="of-field">
+                                <label for="of-name">{{__("Name")}}</label>
+                                <input type="text" id="of-name" name="full_name" class="form-control" required minlength="4" autocomplete="name">
                             </div>
-                            <div class="form-group">
-                                <label for="content">
-                                    {{__("Your message...")}}
-                                </label>
-                                <textarea name="bodya" class="form-control"  id="content" rows="4" placeholder="" required minlength="10"> </textarea>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-center">
-                                <button class="btn btn-dark border-0 submit-btn" >
-                                    <i class="ri-send-plane-line"></i>
-                                    {{__("Send")}}
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="address mt-3" >
-                        <div class="address-box second">
-                            <h4>
-                                {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-                            </h4>
-                            <p>
-
-                            {!! getSetting($data->area_name.'_'.$data->part.'_last')!!}
-                            </p>
-                            <div class="icons">
-                                <ul class="social text-center">
-                                    @foreach(getSettingsGroup('social_')??[] as $k => $social)
-                                        <li class="d-inline-block mx-2">
-                                            <a href="{{$social}}">
-                                                <i class="ri-{{$k}}-line"></i>
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                </ul>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="container">
-                    <div class="probootstrap-copyright">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-md-12 text-center footer-copyright2">
-                                    <p class="pt-3">
-                                        {{getSetting('copyright')}}
-                                    </p>
+                            <div class="of-row">
+                                <div class="of-field">
+                                    <label for="of-phone">{{__("Mobile")}}</label>
+                                    <input type="tel" id="of-phone" name="phone" class="form-control" required autocomplete="tel">
+                                </div>
+                                <div class="of-field">
+                                    <label for="of-email">{{__("Email")}}</label>
+                                    <input type="email" id="of-email" name="email" class="form-control" required autocomplete="email">
                                 </div>
                             </div>
+                            <div class="of-field">
+                                <label for="of-content">{{__("Your message...")}}</label>
+                                <textarea id="of-content" name="bodya" class="form-control" rows="4" required minlength="10"></textarea>
+                            </div>
+                            <button type="submit" class="of-submit">
+                                <i class="ri-send-plane-line"></i>
+                                {{__("Send")}}
+                            </button>
+                        </form>
+                    </div>
+
+                    {{-- Contact info and socials --}}
+                    <div class="of-box">
+                        <h4 class="of-title">{{getSetting($key.'_title')}}</h4>
+                        <div class="of-text">
+                            {!! getSetting($key.'_last') !!}
                         </div>
+                        <ul class="of-social">
+                            @foreach(getSettingsGroup('social_') ?? [] as $k => $social)
+                                <li>
+                                    <a href="{{$social}}" aria-label="{{$k}}">
+                                        <i class="ri-{{$k}}-line"></i>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
                     </div>
                 </div>
+
+                {{-- Copyright --}}
+                <p class="of-copy">{{getSetting('copyright')}}</p>
             </div>
         </div>
     </footer>

@@ -1,57 +1,37 @@
-import {tns} from "tiny-slider/src/tiny-slider";
-
-var randomSlider;
-
-document.addEventListener('DOMContentLoaded', () => {
-    try {
-        if (document.querySelectorAll('.random-slider').length != 0) {
-
-            document.querySelectorAll('.random-slider')?.forEach(function (el) {
-                if (el.classList.contains('.tns-slider')) {
-                    console.log('ignore');
-                    return 'ignore';
-                }
-                randomSlider = tns({
-                    container: el,
-                    responsive:{
-                        560:{
-                            items: 1,
-                        },
-                        768:{
-                            items: 2,
-                        },
-                        1000:{
-                            items: 3,
-                        },
-                        1400:{
-                            items: 4,
-                        },
-
-                    },
-                    autoplay: true,
-                    autoplayButton: false,
-                    // nextButton: false,
-                    controls: false,
-                    autoplayHoverPause: false,
-                    mouseDrag: true,
-                    slideBy: 1,
-                    autoplayTimeout: 5000,
-                    gutter: 7,
-                    // speed:10000,
-                });
-
-                el.addEventListener('mouseenter', () => {
-                    randomSlider.pause();
-                });
-
-                el.addEventListener('mouseleave', () => {
-                    randomSlider.play();
-                });
-            });
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.RandomProductsSlider').forEach(function (root) {
+        const rail = root.querySelector('.rps-rail');
+        const prev = root.querySelector('.rps-prev');
+        const next = root.querySelector('.rps-next');
+        if (!rail || !prev || !next) {
+            return;
         }
 
-    } catch {
-    }
+        /* Scroll one card at a time, mirrored in RTL */
+        const step = function (dir) {
+            const item = rail.querySelector('.rps-item');
+            const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+            const size = item ? item.getBoundingClientRect().width + gap : rail.clientWidth;
+            const rtl = getComputedStyle(rail).direction === 'rtl';
+            rail.scrollBy({left: size * dir * (rtl ? -1 : 1)});
+        };
+        prev.addEventListener('click', function () {
+            step(-1);
+        });
+        next.addEventListener('click', function () {
+            step(1);
+        });
 
-
+        /* Disable arrows at the ends, hide them when nothing overflows */
+        const sync = function () {
+            const max = rail.scrollWidth - rail.clientWidth;
+            const pos = Math.abs(rail.scrollLeft);
+            root.querySelector('.rps-arrows').classList.toggle('is-hidden', max < 2);
+            prev.disabled = pos < 2;
+            next.disabled = pos > max - 2;
+        };
+        rail.addEventListener('scroll', sync, {passive: true});
+        new ResizeObserver(sync).observe(rail);
+        sync();
+    });
 });

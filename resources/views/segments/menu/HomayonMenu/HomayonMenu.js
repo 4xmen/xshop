@@ -1,61 +1,63 @@
-const scrollBreakpoint = window.innerHeight * 0.2;
-let fixmenu = function () {
-  try {
-      if (window.scrollY > scrollBreakpoint){
-          document.querySelector('.HomayonMenu').classList.add('fix');
-          document.querySelector('.HomayonMenu').querySelector('.homayon-middle').classList.remove('container');
-      }else{
-          document.querySelector('.HomayonMenu').classList.remove('fix')
-          document.querySelector('.HomayonMenu').querySelector('.homayon-middle').classList.add('container');
-      }
-  } catch {
-  }
-
-}
-window.addEventListener('scroll',fixmenu);
-
-
-fixmenu();
-const toggleSideMenu = function (e) {
-    e.preventDefault();
-    if (document.querySelector('.homayon-resp-menu').style.display == 'none'){
-        document.querySelector('.homayon-resp-menu').style.display = 'block';
-        setTimeout(function () {
-            document.addEventListener('click', handleDocumentClick);
-        },100);
-    }else{
-        document.querySelector('.homayon-resp-menu').style.display = 'none';
+document.addEventListener('DOMContentLoaded', function () {
+    const menu = document.querySelector('.HomayonMenu');
+    if (!menu) {
+        return;
     }
-};
+    const toggle = menu.querySelector('.hm-toggle');
 
-function handleDocumentClick(e) {
-    const respMenu = document.querySelector('.homayon-resp-menu');
-    if (!respMenu.contains(e.target)) {
-        respMenu.style.display = 'none';
-        document.removeEventListener('click', handleDocumentClick);
-    }
-}
-document.addEventListener('DOMContentLoaded',function () {
-    document.querySelector('#homa-toggle-menu')?.addEventListener('click',toggleSideMenu);
+    /* Fixed bar after scrolling */
+    const onScroll = function () {
+        menu.classList.toggle('fix', window.scrollY > window.innerHeight * 0.2);
+    };
+    window.addEventListener('scroll', onScroll, {passive: true});
+    onScroll();
 
-    document.querySelectorAll('.homayon-resp-menu ul li ul')?.forEach(function (el) {
-        const span = document.createElement('span');
-        span.classList.add('ri-arrow-down-wide-line');
-        span.classList.add('float-end');
-        span.classList.add('m-2');
-        el.parentNode.prepend(span);
+    /* Drawer open and close */
+    const setOpen = function (open) {
+        menu.classList.toggle('is-open', open);
+        document.documentElement.classList.toggle('hm-locked', open);
+        toggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+            menu.querySelector('.hm-close')?.focus();
+        }
+    };
 
-        span.addEventListener('click',function (e) {
-            this.parentNode.querySelector(':scope > ul').classList.toggle('active');
-            if (this.classList.contains('ri-arrow-down-wide-line')){
-                span.classList.remove('ri-arrow-down-wide-line');
-                span.classList.add('ri-arrow-up-wide-line');
-            }else{
-                span.classList.remove('ri-arrow-up-wide-line');
-                span.classList.add('ri-arrow-down-wide-line');
+    toggle?.addEventListener('click', function () {
+        setOpen(true);
+    });
+    menu.querySelector('.hm-close')?.addEventListener('click', function () {
+        setOpen(false);
+        toggle?.focus();
+    });
+    menu.querySelector('.hm-backdrop')?.addEventListener('click', function () {
+        setOpen(false);
+    });
 
-            }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+            setOpen(false);
+            toggle?.focus();
+        }
+    });
+
+    window.matchMedia('(min-width: 992px)').addEventListener('change', function (e) {
+        if (e.matches) {
+            setOpen(false);
+        }
+    });
+
+    /* Focus the search field when the modal opens */
+    document.querySelector('#homa-search')?.addEventListener('shown.bs.modal', function () {
+        this.querySelector('input')?.focus();
+    });
+
+    /* Accordion sub menus in the drawer */
+    menu.querySelectorAll('.hm-drawer .hm-expand').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const item = btn.closest('.hm-item');
+            const open = !item.classList.contains('is-expanded');
+            item.classList.toggle('is-expanded', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
     });
 });
-

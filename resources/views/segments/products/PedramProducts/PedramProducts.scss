@@ -1,141 +1,225 @@
+/* Local tokens */
 .PedramProducts {
-    margin-top: 1rem;
-    overflow-x: hidden;
-    position: relative;
+    --pp-bg: var(--pedi-bg-color, var(--xshop-primary));
+    --pp-on: var(--pedi-text-color, #fff);
+    --pp-text: var(--xshop-text);
+    --pp-muted: color-mix(in srgb, var(--xshop-text) 58%, transparent);
+    --pp-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --pp-media: color-mix(in srgb, var(--xshop-text) 5%, var(--pp-surface));
+    --pp-ease: cubic-bezier(.2, 0, 0, 1);
 
-    .content {
-        background: var(--pedi-bg-color);
-        color: var(--pedi-text-color);
-    }
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
 
-    svg:first-child {
-        width: calc(176% + 1.3px);
-        height: 171px;
-        transform: rotateY(180deg) rotateZ(180deg);
-        display: block;
-        left: 50%;
+    /* Colored panel */
+    .pp-panel {
         position: relative;
+        padding: clamp(1.25rem, 4vw, 3rem);
+        border-radius: 1.5rem;
+        background:
+            radial-gradient(120% 80% at 100% 0, color-mix(in srgb, var(--pp-on) 14%, transparent), transparent 60%),
+            var(--pp-bg);
+        color: var(--pp-on);
     }
 
-    svg:last-child {
-        width: calc(100%);
+    .pp-decor {
+        position: absolute;
+        inset-block-start: -2.5rem;
+        z-index: 1;
+        inline-size: clamp(5rem, 9vw, 8rem);
+        block-size: clamp(5rem, 9vw, 8rem);
+        object-fit: contain;
+        pointer-events: none;
     }
 
-    h1 {
-        text-align: center;
-        font-weight: 400;
-        font-size: 35px;
+    .pp-decor-start {
+        inset-inline-start: -1.5rem;
     }
 
-    ul {
-        list-style: none;
-        padding-bottom: 2rem;
+    .pp-decor-end {
+        inset-inline-end: -1.5rem;
+    }
+
+    /* Heading and tabs */
+    .pp-head {
+        position: relative;
+        z-index: 2;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-around;
+        gap: 1.25rem;
+        margin-block-end: clamp(1.25rem, 3vw, 2rem);
+        text-align: center;
+    }
 
-        li {
-            cursor: pointer;
-            padding: .5rem;
-            border-bottom: 1px solid transparent;
-            color: var(--xshop-text);
-            border-radius: var(--xshop-border-radius);
+    .pp-title {
+        margin: 0;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+        font-weight: 700;
+        letter-spacing: -.01em;
+    }
 
-            &.active {
-                //text-shadow: 3px 3px 0px #000000;
-                border: 1px solid var(--pedi-bg-color);
-            }
+    .pp-tabs {
+        display: flex;
+        gap: .25rem;
+        max-inline-size: 100%;
+        padding: .25rem;
+        overflow-x: auto;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--pp-on) 16%, transparent);
+        scrollbar-width: none;
 
-            &:hover {
-                background: var(--pedi-bg-color);
-            }
+        &::-webkit-scrollbar {
+            display: none;
         }
     }
 
-    .pedi-tab {
-        display: none;
+    .pp-tab {
+        flex: none;
+        block-size: 2.5rem;
+        padding-inline: 1.25rem;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: inherit;
+        font-size: .9375rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 200ms var(--pp-ease), color 200ms var(--pp-ease);
 
-        &.active {
-            display: block;
+        &:hover {
+            background: color-mix(in srgb, var(--pp-on) 14%, transparent);
         }
 
-        padding-bottom: 2rem;
+        &[aria-selected="true"] {
+            background: var(--pp-on);
+            color: var(--pp-bg);
+        }
     }
 
-    .content2 {
-        background: var(--xshop-background);
-        border-radius: var(--xshop-border-radius);
-        padding: 1rem;
-    }
-
-    .pedi-product {
-        display: block;
-        border: 1px dashed var(--pedi-bg-color);
-        padding: 5px;
-        border-radius: var(--xshop-border-radius);
-        margin-bottom: 1rem;
-        overflow: hidden;
-        color: var(--xshop-text);
+    /* Product rows */
+    .pp-list {
         position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+    }
 
-        span {
-            inset-inline-end: 1rem;
-            top: 1rem;
-            position: absolute;
-            font-size: 20px;
-            color: var(--xshop-secondary);
-        }
+    .pp-item {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 1rem;
+        padding: .75rem;
+        padding-inline-end: 1.25rem;
+        border-radius: 1rem;
+        background: var(--pp-surface);
+        color: var(--pp-text);
+        text-decoration: none;
+        transition: box-shadow 200ms var(--pp-ease), transform 200ms var(--pp-ease);
 
-        h4 {
-            padding: 1rem;
+        &:hover {
+            box-shadow: 0 12px 32px rgb(0 0 0 / 16%);
+            transform: translateY(-2px);
+
+            .pp-name {
+                color: var(--pp-bg);
+            }
         }
+    }
+
+    .pp-thumb {
+        inline-size: 5rem;
+        block-size: 5rem;
+        overflow: hidden;
+        border-radius: .75rem;
+        background: var(--pp-media);
 
         img {
-            margin: 1rem;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
+            inline-size: 100%;
+            block-size: 100%;
             object-fit: cover;
         }
     }
 
-    .right-img {
-        position: absolute;
-        right: 0;
-        top: 10rem;
+    .pp-info {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+        min-inline-size: 0;
     }
 
-    .left-img {
-        position: absolute;
-        left: 0;
-        bottom: 10rem;
+    .pp-name {
+        overflow: hidden;
+        font-size: 1rem;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        transition: color 120ms var(--pp-ease);
     }
-}
 
-/*-968px width*/
-@media (max-width: 968px) {
+    .pp-excerpt {
+        display: -webkit-box;
+        overflow: hidden;
+        color: var(--pp-muted);
+        font-size: .8125rem;
+        line-height: 1.5;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
 
-    .PedramProducts {
-        .content2 {
-            position: relative;
+    .pp-price {
+        font-size: 1rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--pp-on);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 991.98px) {
+        .pp-decor {
+            display: none;
+        }
+
+        .pp-list {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
-}
-/*-600px width*/
-@media (max-width: 600px) {
+    @media (max-width: 575.98px) {
+        .pp-item {
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: .25rem .75rem;
+            padding-inline-end: .75rem;
+        }
 
-    .PedramProducts {
-        .price {
-            position: absolute;
-            bottom: 1rem;
-            inset-inline-end: 1rem;
-            top: auto !important;
-            background: var(--xshop-background);
-            padding: 4px 10px 0 ;
-            border: 1px solid var(--xshop-secondary);
-            border-radius: var(--xshop-border-radius);
+        .pp-thumb {
+            grid-row: span 2;
+            inline-size: 4.5rem;
+            block-size: 4.5rem;
+        }
+
+        .pp-excerpt {
+            -webkit-line-clamp: 1;
+        }
+
+        .pp-price {
+            font-size: .9375rem;
         }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
+        }
+
+        .pp-item:hover {
+            transform: none;
+        }
+    }
 }

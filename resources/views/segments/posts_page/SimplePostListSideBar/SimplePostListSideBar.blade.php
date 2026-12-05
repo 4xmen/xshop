@@ -1,63 +1,51 @@
-<section class='SimplePostListSideBar content live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php($key = $data->area_name.'_'.$data->part)
+<section class="SimplePostListSideBar content live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <div class="row pinned-posts">
-            @if(\App\Models\Post::where('status',1)->where('is_pinned',1)->count() < 0 )
-                @foreach(\App\Models\Post::where('status',1)->where('is_pinned',1)->limit(2)->get() as $post)
-                    <div class="col-md-6 p-1">
-                        <div class="post-item">
-                            <div class="corner">
-                                {{$post->mainGroup->name}}
-                            </div>
-                            <a href="{{$post->webUrl()}}">
-                                <img src="{{$post->orgUrl()}}" alt="{{$post->title}}"
-                                     title="{{implode(',',$post->tags->pluck('name')->toArray()??'')}}" loading="lazy">
+        {{-- Title row, when no default header shows it --}}
+        @if(!findArea($data->area_name)?->use_default)
+            <header class="sps-head">
+                <h1 class="sps-title">{{$title ?? __("Posts")}}</h1>
+                <span class="sps-count">{{number_format($posts->total())}} {{__("Posts")}}</span>
+            </header>
+        @endif
+
+        <div class="sps-layout @if(getSetting($key.'_invert')) is-inverted @endif">
+            {{-- Post rows --}}
+            <div class="sps-main">
+                <div class="sps-rows">
+                    @foreach($posts as $post)
+                        <article class="post-list-item">
+                            <a class="pli-media" href="{{$post->webUrl()}}" tabindex="-1" aria-hidden="true">
+                                <img src="{{$post->imgUrl()}}" alt="{{$post->title}}" loading="lazy">
                             </a>
-                            <div class="detail">
-                                <h4>
-                                    {{$post->title}}
-                                </h4>
-                                <span>
-                                {{$post->created_at->ldate('Y/m/d l')}}
-                            </span>
+                            <div class="pli-body">
+                                <div class="pli-meta">
+                                    <span class="pli-chip">{{$post->mainGroup->name}}</span>
+                                    <span>{{$post->created_at->ldate('Y/m/d')}}</span>
+                                </div>
+                                <h2 class="pli-title">
+                                    <a href="{{$post->webUrl()}}">{{$post->title}}</a>
+                                </h2>
+                                @if($post->subtitle)
+                                    <p class="pli-text">{{$post->subtitle}}</p>
+                                @endif
+                                <span class="pli-more" aria-hidden="true">
+                                    {{__("Read more")}}
+                                    <i class="ri-arrow-right-line"></i>
+                                </span>
                             </div>
-                        </div>
-                    </div>
-                @endforeach
-            @endif
-        </div>
-        <hr>
-        <div class="row">
-            @if(!getSetting($data->area_name.'_'.$data->part.'_invert'))
-                <div class="col-lg-3 p-0">
-                    @include('segments.posts_page.SimplePostListSideBar.inc.sidebar')
+                        </article>
+                    @endforeach
                 </div>
-            @endif
-            <div class="col-lg-9">
-                @foreach($posts as $post)
-                    <div class="post-list-item">
-                        <img src="{{$post->imgUrl()}}" class="float-start me-4" alt="{{$post->title}}" loading="lazy">
-                        <h4>
-                            {{$post->title}}
-                        </h4>
-                        <div class="text-muted py-2">
-                            {{$post->created_at->ldate('Y/m/d l')}}
-                        </div>
-                        <p>
-                            {{$post->subtitle}}
-                            <br>
-                            <a href="{{$post->webUrl()}}" class="btn btn-outline-primary my-2 btn-sm">
-                                {{__("Read more")}}
-                            </a>
-                        </p>
-                    </div>
-                @endforeach
-                {{$posts->links()}}
+                <div class="sps-pages">
+                    {{$posts->links()}}
+                </div>
             </div>
-            @if(getSetting($data->area_name.'_'.$data->part.'_invert'))
-                <div class="col-lg-3 p-0">
-                    @include('segments.posts_page.SimplePostListSideBar.inc.sidebar')
-                </div>
-            @endif
+
+            {{-- Sidebar --}}
+            <div class="sps-aside">
+                @include('segments.posts_page.SimplePostListSideBar.inc.sidebar')
+            </div>
         </div>
     </div>
 </section>

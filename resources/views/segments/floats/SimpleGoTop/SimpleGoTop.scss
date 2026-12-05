@@ -1,24 +1,52 @@
+/* Local tokens */
 #SimpleGoTop {
+    --sgt-bg: var(--xshop-primary);
+    --sgt-color: var(--xshop-diff, #fff);
+    --sgt-ease: cubic-bezier(.2, 0, 0, 1);
+
     position: fixed;
-    bottom: 1rem;
-    inset-inline-start: -100px;
-    z-index: 999;
-    background: var(--xshop-primary);
-    width: 50px;
-    border-radius: var(--xshop-border-radius);
-    text-align: center;
-    opacity: .5;
-    transition: 400ms;
-    i{
-        color: var(--xshop-diff);
-        font-size: 35px;
-    }
+    inset-inline-end: 1rem;
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 99;
+    display: grid;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--sgt-bg);
+    color: var(--sgt-color);
+    font-size: 1.375rem;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 16%);
+    cursor: pointer;
+    opacity: 0;
+    translate: 0 1rem;
+    visibility: hidden;
+    transition: opacity 200ms var(--sgt-ease), translate 200ms var(--sgt-ease), visibility 0s 200ms, filter 120ms var(--sgt-ease);
 
-    &:hover{
+    &.show {
         opacity: 1;
+        translate: 0 0;
+        visibility: visible;
+        transition-delay: 0s;
     }
 
-    &.show{
-        inset-inline-start: 1rem;
+    &:hover {
+        filter: brightness(1.1);
     }
+
+    &:focus-visible {
+        outline: 2px solid var(--sgt-bg);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+/* Clear the bottom panel when both are used */
+body:has(.BottomPanel) #SimpleGoTop {
+    inset-block-end: calc(6rem + env(safe-area-inset-bottom));
 }

@@ -47,7 +47,7 @@ class CurveCategories
     {
         Setting::where('key',$part->area_name . '_' . $part->part.'_title')->first()?->delete();
         Setting::where('key',$part->area_name . '_' . $part->part.'_category')->first()?->delete();
-        Setting::where('key',$part->area_name . '_' . $part->part.'bg')->first()?->delete();
+        Setting::where('key',$part->area_name . '_' . $part->part.'_bg')->first()?->delete();
     }
     public static function onMount(Part $part = null)
     {

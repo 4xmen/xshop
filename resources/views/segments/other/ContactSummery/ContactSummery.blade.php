@@ -1,45 +1,66 @@
-<section class="ContactSummery live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
+@php($key = $data->area_name.'_'.$data->part)
+@php($image = 'upload/images/'.$data->area_name.'.'.$data->part.'.jpg')
+@php($address = getSetting($key.'_address'))
+@php($tel = getSetting('tel'))
+@php($email = getSetting('email'))
+<section class="ContactSummery live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <div class="row pt-4">
-            <div class="col-md-6">
-                <img src="{{asset('upload/images/'.$data->area_name.'.'.$data->part.'.jpg')}}" class="img-fluid"
-                     alt="{{getSetting($data->area_name.'_'.$data->part.'_title')}}">
-            </div>
-            <div class="col-md-6 d-flex align-items-center justify-content-center">
-                <div>
-                    <h1>
-                        {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-                    </h1>
-                    {!!  getSetting($data->area_name.'_'.$data->part.'_subtitle') !!}
+        <div class="csm-card @if(!file_exists(public_path($image))) is-text-only @endif">
+            @if(file_exists(public_path($image)))
+                <div class="csm-media">
+                    <img src="{{asset($image)}}" alt="{{getSetting($key.'_title')}}" loading="lazy">
                 </div>
-            </div>
-            <div class="col-12 summery-detail">
-                <h2 class="pt-4">
-                    {{__("Contact us")}}
-                </h2>
-                <ul>
-                    <li>
-                        <a href="{{getSetting($data->area_name.'_'.$data->part.'_address_link')}}">
-                            <i class="ri-map-pin-line float-start"></i>
-                            {{getSetting($data->area_name.'_'.$data->part.'_address')}}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="tel:{{getSetting('tel')}}" dir="ltr">
-                            <i class="ri-phone-line float-start"></i>
-                            {{getSetting('tel')}}
-                        </a>
-                    </li>
-                    <li>
-                        <a href="mailto:{{getSetting('email')}}" dir="ltr">
-                            <i class="ri-mail-line float-start"></i>
-                           {{getSetting('email')}}
-                        </a>
-                    </li>
+            @endif
+
+            <div class="csm-body">
+                <h2 class="csm-title">{{getSetting($key.'_title')}}</h2>
+                <div class="csm-text">
+                    {!! getSetting($key.'_subtitle') !!}
+                </div>
+
+                {{-- Address, phone and email --}}
+                <ul class="csm-list">
+                    @if(!empty($address))
+                        <li>
+                            <a class="csm-row" href="{{getSetting($key.'_address_link')}}">
+                                <span class="csm-icon"><i class="ri-map-pin-line"></i></span>
+                                <span class="csm-info">
+                                    <small>{{__("Address")}}</small>
+                                    <span>{{$address}}</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endif
+                    @if(!empty($tel))
+                        <li>
+                            <a class="csm-row" href="tel:{{$tel}}">
+                                <span class="csm-icon"><i class="ri-phone-line"></i></span>
+                                <span class="csm-info">
+                                    <small>{{__("Phone")}}</small>
+                                    <span dir="ltr">{{$tel}}</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endif
+                    @if(!empty($email))
+                        <li>
+                            <a class="csm-row" href="mailto:{{$email}}">
+                                <span class="csm-icon"><i class="ri-mail-line"></i></span>
+                                <span class="csm-info">
+                                    <small>{{__("Email")}}</small>
+                                    <span dir="ltr">{{$email}}</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endif
                 </ul>
-                <a href="{{getSetting($data->area_name.'_'.$data->part.'_link')}}" class="btn btn-primary">
-                    {{getSetting($data->area_name.'_'.$data->part.'_btn')}}
-                </a>
+
+                @if(!empty(getSetting($key.'_btn')))
+                    <a href="{{getSetting($key.'_link')}}" class="csm-btn">
+                        {{getSetting($key.'_btn')}}
+                        <i class="ri-arrow-right-line"></i>
+                    </a>
+                @endif
             </div>
         </div>
     </div>
