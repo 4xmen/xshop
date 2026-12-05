@@ -1,67 +1,123 @@
+/* Local tokens */
 #FarhadSocial {
-    // scss
+    --fari-btn-bg: var(--xshop-secondary);
+    --fari-btn-color: var(--xshop-diff2, #fff);
+    --fari-bg: var(--xshop-primary);
+    --fari-color: var(--xshop-diff, #fff);
+    --fari-ease: cubic-bezier(.2, 0, 0, 1);
+
     position: fixed;
-    z-index: 99;
     inset-inline-start: 1rem;
-    bottom: 1rem;
-    i{
-        font-size: 37px;
-    }
-    #fari-btn{
-        background: var(--xshop-secondary);
-        color: var(--xshop-diff2);
-        width: 50px;
-        height: 50px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .625rem;
+
+    /* Main button */
+    .fari-btn {
+        display: grid;
+        place-items: center;
+        inline-size: 3.5rem;
+        block-size: 3.5rem;
+        padding: 0;
+        border: 0;
         border-radius: 50%;
-        position: absolute;
-        inset-inline-start: 0;
-        bottom: 0;
-        z-index: 98;
+        background: var(--fari-btn-bg);
+        color: var(--fari-btn-color);
+        font-size: 1.625rem;
+        box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+        cursor: pointer;
+
+        i {
+            grid-area: 1 / 1;
+            transition: opacity 200ms var(--fari-ease), rotate 200ms var(--fari-ease);
+        }
+
+        .ri-close-line {
+            opacity: 0;
+            rotate: -90deg;
+        }
     }
-    #fari-collapse{
-        a{
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+
+    /* Link stack */
+    .fari-list {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: .625rem;
+
+        a {
+            display: grid;
+            place-items: center;
+            inline-size: 3rem;
+            block-size: 3rem;
             border-radius: 50%;
-            position: absolute;
-            inset-inline-start: 0;
-            bottom: 0;
-            z-index: 96;
-            transition: 500ms;
-            box-shadow: var(--xshop-shadow);
-        }
-    }
-    &:hover{
-        #fari-collapse{
-            a:nth-child(1){
-                bottom: 3.5rem;
-            }
-            a:nth-child(2){
-                bottom: 7rem;
-            }
-            a:nth-child(3){
-                bottom: 10.5rem;
-            }
-            a:nth-child(4){
-                bottom: 14rem;
-            }
-            a:nth-child(5){
-                bottom: 17.5rem;
-            }
-            a:nth-child(6){
-                bottom: 21rem;
-            }
-            a:nth-child(7){
-                bottom: 24.5rem;
+            background: var(--fari-bg);
+            color: var(--fari-color);
+            font-size: 1.25rem;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgb(0 0 0 / 14%);
+            opacity: 0;
+            translate: 0 1rem;
+            scale: .6;
+            visibility: hidden;
+            transition: opacity 200ms var(--fari-ease), translate 200ms var(--fari-ease), scale 200ms var(--fari-ease), visibility 0s 200ms, filter 120ms var(--fari-ease);
+            transition-delay: calc(var(--i, 0) * 30ms);
+
+            &:hover {
+                filter: brightness(1.1);
             }
         }
     }
+
+    &.is-open,
+    &:focus-within {
+        .fari-list a {
+            opacity: 1;
+            translate: 0 0;
+            scale: 1;
+            visibility: visible;
+            transition-delay: calc(var(--i, 0) * 30ms), calc(var(--i, 0) * 30ms), calc(var(--i, 0) * 30ms), 0s, 0s;
+        }
+    }
+
+    &.is-open .fari-btn {
+        .ri-customer-service-2-fill {
+            opacity: 0;
+            rotate: 90deg;
+        }
+
+        .ri-close-line {
+            opacity: 1;
+            rotate: 0deg;
+        }
+    }
+
+    @media (hover: hover) {
+        &:hover .fari-list a {
+            opacity: 1;
+            translate: 0 0;
+            scale: 1;
+            visibility: visible;
+            transition-delay: calc(var(--i, 0) * 30ms), calc(var(--i, 0) * 30ms), calc(var(--i, 0) * 30ms), 0s, 0s;
+        }
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--fari-bg);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
+        }
+    }
+}
+
+/* Clear the bottom panel when both are used */
+body:has(.BottomPanel) #FarhadSocial {
+    inset-block-end: calc(6rem + env(safe-area-inset-bottom));
 }
