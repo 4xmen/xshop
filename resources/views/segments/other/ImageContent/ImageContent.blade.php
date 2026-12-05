@@ -1,14 +1,23 @@
-<section class="ImageContent live-setting" data-live="{{$data->area_name.'_'.$data->part}}" style="background-image: url('{{asset('upload/images/'.$data->area_name.'.'.$data->part.'.jpg')}}')" >
-
-    <div class="{{gfx()['container']}} justify-content-center d-flex align-items-end">
-        <div class="text-center">
-            <h1>
-                {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-            </h1>
-            {!! getSetting($data->area_name.'_'.$data->part.'_subtitle') !!}
-            <a href="{{getSetting($data->area_name.'_'.$data->part.'_link')}}" class="btn btn-primary">
-                {{getSetting($data->area_name.'_'.$data->part.'_btn')}}
-            </a>
+@php($key = $data->area_name.'_'.$data->part)
+@php($image = 'upload/images/'.$data->area_name.'.'.$data->part.'.jpg')
+<section class="ImageContent live-setting" data-live="{{$key}}">
+    <div class="{{gfx()['container']}}">
+        <div class="imc-frame">
+            @if(file_exists(public_path($image)))
+                <img class="imc-bg" src="{{asset($image)}}" alt="" loading="lazy">
+            @endif
+            <div class="imc-content">
+                <h2 class="imc-title">{{getSetting($key.'_title')}}</h2>
+                <div class="imc-text">
+                    {!! getSetting($key.'_subtitle') !!}
+                </div>
+                @if(!empty(getSetting($key.'_btn')))
+                    <a href="{{getSetting($key.'_link')}}" class="imc-btn">
+                        {{getSetting($key.'_btn')}}
+                        <i class="ri-arrow-right-line"></i>
+                    </a>
+                @endif
+            </div>
         </div>
     </div>
 </section>

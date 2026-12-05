@@ -1,17 +1,102 @@
+/* Local tokens */
 .SvgList {
-    // scss
-    text-align: center;
-    img{
-        width: 60%;
-        display: block;
-        margin: auto;
-        max-width: 128px;
+    --svl-accent: var(--xshop-primary);
+    --svl-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --svl-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+
+    /* Four feature tiles */
+    .svl-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
     }
-    h3{
-        font-size: 13pt;
-        margin: 1rem auto;
+
+    .svl-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        block-size: 100%;
+        padding: clamp(1.25rem, 3vw, 2rem) 1rem;
+        border-radius: 1rem;
+        background: var(--svl-surface);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+        color: inherit;
+        text-align: center;
+        text-decoration: none;
+        transition: box-shadow 200ms var(--svl-ease), translate 200ms var(--svl-ease);
+
+        &:hover {
+            box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+            translate: 0 -.25rem;
+
+            .svl-icon {
+                background: color-mix(in srgb, var(--svl-accent) 18%, transparent);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--svl-accent);
+            outline-offset: 3px;
+        }
     }
-    a{
-        color: var(--xshop-text);
+
+    .svl-icon {
+        display: grid;
+        place-items: center;
+        inline-size: clamp(3.5rem, 6vw, 4.5rem);
+        aspect-ratio: 1;
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--svl-accent) 10%, transparent);
+        transition: background-color 200ms var(--svl-ease);
+
+        img {
+            inline-size: 55%;
+            block-size: 55%;
+            object-fit: contain;
+        }
+    }
+
+    .svl-title {
+        display: -webkit-box;
+        margin: 0;
+        overflow: hidden;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.35;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    @media (max-width: 991.98px) {
+        .svl-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .svl-grid {
+            gap: .75rem;
+        }
+
+        .svl-item {
+            padding-inline: .75rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .svl-item,
+        .svl-icon {
+            transition: none;
+        }
+
+        .svl-item:hover {
+            translate: none;
+        }
     }
 }
