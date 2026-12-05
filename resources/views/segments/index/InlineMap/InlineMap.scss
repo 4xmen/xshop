@@ -1,12 +1,111 @@
-@import 'leaflet/dist/leaflet.css';
+/* Local tokens */
+.InlineMap {
+    --ilm-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --ilm-accent: var(--xshop-primary);
+    --ilm-ease: cubic-bezier(.2, 0, 0, 1);
 
-#InlineMap {
-    padding: 0;
-    margin: 0;
-    #mapContainer{
-        height: 400px;
-        &.dark-mode{
-            filter: invert(100%) hue-rotate(120deg) brightness(95%) contrast(90%);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+
+    .ilm-frame {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border-radius: 1.5rem;
+        background: var(--ilm-surface);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+    }
+
+    /* Map box, darker tiles in dark mode */
+    #mapContainer {
+        z-index: 0;
+        aspect-ratio: 21 / 8;
+        min-block-size: 18rem;
+        max-block-size: 70vh;
+        inline-size: 100%;
+
+        &.dark-mode .leaflet-tile-pane {
+            filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
         }
+    }
+
+    /* Title chip floating over the map */
+    .ilm-chip {
+        position: absolute;
+        z-index: 500;
+        inset-block-start: 1rem;
+        inset-inline-start: 4rem;
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        max-inline-size: calc(100% - 5rem);
+        min-block-size: 2.75rem;
+        padding-inline: 1rem;
+        border-radius: 999px;
+        background: var(--ilm-surface);
+        color: var(--xshop-text, #111);
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+        transition: translate 200ms var(--ilm-ease);
+
+        > .ri-map-pin-2-fill {
+            color: var(--ilm-accent);
+            font-size: 1.25rem;
+        }
+
+        span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .ilm-go {
+            opacity: .6;
+        }
+
+        .ilm-go:dir(rtl) {
+            transform: scaleX(-1);
+        }
+
+        &:hover {
+            translate: 0 -2px;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--ilm-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        #mapContainer {
+            aspect-ratio: 4 / 3;
+        }
+
+        .ilm-chip {
+            inset-block: auto 1rem;
+            inset-inline-start: 1rem;
+            max-inline-size: calc(100% - 2rem);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ilm-chip {
+            transition: none;
+
+            &:hover {
+                translate: none;
+            }
+        }
+    }
+
+    /* Map pin */
+    .ilm-pin {
+        display: grid;
+        place-items: center;
+        color: var(--ilm-accent);
+        font-size: 2.25rem;
+        line-height: 1;
+        filter: drop-shadow(0 4px 6px rgb(0 0 0 / 30%));
     }
 }

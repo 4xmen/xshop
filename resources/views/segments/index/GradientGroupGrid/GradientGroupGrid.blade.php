@@ -1,36 +1,30 @@
 <section class="GradientGroupGrid live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
-        <h1>
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h1>
-        <p>
-            {{getSetting($data->area_name.'_'.$data->part.'_subtitle')}}
-        </p>
-        <div class="row">
-            @foreach(getSubGroupSetting($part->area_name . '_' . $part->part.'_group') as $group)
-                <div class="col-lg-6 col-md-12">
-                    <div class="group-gradient-item">
-                        <div class="row">
-                            <div class="col-4 gg-img-container">
-                                <a href="{{$group->webUrl()}}">
-                                    <img src="{{$group->imgUrl()}}" class="float-end" alt="{{$group->name}}">
-                                </a>
-                            </div>
-                            <div class="col-8">
-                                <h3>
-                                    {{$group->name}}
-                                </h3>
-                                <p>
-                                    {{$group->subtitle}}
-                                </p>
-                                <a href="{{$group->webUrl()}}">
-                                    {{getSetting($data->area_name.'_'.$data->part.'_btn')}}
-                                </a>
-                            </div>
-                        </div>
 
+        {{-- Heading --}}
+        <div class="ggg-head">
+            <h2 class="ggg-title">{{getSetting($data->area_name.'_'.$data->part.'_title')}}</h2>
+            <p class="ggg-sub">{{getSetting($data->area_name.'_'.$data->part.'_subtitle')}}</p>
+        </div>
+
+        {{-- Gradient cards for each sub-group --}}
+        <div class="ggg-grid">
+            @foreach(getSubGroupSetting($part->area_name . '_' . $part->part.'_group') as $group)
+                <article class="ggg-card">
+                    <div class="ggg-media">
+                        <img src="{{$group->imgUrl()}}" alt="{{$group->name}}" loading="lazy">
                     </div>
-                </div>
+                    <div class="ggg-body">
+                        <h3 class="ggg-name">{{$group->name}}</h3>
+                        @if(!empty($group->subtitle))
+                            <p class="ggg-text">{{$group->subtitle}}</p>
+                        @endif
+                        <a class="ggg-link" href="{{$group->webUrl()}}">
+                            {{getSetting($data->area_name.'_'.$data->part.'_btn')}}
+                            <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </div>
+                </article>
             @endforeach
         </div>
     </div>

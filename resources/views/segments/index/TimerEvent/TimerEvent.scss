@@ -1,42 +1,124 @@
+/* Local tokens */
 .TimerEvent {
-    // scss
-    [class^='col']{
-        position: relative;
-    }
+    --tev-accent: var(--xshop-primary);
+    --tev-dark: var(--xshop-secondary);
+    --tev-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
 
-    #countdown{
-        position: absolute;
-        inset-inline-end: 1rem;
-        font-size: 25px;
-        width: 50px;
-        text-align: center;
-        top: 1rem;
-    }
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
 
-    #dcd,#hcd,#mcd,#scd{
-        position: relative;
-        margin-bottom: 2rem;
-        &:after{
-            font-size: 12px;
-            position: absolute;
-            top: 100%;
-            right: 0;
-            left: 0;
+    /* Card: photo beside the countdown */
+    .tev-card {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+        gap: clamp(1.5rem, 4vw, 3rem);
+        padding: clamp(1rem, 2vw, 1.25rem);
+        border-radius: 1.5rem;
+        background: var(--tev-surface);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+
+        &.is-text-only {
+            grid-template-columns: minmax(0, 1fr);
+            padding: clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+
+            .tev-countdown {
+                justify-content: center;
+            }
         }
     }
-    #dcd:after{
-        content: attr(data-text);
-    }
-    #hcd:after{
-        content: attr(data-text);
 
-    }
-    #mcd:after{
-        content: attr(data-text);
+    .tev-media {
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
 
+        img {
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+        }
     }
-    #scd:after{
-        content: attr(data-text);
 
+    .tev-body {
+        min-inline-size: 0;
+        padding-inline-end: clamp(0rem, 2vw, 1.5rem);
+    }
+
+    .tev-title {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+        font-weight: 700;
+        letter-spacing: -.01em;
+    }
+
+    /* Four boxes: days, hours, minutes, seconds */
+    .tev-countdown {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        margin-block-end: 1.5rem;
+    }
+
+    .tev-unit {
+        display: grid;
+        justify-items: center;
+        gap: .25rem;
+        min-inline-size: clamp(4.25rem, 10vw, 5.5rem);
+        padding: .875rem .5rem .75rem;
+        border-radius: 1rem;
+        background: var(--tev-dark);
+        color: #fff;
+
+        small {
+            opacity: .75;
+            font-size: .75rem;
+        }
+    }
+
+    .tev-num {
+        font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .tev-unit:last-child {
+        background: var(--tev-accent);
+    }
+
+    &.is-over .tev-unit {
+        opacity: .5;
+    }
+
+    /* Editor content */
+    .tev-text {
+        opacity: .8;
+        line-height: 1.7;
+
+        > :last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .tev-card {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .tev-body {
+            padding: 0 .25rem .5rem;
+        }
+
+        .tev-countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .5rem;
+        }
+
+        .tev-unit {
+            min-inline-size: 0;
+        }
     }
 }

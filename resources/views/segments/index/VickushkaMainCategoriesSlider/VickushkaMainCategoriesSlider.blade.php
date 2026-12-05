@@ -1,47 +1,49 @@
-<section class='VickushkaMainCategoriesSlider  live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php($mains = getMainCategory())
+<section class='VickushkaMainCategoriesSlider live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
-        <div class="row">
+        <h2 class="vik-title">{{getSetting($data->area_name.'_'.$data->part.'_title')}}</h2>
 
-            @foreach(getMainCategory() as $category)
-                <div class="col-md">
-
-                        <div class="v-main-category" data-id="#v-cat-{{$category->id}}">
-                            <img src="{{$category->svgUrl()}}" alt="svg {{$category->name}}">
-                            <h4 class="text-center">
-                                {{$category->name}}
-                            </h4>
-                        </div>
-                </div>
+        {{-- Main categories as tabs --}}
+        <div class="vik-tabs" role="tablist">
+            @foreach($mains as $k => $category)
+                <button type="button" class="vik-tab" role="tab" id="vik-tab-{{$category->id}}"
+                        aria-controls="v-cat-{{$category->id}}" aria-selected="{{$k == 0 ? 'true' : 'false'}}"
+                        @if($k > 0) tabindex="-1" @endif>
+                    <span class="vik-tab-icon"><img src="{{$category->svgUrl()}}" alt=""></span>
+                    <span class="vik-tab-name">{{$category->name}}</span>
+                </button>
             @endforeach
         </div>
 
-        <h2 class="text-center mb-5">
-            {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h2>
-
-        <div id="v-cats" class="text-center">
-            @foreach(getMainCategory() as $category)
-                <div class="v-item" id="v-cat-{{$category->id}}">
-                    <h3 class="mb-3">
-                        {{$category->name}}
-                    </h3>
-                    <h4 class="text-muted mb-4">
-                        {{$category->subtitle}}
-                    </h4>
-                    <div class="row">
-                        @foreach($category->children as $subCat)
-                            <div class="col-md-4">
-                                <a href="{{$subCat->webUrl()}}">
-                                    <img src="{{$subCat->imgUrl()}}" alt="{{$subCat->name}}" class="v-sub-img">
-                                    <h5>
-                                        {{$subCat->name}}
-                                    </h5>
-                                </a>
-                            </div>
-                        @endforeach
+        {{-- One panel of sub-categories per tab --}}
+        @foreach($mains as $k => $category)
+            <div class="vik-panel" id="v-cat-{{$category->id}}" role="tabpanel" aria-labelledby="vik-tab-{{$category->id}}"
+                 @if($k > 0) hidden @endif>
+                <div class="vik-panel-head">
+                    <div>
+                        <h3 class="vik-name">{{$category->name}}</h3>
+                        @if(!empty($category->subtitle))
+                            <p class="vik-sub">{{$category->subtitle}}</p>
+                        @endif
                     </div>
+                    <a class="vik-all" href="{{$category->webUrl()}}">
+                        {{__("Find more")}}
+                        <i class="ri-arrow-right-line"></i>
+                    </a>
                 </div>
-            @endforeach
-        </div>
+                @if($category->children->isNotEmpty())
+                    <ul class="vik-grid">
+                        @foreach($category->children as $subCat)
+                            <li>
+                                <a class="vik-item" href="{{$subCat->webUrl()}}">
+                                    <span class="vik-media"><img src="{{$subCat->imgUrl()}}" alt="" loading="lazy"></span>
+                                    <span class="vik-item-name">{{$subCat->name}}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+        @endforeach
     </div>
 </section>
