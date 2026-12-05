@@ -1,13 +1,80 @@
+/* Local tokens */
 .DefaultCreator {
-    // scss
-    h1{
-        font-size: 27px;
+    --dcr-accent: var(--xshop-primary);
+    --dcr-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --dcr-muted: color-mix(in srgb, var(--xshop-text, #111) 65%, transparent);
+
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+
+    /* Brand profile: logo tile beside name and story */
+    .dcr-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(1.25rem, 4vw, 2.5rem);
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+        border-radius: 1.5rem;
+        background:
+            radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--dcr-accent) 10%, transparent), transparent 70%),
+            var(--dcr-surface);
     }
-    h2{
-        font-size: 22px;
+
+    .dcr-logo {
+        display: grid;
+        place-items: center;
+        inline-size: clamp(6rem, 14vw, 10rem);
+        aspect-ratio: 1;
+        overflow: hidden;
+        padding: .75rem;
+        border-radius: 1.25rem;
+        background: #fff;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+
+        img {
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: contain;
+        }
+
+        &.is-empty {
+            background: var(--dcr-accent);
+            color: #fff;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+        }
     }
-    p{
-        text-align: justify;
-        line-height: 1.7em;
+
+    .dcr-body {
+        display: grid;
+        gap: .5rem;
+    }
+
+    .dcr-name {
+        margin: 0;
+        font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+        font-weight: 700;
+        letter-spacing: -.02em;
+        line-height: 1.15;
+    }
+
+    .dcr-subtitle {
+        margin: 0;
+        color: var(--dcr-accent);
+        font-weight: 600;
+    }
+
+    .dcr-text {
+        max-inline-size: 65ch;
+        margin: .25rem 0 0;
+        color: var(--dcr-muted);
+        line-height: 1.75;
+        white-space: pre-line;
+    }
+
+    @media (max-width: 575.98px) {
+        .dcr-card {
+            grid-template-columns: minmax(0, 1fr);
+            justify-items: start;
+        }
     }
 }

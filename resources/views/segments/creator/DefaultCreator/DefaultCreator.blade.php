@@ -1,19 +1,22 @@
-<section class="DefaultCreator live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
+@php($hasImage = !empty($creator->image))
+<section class="DefaultCreator live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
-        <div class="row">
-            <div class="col-md-4 pt-2">
-                <img src="{{$creator->imgUrl()}}" class="img-fluid" alt="{{$creator->name}}">
+        <div class="dcr-card">
+            <div class="dcr-logo @unless($hasImage) is-empty @endunless">
+                @if($hasImage)
+                    <img src="{{$creator->imgUrl()}}" alt="{{$creator->name}}">
+                @else
+                    <span aria-hidden="true">{{mb_substr($creator->name, 0, 1)}}</span>
+                @endif
             </div>
-            <div class="col-md-8 pt-3">
-                <h1>
-                    {{$creator->name}}
-                </h1>
-                <h2>
-                    {{$creator->subtitle}}
-                </h2>
-                <p>
-                    {{$creator->description}}
-                </p>
+            <div class="dcr-body">
+                <h1 class="dcr-name">{{$creator->name}}</h1>
+                @if(!empty($creator->subtitle))
+                    <p class="dcr-subtitle">{{$creator->subtitle}}</p>
+                @endif
+                @if(!empty($creator->description))
+                    <p class="dcr-text">{{$creator->description}}</p>
+                @endif
             </div>
         </div>
     </div>
