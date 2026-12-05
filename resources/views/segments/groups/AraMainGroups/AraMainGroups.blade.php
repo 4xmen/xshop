@@ -1,34 +1,40 @@
-<section class='AraMainGroups live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php
+    $key = $data->area_name.'_'.$data->part;
+    $main = getGroupBySetting($key.'_group');
+    $children = getSubGroupSetting($key.'_group');
+@endphp
+<section class="AraMainGroups live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <h1>
-            {{getSetting($data->area->name.'_'.$data->part.'_title')}}
-        </h1>
-        <p>
-            {{getGroupBySetting($data->area->name.'_'.$data->part.'_group')->subtitle}}
-        </p>
-        <div class="ara-row">
-            @foreach(getSubGroupSetting($data->area->name.'_'.$data->part.'_group') as $group)
-                <div class="ara-group">
-                    <a href="{{$group->webUrl()}}">
-
-                        <img src="{{$group->imgUrl()}}" class="img-fluid" alt=" {{$group->name}}">
-                        <div class="ara-data">
-                            <h3>
-                                {{$group->name}}
-                            </h3>
-                            <p>
-                                {{$group->subtitle}}
-                            </p>
-                        </div>
-                    </a>
-                </div>
+        <div class="ara-head">
+            <h2 class="ara-title">{{getSetting($key.'_title')}}</h2>
+            @if($main?->subtitle)
+                <p class="ara-desc">{{$main->subtitle}}</p>
+            @endif
+        </div>
+        <div class="ara-grid">
+            @foreach($children as $group)
+                <article class="ara-card">
+                    <div class="ara-media">
+                        <img src="{{$group->imgUrl()}}" alt="" loading="lazy">
+                    </div>
+                    <div class="ara-body">
+                        <h3 class="ara-name">
+                            <a href="{{$group->webUrl()}}">{{$group->name}}</a>
+                        </h3>
+                        @if($group->subtitle)
+                            <p class="ara-sub">{{$group->subtitle}}</p>
+                        @endif
+                    </div>
+                </article>
             @endforeach
         </div>
-
-        <div class="mt-3 text-center">
-            <a href="{{getGroupBySetting($data->area->name.'_'.$data->part.'_group')->webUrl()}}" class="btn btn-outline-primary">
-                {{getSetting($data->area->name.'_'.$data->part.'_title')}}
-            </a>
-        </div>
+        @if($main)
+            <div class="ara-foot">
+                <a href="{{$main->webUrl()}}" class="ara-more">
+                    {{getSetting($key.'_title')}}
+                    <i class="ri-arrow-right-line"></i>
+                </a>
+            </div>
+        @endif
     </div>
 </section>
