@@ -1,21 +1,23 @@
-<section class='GridGallery  live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php
+    $key = $data->area_name.'_'.$data->part;
+    $galleries = \App\Models\Gallery::where('status', 1)->orderBy('id')->limit((int) getSetting($key.'_limit') ?: 3)->get();
+@endphp
+<section class="GridGallery live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <h1>
-            {{ getSetting($data->area_name.'_'.$data->part.'_title')}}
-        </h1>
-        <div class="row">
-            @foreach(\App\Models\Gallery::where('status',1)->orderBy('id')->limit( getSetting($data->area_name.'_'.$data->part.'_limit'))->get() as $gallery)
-                <div class="col-md p-1">
-                    <a class="gallery-grid" href="{{$gallery->webUrl()}}">
-
-                        <img src="{{$gallery->imgUrl()}}" alt="{{$gallery->title}}" loading="lazy">
-                        <h4>
-                            <span>
-                                {{$gallery->title}}
-                            </span>
-                        </h4>
-                    </a>
-                </div>
+        <div class="ggl-head">
+            <h2 class="ggl-title">{{getSetting($key.'_title')}}</h2>
+            <a href="{{route('client.galleries')}}" class="ggl-more">
+                {{__("Find more")}}
+                <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
+        <div class="ggl-grid">
+            @foreach($galleries as $gallery)
+                <a class="ggl-item" href="{{$gallery->webUrl()}}">
+                    <img src="{{$gallery->imgUrl()}}" alt="" loading="lazy">
+                    <span class="ggl-icon" aria-hidden="true"><i class="ri-gallery-line"></i></span>
+                    <h3 class="ggl-name">{{$gallery->title}}</h3>
+                </a>
             @endforeach
         </div>
     </div>
