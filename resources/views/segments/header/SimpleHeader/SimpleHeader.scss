@@ -1,50 +1,74 @@
+/* Local tokens */
 .SimpleHeader {
-
-    overflow: hidden;
+    --sh-text: var(--xshop-text);
+    --sh-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
+    --sh-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
+    --sh-tint: color-mix(in srgb, var(--xshop-primary) 8%, var(--xshop-background));
+    --sh-glow: color-mix(in srgb, var(--xshop-primary) 22%, transparent);
+    --sh-glow2: color-mix(in srgb, var(--xshop-secondary) 18%, transparent);
 
     position: relative;
-    background: var(--xshop-background);
-    border-bottom: 2px solid var(--xshop-primary);;
-    .container, .container-fluid {
-        padding: 3rem;
-        position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(180deg, var(--sh-tint), var(--xshop-background));
+    border-block-end: 1px solid var(--sh-line);
+    color: var(--sh-text);
 
-        h1{
-            color: var(--xshop-primary);
-            font-weight: 200;
-        }
-
-        h2{
-            opacity: .3;
-            position: absolute;
-            top: 35%;
-            inset-inline-end: 10%;
-            font-weight: 300;
-            overflow: hidden;
-            width: 50%;
-        }
-    }
-
-    &:after {
-        content:' ';
-        width: 25vw;
-        height: 25vw;
-        background: var(--xshop-primary);
+    /* Soft color glows at the end side */
+    &::before,
+    &::after {
+        content: '';
         position: absolute;
-        top: -10vw;
+        z-index: -1;
         border-radius: 50%;
-        inset-inline-end: 10%;
-        opacity: .3;
+        filter: blur(48px);
+        pointer-events: none;
     }
-}
 
+    &::before {
+        inline-size: 22rem;
+        block-size: 22rem;
+        inset-block-start: -10rem;
+        inset-inline-end: 8%;
+        background: var(--sh-glow);
+    }
 
-/*-1000px width*/
-@media (max-width: 1000px) {
-    .SimpleHeader{
-        &:after{
-            height: 24vh;
-            width: 25vh;
-        }
+    &::after {
+        inline-size: 14rem;
+        block-size: 14rem;
+        inset-block-end: -8rem;
+        inset-inline-end: 28%;
+        background: var(--sh-glow2);
+    }
+
+    .sh-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .75rem;
+        padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .sh-accent {
+        inline-size: 2.5rem;
+        block-size: .25rem;
+        border-radius: 1rem;
+        background: linear-gradient(90deg, var(--xshop-primary), var(--xshop-secondary));
+    }
+
+    .sh-title {
+        margin: 0;
+        font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -.01em;
+    }
+
+    .sh-subtitle {
+        margin: 0;
+        max-inline-size: 40rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--sh-muted);
     }
 }

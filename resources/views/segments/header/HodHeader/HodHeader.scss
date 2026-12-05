@@ -1,43 +1,99 @@
+/* Local tokens */
 .HodHeader {
-    // scss
-    overflow: visible;
-    background: linear-gradient( 45deg, var(--xshop-primary), var(--xshop-secondary) 100%);
-    color: var(--xshop-diff);
-    padding: 4.5rem 0 1rem;
+    --hh-text: var(--xshop-diff);
+    --hh-card: color-mix(in srgb, var(--xshop-background) 92%, transparent);
+    --hh-shadow: 0 12px 32px rgb(0 0 0 / 16%);
+    --hh-overlap: 2.5rem;
+
     position: relative;
+    isolation: isolate;
+    background: linear-gradient(135deg, var(--xshop-primary), var(--xshop-secondary));
+    color: var(--hh-text);
+    margin-block-end: var(--hh-overlap);
 
-    &:before{
-        content: ' ';
-        background-image: var(--hod-img);
+    /* Pattern image over the gradient */
+    &::before {
+        content: '';
         position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        width: 100%;
-        height: 100%;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--hod-img);
+        opacity: .35;
+        pointer-events: none;
     }
 
-    h1,h2{
-        font-weight: 400;
-        max-height: 1.5em;
-        overflow: hidden;
+    .hh-inner {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding-block: clamp(2.5rem, 6vw, 4.5rem) 0;
     }
-    #hod-logo {
-        padding: 2rem;
-        background: #ffffff99;
-        position: relative;
-        z-index: 5;
-        display: inline-block;
-        margin-bottom: -40px;
-        border-radius: var(--xshop-border-radius);
-        margin-top: 1rem;
+
+    .hh-text {
+        min-inline-size: 0;
+        padding-block-end: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .hh-title {
+        margin: 0;
+        font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+        font-weight: 700;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .hh-subtitle {
+        margin: .5rem 0 0;
+        max-inline-size: 40rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        opacity: .85;
+    }
+
+    /* Logo card hanging over the next section */
+    .hh-logo {
+        flex: none;
+        display: grid;
+        place-items: center;
+        padding: 1.25rem 1.5rem;
+        margin-block-end: calc(var(--hh-overlap) * -1);
+        border-radius: 1rem;
+        background: var(--hh-card);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--hh-shadow);
+        transition: transform 200ms cubic-bezier(.2, 0, 0, 1);
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+
         img {
-            height: 75px;
+            display: block;
+            block-size: 4rem;
+            inline-size: auto;
+            max-inline-size: 10rem;
+            object-fit: contain;
         }
     }
 
-    + .content{
-        padding-top: 2rem;
+    :focus-visible {
+        outline: 2px solid var(--hh-text);
+        outline-offset: 2px;
+    }
+}
+
+/* Mobile: smaller logo card */
+@media (max-width: 767.98px) {
+    .HodHeader {
+        --hh-overlap: 1.75rem;
+
+        .hh-logo {
+            padding: .75rem 1rem;
+
+            img {
+                block-size: 2.75rem;
+            }
+        }
     }
 }
