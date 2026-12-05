@@ -1,16 +1,20 @@
-<section class='ProductGridSidebar content live-setting' data-live="{{$data->area_name.'_'.$data->part}}"
-         id="product-list-view">
+@php($key = $data->area_name.'_'.$data->part)
+<section class="ProductGridSidebar content live-setting" data-live="{{$key}}" id="product-list-view">
     <div class="{{gfx()['container']}}">
-        <h1>
-            {{$title}}
-        </h1>
-        <div class="row">
-            @if(!getSetting($data->area_name.'_'.$data->part.'_invert'))
-                <div class="col-lg-3 p-lg-1 pt-lg-0">
-                    @include('segments.products_page.ProductGridSidebar.inc.product-sidebar')
-                </div>
-            @endif
-            <div class="col-lg-9">
+        {{-- Title row, when no default header shows it --}}
+        @if(!findArea($data->area_name)?->use_default)
+            <header class="pgs-head">
+                <h1 class="pgs-title">{{$title}}</h1>
+                <span class="pgs-count">{{number_format($products->total())}} {{__("Products")}}</span>
+            </header>
+        @endif
+
+        <div class="pgs-layout @if(getSetting($key.'_invert')) is-inverted @endif">
+            <div class="pgs-aside">
+                @include('segments.products_page.ProductGridSidebar.inc.product-sidebar')
+            </div>
+
+            <div class="pgs-main">
                 <div class="row" id="list-row">
                     @foreach($products as $product)
                         <div class="{{getSetting('grid-class')}}">
@@ -19,13 +23,7 @@
                     @endforeach
                 </div>
                 @include('website.inc.website-lazy-pagination',['items' => $products])
-
             </div>
-            @if(getSetting($data->area_name.'_'.$data->part.'_invert'))
-                <div class="col-lg-3">
-                    @include('segments.products_page.ProductGridSidebar.inc.product-sidebar')
-                </div>
-            @endif
         </div>
     </div>
 </section>
