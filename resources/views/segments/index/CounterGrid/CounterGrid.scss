@@ -1,16 +1,80 @@
-#CounterGrid {
-    padding: 4rem;
-    background: var(--xshop-secondary);
-    color: var(--xshop-diff);
-    text-align: center;
-    i{
-        font-size: 128px;
-        display: block;
-        margin: .5rem auto;
-        -webkit-text-stroke: 6px  var(--xshop-secondary);
+/* Local tokens */
+.CounterGrid {
+    --cgr-bg: var(--xshop-secondary);
+    --cgr-on: var(--xshop-diff2, #fff);
+
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--cgr-bg);
+    color: var(--cgr-on);
+
+    /* Grid with thin dividers between stats */
+    .cgr-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
     }
 
-    .grid-counter{
-        font-size: 35px;
+    .cgr-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .5rem;
+        padding: 1rem 1.25rem;
+        text-align: center;
+
+        & + .cgr-item {
+            border-inline-start: 1px solid color-mix(in srgb, var(--cgr-on) 22%, transparent);
+        }
+    }
+
+    .cgr-icon {
+        display: grid;
+        place-items: center;
+        inline-size: 3.5rem;
+        block-size: 3.5rem;
+        margin-block-end: .25rem;
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--cgr-on) 14%, transparent);
+        font-size: 1.75rem;
+    }
+
+    .cgr-number {
+        font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -.02em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .cgr-label {
+        margin: 0;
+        opacity: .85;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    @media (max-width: 991.98px) {
+        .cgr-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            row-gap: 1rem;
+        }
+
+        .cgr-item:nth-child(odd) {
+            border-inline-start: 0;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .cgr-item {
+            padding-inline: .5rem;
+        }
+
+        .cgr-icon {
+            inline-size: 3rem;
+            block-size: 3rem;
+            font-size: 1.5rem;
+        }
     }
 }

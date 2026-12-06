@@ -1,52 +1,37 @@
-import {tns} from "tiny-slider/src/tiny-slider";
-
-var curvePostSlider ;
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('#curve-slider-post')?.forEach(function (el) {
-        if (el.classList.contains('.tns-slider')){
-            console.log('ignore');
-            return 'ignore';
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.CurvePosts').forEach(function (root) {
+        const rail = root.querySelector('.crp-rail');
+        const prev = root.querySelector('.crp-prev');
+        const next = root.querySelector('.crp-next');
+        if (!rail || !prev || !next) {
+            return;
         }
-        curvePostSlider = tns({
-            container: el,
-            responsive:{
-                560:{
-                    items: 1.5,
-                },
-                1000:{
-                    items: 3.5,
-                },
-                1400:{
-                    items: 5.5,
-                },
 
-            },
-            // edgePadding: 50,
-            autoplay: true,
-            autoplayButton: false,
-            mouseDrag: true,
-            prevButton: false,
-            nextButton: false,
-            autoplayTimeout: 8000,
-            center: true,
-            nav: true,
-            loop:true,
+        /* Scroll one card at a time, mirrored in RTL */
+        const step = function (dir) {
+            const item = rail.querySelector('.crp-item');
+            const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+            const size = item ? item.getBoundingClientRect().width + gap : rail.clientWidth;
+            const rtl = getComputedStyle(rail).direction === 'rtl';
+            rail.scrollBy({left: size * dir * (rtl ? -1 : 1)});
+        };
+        prev.addEventListener('click', function () {
+            step(-1);
         });
-    });
-    //
-    document.querySelector('#crp-nxt')?.addEventListener('click',function () {
-        if (document.documentElement.getAttribute('dir') === 'rtl'){
-            curvePostSlider.goTo('prev');
-        }else{
-            curvePostSlider.goTo('next');
-        }
-    });
-    document.querySelector('#crp-prv')?.addEventListener('click',function () {
-        if (document.documentElement.getAttribute('dir') !== 'rtl'){
-            curvePostSlider.goTo('prev');
-        }else{
-            curvePostSlider.goTo('next');
-        }
+        next.addEventListener('click', function () {
+            step(1);
+        });
+
+        /* Disable arrows at the ends, hide them when nothing overflows */
+        const sync = function () {
+            const max = rail.scrollWidth - rail.clientWidth;
+            const pos = Math.abs(rail.scrollLeft);
+            root.querySelector('.crp-arrows').classList.toggle('is-hidden', max < 2);
+            prev.disabled = pos < 2;
+            next.disabled = pos > max - 2;
+        };
+        rail.addEventListener('scroll', sync, {passive: true});
+        new ResizeObserver(sync).observe(rail);
+        sync();
     });
 });

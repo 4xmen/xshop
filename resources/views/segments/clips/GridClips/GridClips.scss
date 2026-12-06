@@ -1,129 +1,124 @@
+/* Local tokens */
 .GridClips {
-    // scss
-    padding: 3rem 0;
+    --gcl-media: color-mix(in srgb, var(--xshop-text) 6%, var(--xshop-background, #fff));
+    --gcl-accent: var(--xshop-primary);
+    --gcl-on-accent: var(--xshop-diff, #fff);
+    --gcl-ease: cubic-bezier(.2, 0, 0, 1);
 
-    .grid-video-container {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+
+    /* Bento: one large, three small */
+    .gcl-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-        grid-template-rows: repeat(2, 1fr);
-        height: 70vh; // Set the height of the grid
-        width: 100%; // Full width of the container
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(2, clamp(10rem, 18vw, 15rem));
+        gap: 1rem;
     }
 
-    .grid-clip-item {
-        border-radius: var(--xshop-border-radius);
-        overflow: hidden;
+    .gcl-item {
         position: relative;
+        display: block;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: var(--gcl-media);
+        color: #fff;
+        text-decoration: none;
 
-        i{
-            position: absolute;
-            top: 1rem;
-            inset-inline-end: 1rem;
-            z-index: 3;
-            padding: .3rem;
-            background: #ffffff66;
-            font-size: 30px;
-            display: inline-block;
-            border-radius: var(--xshop-border-radius);
-            backdrop-filter: blur(7px);
-        }
-        h3{
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            text-align: center;
-            background: var(--xshop-diff);
-            padding: 1rem;
-            background: #ffffff66;
-            color: black;
-            backdrop-filter: blur(7px);
-            opacity: 0;
-            transition: 400ms;
-            transform: translateY(-50%);
-        }
-        img {
-            object-fit: cover;
-            transition: 400ms;
-            width: 100%;
-            height: 100%;
-        }
+        &:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
 
-        &:hover{
-            h3{
-                opacity: 1;
-            }
-
-            img{
-                transform: rotateZ(3deg) scale(1.3) ;
-                filter: contrast(1.7) grayscale(.75);
+            .gcl-name {
+                font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem);
             }
         }
 
-        // First item (half of the grid)
-        &:nth-child(1) {
-            grid-column: 1 / 3; // Span columns 1 and 2
-            grid-row: 1 / 3; // First row
-        }
-
-        // Second item (25% width, 50% height)
-        &:nth-child(2) {
-            grid-column: 3; // Third column
-            grid-row: 1 / 2; // First row
-        }
-
-        // Third item (25% width, 50% height)
-        &:nth-child(3) {
-            grid-column: 3; // Fourth column
-            grid-row: 2 / 3; // First row
-        }
-
-        // Fourth item (full height, 25% width)
         &:nth-child(4) {
-            grid-column: 4; // Third column
-            grid-row: 1 / 3; // Second row
+            grid-column: span 2;
+        }
+
+        img {
+            position: absolute;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            transition: transform 320ms var(--gcl-ease);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / 78%));
+        }
+
+        &:hover img {
+            transform: scale(1.05);
+        }
+
+        &:hover .gcl-badge {
+            background: var(--gcl-accent);
+            color: var(--gcl-on-accent);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--gcl-accent);
+            outline-offset: 3px;
         }
     }
 
-    /*-992px width*/
-    @media (max-width: 992px) {
+    .gcl-badge {
+        position: absolute;
+        inset-block-start: .75rem;
+        inset-inline-end: .75rem;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 24%);
+        font-size: 1.25rem;
+        backdrop-filter: blur(8px);
+        transition: background-color 120ms var(--gcl-ease), color 120ms var(--gcl-ease);
+    }
 
-        .grid-video-container {
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            grid-template-rows: repeat(4, 1fr);
+    .gcl-name {
+        position: absolute;
+        inset-inline: 1rem;
+        inset-block-end: 1rem;
+        z-index: 1;
+        display: -webkit-box;
+        margin: 0;
+        overflow: hidden;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.4;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    @media (max-width: 767.98px) {
+        .gcl-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: none;
+            grid-auto-rows: 11rem;
         }
 
-        .grid-clip-item {
-
-            // First item (half of the grid)
-            &:nth-child(1) {
-                grid-column: 1 / 5; // Span columns 1 and 2
-                grid-row: 1 / 3; // First row
-            }
-
-            // Second item (25% width, 50% height)
-            &:nth-child(2) {
-                grid-column: 1  / 3; // Third column
-                grid-row: 3 / 4; // First row
-            }
-
-            // Third item (25% width, 50% height)
-            &:nth-child(3) {
-                grid-column: 1 / 3; // Fourth column
-                grid-row: 4 / 5; // First row
-            }
-
-            // Fourth item (full height, 25% width)
-            &:nth-child(4) {
-                grid-column:  3 / 5; // Third column
-                grid-row: 3 / 5; // Second row
-            }
+        .gcl-item:first-child {
+            grid-row: span 1;
         }
 
-        h3{
-            font-size: 17px;
+        .gcl-item:first-child,
+        .gcl-item:nth-child(4) {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
         }
     }
 }

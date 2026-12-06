@@ -1,24 +1,38 @@
-<section id='ParallaxSlider' class=' live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div id="ParallaxSliderTns">
-        @foreach(\App\Models\Slider::where('status',1)->get() as $slider)
-            <div>
-                <div class="parallax-slider" data-bg="{{$slider->imgUrl()}}"></div>
-                <div class="parallax-slide-item">
-                    <div class="main-content main-dir" >
-                        {!! $slider->body !!}
-                        <br>
-                        <p class="text-center">
-                            {{$slider->dataz[$data->area_name.'_'.$data->part.'_subtitle']}}
-                            <br>
-                            <a class="btn btn-outline-dark mt-5"
-                               href="{{fixUrlLang($slider->dataz[$data->area_name.'_'.$data->part.'_link'])}}">
-                                {{$slider->dataz[$data->area_name.'_'.$data->part.'_btn']}}
-                            </a>
-                        </p>
+@php($psKey = $data->area_name.'_'.$data->part)
+@php($psSlides = \App\Models\Slider::where('status',1)->get())
+<section class="ParallaxSlider live-setting" data-live="{{$psKey}}">
+    <div class="ps-track">
+        @foreach($psSlides as $slider)
+            @php($psData = $slider->dataz)
+            <div class="ps-slide">
+                <div class="ps-frame">
+                    <div class="ps-bg" style="background-image: url('{{$slider->imgUrl()}}')" role="img"
+                         aria-label="{{strip_tags($slider->body)}}"></div>
+                    <div class="{{gfx()['container']}} ps-inner">
+                        <div class="ps-card">
+                            <div class="ps-body">
+                                {!! $slider->body !!}
+                            </div>
+                            @if(!empty($psData[$psKey.'_subtitle'] ?? null))
+                                <p class="ps-subtitle">{{$psData[$psKey.'_subtitle']}}</p>
+                            @endif
+                            @if(!empty($psData[$psKey.'_btn'] ?? null))
+                                <a class="ps-cta" href="{{fixUrlLang($psData[$psKey.'_link'] ?? '/')}}">
+                                    {{$psData[$psKey.'_btn']}}
+                                    <i class="ri-arrow-right-line"></i>
+                                </a>
+                            @endif
+                        </div>
                     </div>
                 </div>
             </div>
         @endforeach
     </div>
+    @if($psSlides->count() > 1)
+        <div class="ps-dots">
+            @foreach($psSlides as $slider)
+                <button type="button" class="ps-dot" aria-label="{{__('Slide')}} {{$loop->iteration}}"></button>
+            @endforeach
+        </div>
+    @endif
 </section>
-

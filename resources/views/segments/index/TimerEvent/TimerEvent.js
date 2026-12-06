@@ -1,37 +1,38 @@
-function startCountdown(unixTimestamp) {
-
-    function updateCountdown() {
-        const now = Math.floor(Date.now() / 1000); // Current time in seconds
-        const remainingTime = unixTimestamp - now;
-
-        if (remainingTime <= 0) {
-            clearInterval(interval);
-        } else {
-            const seconds = remainingTime % 60;
-            const minutes = Math.floor((remainingTime / 60) % 60);
-            const hours = Math.floor((remainingTime / 3600) % 24);
-            const days = Math.floor(remainingTime / 86400);
-
-            document.querySelector('#dcd').innerText = numFixer(days);
-            document.querySelector('#hcd').innerText = numFixer(hours);
-            document.querySelector('#mcd').innerText = numFixer(minutes);
-            document.querySelector('#scd').innerText = numFixer(seconds);
+/* Count down to the event's unix timestamp */
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.TimerEvent').forEach(function (root) {
+        const input = root.querySelector('.tev-time');
+        const end = input ? parseInt(input.value, 10) : NaN;
+        const box = root.querySelector('.tev-countdown');
+        if (!box) {
+            return;
         }
-    }
+        if (Number.isNaN(end)) {
+            box.remove();
+            return;
+        }
 
-    updateCountdown(); // Initial call to display immediately
-    const interval = setInterval(updateCountdown, 1000);
-}
+        const nums = {};
+        root.querySelectorAll('.tev-num').forEach(function (el) {
+            nums[el.dataset.unit] = el;
+        });
+        const pad = function (n) {
+            return String(n).padStart(2, '0');
+        };
 
-function numFixer(x) {
-    if (x < 10) {
-        return '0' + x;
-    }
-    return x.toString();
-}
-
-window.addEventListener('load', function () {
-    if  (document.querySelector('#count-down-time-timestamp') != null){
-    startCountdown(parseInt(document.querySelector('#count-down-time-timestamp').value));
-    }
+        let timer;
+        const tick = function () {
+            const left = Math.max(end - Math.floor(Date.now() / 1000), 0);
+            nums.d.textContent = pad(Math.floor(left / 86400));
+            nums.h.textContent = pad(Math.floor(left / 3600) % 24);
+            nums.m.textContent = pad(Math.floor(left / 60) % 60);
+            nums.s.textContent = pad(left % 60);
+            if (left === 0) {
+                root.classList.add('is-over');
+                clearInterval(timer);
+            }
+        };
+        tick();
+        timer = setInterval(tick, 1000);
+    });
 });

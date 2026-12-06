@@ -1,51 +1,118 @@
+/* Local tokens */
 .ProductsSlider {
-    // scss
-    position: relative;
+    --ps-text: var(--xshop-text);
+    --ps-accent: var(--xshop-primary);
+    --ps-on-accent: var(--xshop-diff, #fff);
+    --ps-line: color-mix(in srgb, var(--xshop-text) 12%, transparent);
+    --ps-surface: color-mix(in srgb, var(--xshop-primary) 5%, var(--xshop-background, #fff));
+    --ps-gap: clamp(.75rem, 2vw, 1.5rem);
+    --ps-per-view: 4;
+    --ps-ease: cubic-bezier(.2, 0, 0, 1);
 
-    h1{
-        font-size: 30px;
-        font-weight: 300;
-        text-align: center;
-        margin-bottom: 1rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--ps-surface);
+    color: var(--ps-text);
+
+    /* Heading */
+    .ps-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-block-end: clamp(1.25rem, 3vw, 2rem);
     }
 
-    background: #00000011;
-    padding: 4rem 0 2rem;
+    .ps-title {
+        margin: 0;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+        font-weight: 700;
+        letter-spacing: -.01em;
+    }
 
-    .slider-content{
-        padding: 1rem .5rem;
-        margin-bottom: 2rem;
+    .ps-arrows {
+        display: flex;
+        flex: none;
+        gap: .5rem;
 
-        img{
-            height: 40vh;
-            object-fit: cover;
+        button {
+            display: grid;
+            place-items: center;
+            inline-size: 2.5rem;
+            block-size: 2.5rem;
+            padding: 0;
+            border: 1px solid var(--ps-line);
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+            color: inherit;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: background-color 120ms var(--ps-ease), color 120ms var(--ps-ease), border-color 120ms var(--ps-ease), opacity 120ms var(--ps-ease);
+
+            &:hover:not(:disabled) {
+                border-color: var(--ps-accent);
+                background: var(--ps-accent);
+                color: var(--ps-on-accent);
+            }
+
+            &:disabled {
+                opacity: .4;
+                cursor: default;
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--ps-accent);
+                outline-offset: 2px;
+            }
+
+            i:dir(rtl) {
+                transform: scaleX(-1);
+            }
         }
     }
 
-    .tns-nav{
-        position: absolute;
-        display: flex !important;
-        width: 200px;
-        left: 50%;
-        height: 50px;
-        bottom: .5rem;
-        transform: translateX(-50%);
+    .ps-arrows.is-hidden {
+        display: none;
+    }
 
-        align-items: center;
-        justify-content: space-evenly;
-        button{
-            display: inline-block;
-            margin: 3px;
-            width: 10px;
-            height: 10px;
-            border-radius: var(--xshop-border-radius);
-            background: #ffffff;
-            border: 0;
+    /* Rail */
+    .ps-rail {
+        display: grid;
+        grid-auto-columns: calc((100% - var(--ps-gap) * (var(--ps-per-view) - 1)) / var(--ps-per-view));
+        grid-auto-flow: column;
+        gap: var(--ps-gap);
+        margin-block: -1rem;
+        padding-block: 1rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
         }
+    }
 
-        .tns-nav-active{
+    .ps-item {
+        min-inline-size: 0;
+        scroll-snap-align: start;
+    }
 
-            background: var(--xshop-primary);
+    @media (max-width: 1199.98px) {
+        --ps-per-view: 3;
+    }
+
+    @media (max-width: 991.98px) {
+        --ps-per-view: 2.3;
+    }
+
+    @media (max-width: 575.98px) {
+        --ps-per-view: 1.6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ps-rail {
+            scroll-behavior: auto;
         }
     }
 }

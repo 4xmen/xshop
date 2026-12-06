@@ -1,11 +1,13 @@
-<section class='ProductGrid content live-setting' data-live="{{$data->area_name.'_'.$data->part}}" id="product-list-view">
+<section class="ProductGrid content live-setting" data-live="{{$data->area_name.'_'.$data->part}}" id="product-list-view">
     <div class="{{gfx()['container']}}">
-        <h1>
-            {{$title}}
-        </h1>
+        <header class="pgd-head">
+            <h1 class="pgd-title">{{$title}}</h1>
+            <span class="pgd-count">{{number_format($products->total())}} {{__("Products")}}</span>
+        </header>
+
         <div class="row" id="list-row">
             @foreach($products as $product)
-                <div class="col-md-4 p-2">
+                <div class="{{getSetting('grid-class')}}">
                     @include(\App\Models\Area::where('name','product-grid')->first()->defPart(),compact('product'))
                 </div>
             @endforeach

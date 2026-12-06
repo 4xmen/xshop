@@ -1,42 +1,221 @@
+/* Local tokens */
 .MainCategoriesSlider {
-    // scss
-    h1{
-        font-size: 25px;
-        font-weight: 400;
+    --mcs-accent: var(--xshop-primary);
+    --mcs-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --mcs-gap: clamp(.75rem, 2vw, 1.25rem);
+    --mcs-per-view: 4;
+    --mcs-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+
+    /* Heading */
+    .mcs-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-block-end: clamp(1.25rem, 3vw, 2rem);
     }
-    padding: 3rem 0;
-    border-radius: var(--xshop-border-radius);
-    overflow: hidden;
 
-    .main-category{
+    .mcs-title {
+        margin: 0;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+        font-weight: 700;
+        letter-spacing: -.01em;
+    }
+
+    .mcs-arrows {
+        display: flex;
+        flex: none;
+        gap: .5rem;
+
+        button {
+            display: grid;
+            place-items: center;
+            inline-size: 2.5rem;
+            block-size: 2.5rem;
+            padding: 0;
+            border: 1px solid color-mix(in srgb, var(--xshop-text, #111) 18%, transparent);
+            border-radius: 50%;
+            background: var(--mcs-surface);
+            color: inherit;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: background-color 120ms var(--mcs-ease), color 120ms var(--mcs-ease), opacity 120ms var(--mcs-ease);
+
+            &:hover:not(:disabled) {
+                border-color: var(--mcs-accent);
+                background: var(--mcs-accent);
+                color: #fff;
+            }
+
+            &:disabled {
+                opacity: .4;
+                cursor: default;
+            }
+
+            i:dir(rtl) {
+                transform: scaleX(-1);
+            }
+        }
+    }
+
+    .mcs-arrows.is-hidden {
+        display: none;
+    }
+
+    /* Rail */
+    .mcs-rail {
+        display: grid;
+        grid-auto-columns: calc((100% - var(--mcs-gap) * (var(--mcs-per-view) - 1)) / var(--mcs-per-view));
+        grid-auto-flow: column;
+        gap: var(--mcs-gap);
+        padding-block: .5rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    /* Tile: square photo, name and product count under it */
+    .mcs-item {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: .75rem;
+        min-inline-size: 0;
+        padding: .625rem .625rem 1rem;
+        border-radius: 1.5rem;
+        background: var(--mcs-surface);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+        scroll-snap-align: start;
+        transition: translate 200ms var(--mcs-ease), box-shadow 200ms var(--mcs-ease);
+
+        &:hover {
+            translate: 0 -.25rem;
+            box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+
+            img {
+                transform: scale(1.05);
+            }
+
+            .mcs-go {
+                background: var(--mcs-accent);
+                color: #fff;
+            }
+        }
+    }
+
+    .mcs-media {
+        grid-column: 1 / -1;
+        aspect-ratio: 1;
         overflow: hidden;
-        display: block;
-        width: 100%;
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--xshop-text, #111) 5%, transparent);
 
-        img{
-            width: 100%;
-            height: 400px;
+        img {
+            inline-size: 100%;
+            block-size: 100%;
             object-fit: cover;
-            position: relative;
-            z-index: 5;
-            transition: 500ms;
+            transition: transform 320ms var(--mcs-ease);
+        }
+    }
+
+    .mcs-text {
+        min-inline-size: 0;
+        padding-inline-start: .375rem;
+    }
+
+    .mcs-name {
+        margin: 0 0 .125rem;
+        overflow: hidden;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: 1.5rem;
+            }
+
+            &:focus-visible {
+                outline: none;
+
+                &::after {
+                    outline: 2px solid var(--mcs-accent);
+                    outline-offset: 2px;
+                }
+            }
+        }
+    }
+
+    .mcs-count {
+        opacity: .6;
+        font-size: .875rem;
+    }
+
+    .mcs-go {
+        display: grid;
+        place-items: center;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        margin-inline-end: .25rem;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--mcs-accent) 14%, transparent);
+        color: var(--mcs-accent);
+        font-size: 1.125rem;
+        transition: background-color 200ms var(--mcs-ease), color 200ms var(--mcs-ease);
+
+        i:dir(rtl) {
+            transform: scaleX(-1);
+        }
+    }
+
+    button:focus-visible {
+        outline: 2px solid var(--mcs-accent);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 1199.98px) {
+        --mcs-per-view: 3.3;
+    }
+
+    @media (max-width: 767.98px) {
+        --mcs-per-view: 2.3;
+    }
+
+    @media (max-width: 575.98px) {
+        --mcs-per-view: 1.6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mcs-rail {
+            scroll-behavior: auto;
         }
 
-        h4{
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
-            padding: 5px;
-            text-align: center;
-            font-weight: 200;
-            position: relative;
-            z-index: 7;
-            margin: 0;
-
+        .mcs-item,
+        .mcs-media img {
+            transition: none;
         }
 
-        &:hover{
-            img{
-                transform: scale(1.2);
+        .mcs-item:hover {
+            translate: none;
+
+            img {
+                transform: none;
             }
         }
     }

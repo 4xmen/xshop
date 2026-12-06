@@ -1,26 +1,20 @@
-<section class='SubCategoriesGrid content live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php($children = $category->children)
+<section class="SubCategoriesGrid content live-setting" data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
-        @if($category->children()->count() > 0)
-            <div>
-                <h3 class="text-center">
-                    {{__("Sub categories")}}
-                </h3>
-                <div class="row">
-                    @foreach($category->children as $subCat)
-                        <div class="col-md">
-                            <a href="{{$subCat->webUrl()}}">
-
-                            <div class="sub-category">
-                                <img src="{{$subCat->imgUrl()}}" alt="{{$subCat->name}}" class="img-fluid" loading="lazy">
-                                <h4>
-                                    {{$subCat->name}}
-                                </h4>
-                            </div>
-                            </a>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
+        @if($children->count() > 0)
+            <h2 class="scg-title">{{__("Sub categories")}}</h2>
+            <ul class="scg-grid">
+                @foreach($children as $subCat)
+                    <li>
+                        <a class="scg-card" href="{{$subCat->webUrl()}}">
+                            <span class="scg-media">
+                                <img src="{{$subCat->imgUrl()}}" alt="" loading="lazy">
+                            </span>
+                            <span class="scg-name">{{$subCat->name}}</span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
         @endif
     </div>
 </section>

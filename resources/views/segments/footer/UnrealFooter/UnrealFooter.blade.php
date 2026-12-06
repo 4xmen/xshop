@@ -1,147 +1,110 @@
-<section class="UnrealFooter live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
+@php
+    $key = $data->area_name.'_'.$data->part;
+    $bg = 'upload/images/'.$data->area_name.'.'.$data->part.'.jpg';
+@endphp
+<section class="UnrealFooter live-setting" data-live="{{$key}}">
+    <footer class="{{gfx()['container']}}">
+        <div class="uf-card">
 
-    <footer class="site-footer" dir="rtl">
-        <div class="{{gfx()['container']}}">
+            {{-- Brand panel over the photo --}}
+            <div class="uf-about" @if(file_exists(public_path($bg))) style="--uf-image:url('{{asset($bg)}}')" @endif>
+                <div class="uf-brand">
+                    <img src="{{asset('upload/images/'.(file_exists(public_path('upload/images/logo.png')) ? 'logo.png' : 'logo.svg'))}}" alt="">
+                    <span>{{config('app.name')}}</span>
+                </div>
+                <h4 class="uf-subtitle">{{getSetting('subtitle')}}</h4>
+                <div class="uf-text">
+                    {!! getSetting($key.'_text') !!}
+                </div>
+            </div>
 
-            <!-- Main Footer -->
-            <div class="footer-main">
+            <div class="uf-info">
 
-                <div class="row g-4 align-items-stretch">
-
-                    <!-- About Section -->
-                    <div class="col-lg-4 col-md-12">
-                        <div class="footer-about" style="background-image: linear-gradient(135deg, rgba(35, 43, 78, .34), rgba(49, 54, 83, .33)), url('{{asset('upload/images/'.$data->area_name.'.'.$data->part.'.jpg')}}')">
-                            <div class="footer-about-content">
-                                <div class="footer-logo">
-                                    <i class="bi bi-geo-alt-fill"></i>
-                                    <span>
-                                        {{config('app.name')}}
-                                    </span>
-                                </div>
-
-                                <h4>
-                                    {{getSetting('subtitle')}}
-                                </h4>
-
-                                    {!! getSetting($data->area_name.'_'.$data->part.'_text') !!}
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Footer Links -->
-                    <div class="col-lg-8 col-md-12">
-                        <div class="footer-information">
-
-                            <!-- Social Links -->
-                            <div class="footer-top">
-                                <div class="footer-social">
-                                    <a href="tel:{{getSetting('tel')}}" class="social-item phone">
-                                        <i class="ri-phone-line"></i>
-                                    </a>
-                                    <a href="mailto:{{getSetting('email')}}" class="social-item email">
-                                        <i class="ri-mail-open-line"></i>
-                                    </a>
-                                    @foreach(getSettingsGroup('social_')??[] as $k => $social)
-                                    <a href="{{$social}}" class="social-item {{$k}}">
-                                        <i class="ri-{{$k}}-line"></i>
-                                    </a>
-                                    @endforeach
-
-
-
-                                </div>
-
-                                <a href="{{getSetting($data->area_name.'_'.$data->part.'_main_link')}}" class="footer-main-title">
-                                    {{getSetting($data->area_name.'_'.$data->part.'_main_title')}}
+                {{-- Quick contact, socials and main link --}}
+                <div class="uf-top">
+                    <ul class="uf-social">
+                        @if(getSetting('tel'))
+                            <li>
+                                <a href="tel:{{getSetting('tel')}}" aria-label="{{__("Phone")}}">
+                                    <i class="ri-phone-line"></i>
                                 </a>
-                            </div>
+                            </li>
+                        @endif
+                        @if(getSetting('email'))
+                            <li>
+                                <a href="mailto:{{getSetting('email')}}" aria-label="{{__("Email")}}">
+                                    <i class="ri-mail-open-line"></i>
+                                </a>
+                            </li>
+                        @endif
+                        @foreach(getSettingsGroup('social_') ?? [] as $k => $social)
+                            <li>
+                                <a href="{{$social}}" aria-label="{{$k}}">
+                                    <i class="ri-{{$k}}-line"></i>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                    @if(getSetting($key.'_main_title'))
+                        <a href="{{getSetting($key.'_main_link')}}" class="uf-main">
+                            {{getSetting($key.'_main_title')}}
+                            <i class="ri-arrow-right-line"></i>
+                        </a>
+                    @endif
+                </div>
 
-                            <div class="footer-divider"></div>
-
-                            <!-- Footer Columns -->
-                            <div class="row g-4 footer-links">
-
-                                <!-- Popular Links -->
-                                <div class="col-md-4 col-sm-6">
-                                    <h6>
-                                        {{__("Most visits")}}
-                                    </h6>
-
-                                    <ul>
-                                        @foreach(\App\Models\Post::where('status',1)->orderByDesc('view')->limit(5)->get() as $post)
-                                        <li><a href="{{$post->webUrl()}}">{{$post->title}}</a></li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-
-                                <!-- Useful Links -->
-                                <div class="col-md-4 col-sm-6">
-                                    <h6>
-                                        {{getSetting($data->area_name.'_'.$data->part.'_sub_title')}}
-                                    </h6>
-
-                                    <ul>
-                                        @foreach(getPagesSet($data->area_name.'_'.$data->part.'_pages') as $page)
-                                        <li>
-                                            <a href="{{$page->webUrl()}}">
-                                                {{$page->title}}
-                                            </a>
-                                        </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-
-                                <!-- Contact -->
-                                <div class="col-md-4 col-sm-12">
-                                    <h6>{{__("Contact us")}}</h6>
-
-                                    <ul class="footer-contact">
-                                        <li>
-                                            <i class="ri-phone-line"></i>
-                                            <a href="tel:{{getSetting('tel')}}">{{getSetting('tel')}}</a>
-                                        </li>
-
-                                        <li>
-                                            <i class="ri-mail-open-line"></i>
-                                            <a href="mailto:{{getSetting('email')}}">
-                                                {{getSetting('email')}}
-                                            </a>
-                                        </li>
-
-                                        <li>
-                                            {!! getSetting($data->area_name.'_'.$data->part.'_contact') !!}
-                                        </li>
-                                    </ul>
-                                </div>
-
-                            </div>
+                {{-- Link columns --}}
+                <div class="uf-cols">
+                    <div class="uf-col">
+                        <h6 class="uf-heading">{{__("Most visits")}}</h6>
+                        <ul class="uf-links">
+                            @foreach(\App\Models\Post::where('status', 1)->orderByDesc('view')->limit(5)->get() as $post)
+                                <li><a href="{{$post->webUrl()}}">{{$post->title}}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    @php($pages = getPagesSet($key.'_pages'))
+                    @if(count($pages) > 0)
+                        <div class="uf-col">
+                            <h6 class="uf-heading">{{getSetting($key.'_sub_title')}}</h6>
+                            <ul class="uf-links">
+                                @foreach($pages as $page)
+                                    <li><a href="{{$page->webUrl()}}">{{$page->title}}</a></li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    <div class="uf-col">
+                        <h6 class="uf-heading">{{__("Contact us")}}</h6>
+                        <ul class="uf-contact">
+                            @if(getSetting('tel'))
+                                <li>
+                                    <i class="ri-phone-line"></i>
+                                    <a href="tel:{{getSetting('tel')}}"><bdi>{{getSetting('tel')}}</bdi></a>
+                                </li>
+                            @endif
+                            @if(getSetting('email'))
+                                <li>
+                                    <i class="ri-mail-open-line"></i>
+                                    <a href="mailto:{{getSetting('email')}}">{{getSetting('email')}}</a>
+                                </li>
+                            @endif
+                        </ul>
+                        <div class="uf-extra">
+                            {!! getSetting($key.'_contact') !!}
                         </div>
                     </div>
-
                 </div>
             </div>
+        </div>
 
-            <!-- Copyright -->
-            <div class="footer-copyright">
-                <div class="row align-items-center gy-3">
-
-                    <div class="col-md-6 text-center text-md-start">
-                        <p>
-                           {{getSetting('copyright')}}
-                        </p>
-                    </div>
-
-                    <div class="col-md-6 text-center text-md-end">
-                        <span>
-                            {{__("Powered by:")}}
-                        </span>
-                        <a href="#">{{__("xShop")}}</a>
-                    </div>
-
-                </div>
-            </div>
-
+        {{-- Copyright --}}
+        <div class="uf-bottom">
+            <p>{{getSetting('copyright')}}</p>
+            <p>
+                {{__("Powered by:")}}
+                <a href="https://github.com/4xmen/xshop" target="_blank" rel="noopener">{{__("xShop")}}</a>
+            </p>
         </div>
     </footer>
-
 </section>

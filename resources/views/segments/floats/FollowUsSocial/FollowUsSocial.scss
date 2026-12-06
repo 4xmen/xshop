@@ -1,30 +1,82 @@
+/* Local tokens */
 #FollowUsSocial {
-    z-index: 99;
+    --fus-text: var(--xshop-text);
+    --fus-muted: color-mix(in srgb, var(--xshop-text) 60%, transparent);
+    --fus-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --fus-accent: var(--xshop-primary);
+    --fus-on-accent: var(--xshop-diff, #fff);
+    --fus-ease: cubic-bezier(.2, 0, 0, 1);
+
     position: fixed;
-    inset-inline-start: -125px;
-    bottom: 10rem;
-    transform: rotateZ(90deg);
-    width: 300px;
-    span{
-        display: inline-block;
-        font-size: 27px;
-        padding: .5rem;
-        position:relative;
-        top: -2px;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    z-index: 98;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .375rem;
+    padding: .875rem .375rem;
+    border: 1px solid color-mix(in srgb, var(--xshop-text) 8%, transparent);
+    border-inline-start: 0;
+    border-start-end-radius: 1rem;
+    border-end-end-radius: 1rem;
+    background: color-mix(in srgb, var(--fus-surface) 88%, transparent);
+    color: var(--fus-text);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+    translate: 0 -50%;
+    backdrop-filter: blur(10px);
+
+    /* Vertical label */
+    .fus-label {
+        color: var(--fus-muted);
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        writing-mode: vertical-rl;
+        rotate: 180deg;
     }
-    a,a:visited{
-        font-size: 35px;
-        color: black;
-        padding: 0 2px;
-        transition: 600ms;
-        &:hover{
-            color: dodgerblue;
-            background: white;
+
+    .fus-line {
+        inline-size: 1px;
+        block-size: 1.5rem;
+        background: color-mix(in srgb, var(--xshop-text) 18%, transparent);
+    }
+
+    a {
+        display: grid;
+        place-items: center;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        border-radius: 50%;
+        color: inherit;
+        font-size: 1.125rem;
+        text-decoration: none;
+        transition: background-color 120ms var(--fus-ease), color 120ms var(--fus-ease);
+
+        &:hover {
+            background: var(--fus-accent);
+            color: var(--fus-on-accent);
         }
 
+        &:focus-visible {
+            outline: 2px solid var(--fus-accent);
+            outline-offset: 2px;
+        }
     }
-    i{
-        transform: rotateZ(-90deg);
-        display: inline-block;
+
+    [dir='rtl'] & .fus-label {
+        rotate: none;
+    }
+
+    /* Too tight beside content on phones */
+    @media (max-width: 767.98px) {
+        display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
+        }
     }
 }

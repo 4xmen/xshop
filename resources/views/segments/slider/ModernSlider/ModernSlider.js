@@ -1,37 +1,51 @@
 import {tns} from "tiny-slider/src/tiny-slider";
 
-var modrenSlider;
-
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('#ModernSlider')?.forEach(function (el) {
-        if (el.classList.contains('.tns-slider')) {
-            console.log('ignore');
-            return 'ignore';
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.ModernSlider').forEach(function (root) {
+        const track = root.querySelector('.ms-track');
+        if (!track || track.classList.contains('tns-slider') || track.children.length === 0) {
+            return;
         }
-        modrenSlider = tns({
-            container: el,
+        const many = track.children.length > 1;
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const slider = tns({
+            container: track,
             items: 1,
-            // slideBy: 'page',
-            // autoplay: true,
-            autoplayButton: false,
-            // nextButton: false,
+            mode: 'gallery',
+            speed: 600,
             controls: false,
-            autoplayHoverPause: false,
-            mouseDrag: true,
-            autoplayTimeout: 5000,
+            nav: false,
+            autoplay: many && !still,
+            autoplayTimeout: 6000,
+            autoplayHoverPause: true,
             autoplayButtonOutput: false,
-
-            // speed:10000,
-
+            mouseDrag: many,
+            touch: many,
         });
 
-        el.addEventListener('mouseenter', () => {
-            modrenSlider.pause();
-        });
+        /* Dots follow the active slide */
+        const dots = Array.from(root.querySelectorAll('.ms-dot'));
+        const sync = function () {
+            const current = slider.getInfo().displayIndex - 1;
+            dots.forEach(function (dot, i) {
+                dot.classList.toggle('is-active', i === current);
+                dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+            });
+        };
+        slider.events.on('indexChanged', sync);
+        sync();
 
-        el.addEventListener('mouseleave', () => {
-            modrenSlider.play();
+        dots.forEach(function (dot, i) {
+            dot.addEventListener('click', function () {
+                slider.goTo(i);
+            });
+        });
+        root.querySelector('.ms-prev')?.addEventListener('click', function () {
+            slider.goTo('prev');
+        });
+        root.querySelector('.ms-next')?.addEventListener('click', function () {
+            slider.goTo('next');
         });
     });
-
 });

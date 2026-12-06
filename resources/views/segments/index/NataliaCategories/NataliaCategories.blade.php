@@ -1,28 +1,31 @@
-<section class='NataliaCategories  live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php($img = 'upload/images/'.$part->area_name . '.' . $part->part.'.webp')
+<section class='NataliaCategories live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
     <div class="{{gfx()['container']}}">
-        <div class="row nata-content">
-            <div class="col-md-6 pt-5 slider-content">
-                <h1>
-                    {{getSetting($data->area_name.'_'.$data->part.'_title')}}
-                </h1>
-                <h2>
-                    {{getSetting($data->area_name.'_'.$data->part.'_subtitle')}}
-                </h2>
-                <ul>
+        <div class="nat-layout">
+
+            {{-- Title, subtitle and sub-category chips --}}
+            <div class="nat-content">
+                <h2 class="nat-title">{{getSetting($data->area_name.'_'.$data->part.'_title')}}</h2>
+                <p class="nat-sub">{{getSetting($data->area_name.'_'.$data->part.'_subtitle')}}</p>
+                <ul class="nat-list">
                     @foreach(getCategorySubCatsBySetting($data->area_name.'_'.$data->part.'_category') as $category)
                         <li>
-                            <a href="{{$category->webUrl()}}">
-                                <img src="{{$category->svgUrl()}}" alt="{{$category->name}}" class="mx-2">
-                                {{$category->name}}
+                            <a class="nat-chip" href="{{$category->webUrl()}}">
+                                <span class="nat-icon"><img src="{{$category->svgUrl()}}" alt="" loading="lazy"></span>
+                                <span class="nat-name">{{$category->name}}</span>
+                                <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
                             </a>
                         </li>
                     @endforeach
                 </ul>
             </div>
-            <div class="col-md-6 nata-bg"
-                 style="background-image: url('{{$bg??asset('upload/images/'.$part->area_name . '.' . $part->part.'.webp')}}')">
-                <img src="{{asset('upload/images/'.$part->area_name . '.' . $part->part.'.webp')}}" alt="bg">
-            </div>
+
+            {{-- Side image on a soft disc --}}
+            @if(file_exists(public_path($img)))
+                <div class="nat-media">
+                    <img src="{{asset($img)}}" alt="{{getSetting($data->area_name.'_'.$data->part.'_title')}}" loading="lazy">
+                </div>
+            @endif
         </div>
     </div>
 </section>

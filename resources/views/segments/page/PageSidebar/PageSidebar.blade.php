@@ -1,67 +1,71 @@
-<section class='PostSidebar content live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php($key = $data->area_name.'_'.$data->part)
+<section class="PageSidebar content live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <dov class="row">
-            @if(!getSetting($data->area_name.'_'.$data->part.'_invert'))
-                <div class="col-lg-3 p-0">
-                    @include('segments.post.PostSidebar.inc.sidebar')
-                </div>
-            @endif
-            <div class="col-lg-9 p-0">
-                <div class="py-2 px-4">
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item">
-                                <a href="{{homeUrl()}}">
-                                    {{config('app.name')}}
+        <div class="pgb-layout @if(getSetting($key.'_invert')) is-inverted @endif">
+            <div class="pgb-main">
+                <article class="pa">
+                    {{-- Heading --}}
+                    <header>
+                        <nav aria-label="breadcrumb">
+                            <ol class="pa-crumbs">
+                                <li><a href="{{homeUrl()}}">{{config('app.name')}}</a></li>
+                                @if($page->parent_id != null)
+                                    <li><a href="{{$page->parent->webUrl()}}">{{$page->parent->title}}</a></li>
+                                @endif
+                                <li aria-current="page"><span>{{$page->title}}</span></li>
+                            </ol>
+                        </nav>
+                        @unless(findArea($data->area_name, $page)?->use_default)
+                            <h1 class="pa-title">{{$page->title}}</h1>
+                            @if($page->subtitle)
+                                <p class="pa-lead">{{$page->subtitle}}</p>
+                            @endif
+                        @endunless
+                        <ul class="pa-meta">
+                            <li>
+                                <i class="ri-calendar-line" aria-hidden="true"></i>
+                                <time datetime="{{$page->created_at->toAtomString()}}">{{$page->created_at->ldate('Y/m/d H:i')}}</time>
+                            </li>
+                            <li>
+                                <i class="ri-eye-line" aria-hidden="true"></i>
+                                {{number_format($page->view)}}
+                            </li>
+                            @if(config('app.xlang.active'))
+                                @foreach(\App\Models\XLang::all() as $lang)
+                                    @if($lang->tag != app()->getLocale() && ($page->getTranslation('body',$lang) != null && strlen($page->getTranslation('body',$lang)) > 10))
+                                        <li>
+                                            <a href="{{$page->webUrlLang($lang->tag)}}" hreflang="{{$lang->tag}}">{{$lang->emoji}}</a>
+                                        </li>
+                                    @endif
+                                @endforeach
+                            @endif
+                            <li class="pa-share-item">
+                                <a href="#share-modal" class="share-btn pa-share">
+                                    <i class="ri-share-line" aria-hidden="true"></i>
+                                    {{__("Share")}}
                                 </a>
                             </li>
-                            @if($page->parent_id != null)
-                                <li class="breadcrumb-item">
-                                    <a href="{{$page->parent->webUrl()}}">
-                                        {{$page->parent->title}}
-                                    </a>
-                                </li>
-                            @endif
-                            <li class="breadcrumb-item active" aria-current="page">
-                                {{$page->title}}
-                            </li>
-                        </ol>
-                    </nav>
-                    <img src="{{$page->orgUrl()}}" alt="{{$page->title}}" class="img-fluid" loading="lazy">
-                    <p class="text-muted my-3">
-                        {{$page->subtitle}}
-                    </p>
-                    <div class="row text-center">
-                        <div class="col-md">
-                            <i class="ri-calendar-line"></i>
-                            {{$page->created_at->ldate('Y/m/d H:i')}}
-                        </div>
-                        <div class="col-md">
-                            <i class="ri-eye-line"></i>
-                            {{number_format($page->view)}}
-                        </div>
-                        <div class="col-md">
-                            <a href="#share-modal" class="share-btn">
-                                <i class="ri-share-line"></i>
-                            </a>
-                        </div>
+                        </ul>
+                    </header>
 
-                    </div>
-                    <hr>
+                    {{-- Cover --}}
+                    @if($page->hasMedia())
+                        <figure class="pa-hero">
+                            <img src="{{$page->orgUrl()}}" alt="{{$page->title}}">
+                        </figure>
+                    @endif
+
+                    {{-- Body --}}
                     <div class="post-content">
-
-
-                            {!! fixShortCode($page->body) !!}
+                        {!! fixShortCode($page->body) !!}
                     </div>
-
-                </div>
-
+                </article>
             </div>
-            @if(getSetting($data->area_name.'_'.$data->part.'_invert'))
-                <div class="col-lg-3 p-0">
-                    @include('segments.post.PostSidebar.inc.sidebar')
-                </div>
-            @endif
-        </dov>
+
+            {{-- Sidebar --}}
+            <div class="pgb-aside">
+                @include('segments.page.PageSidebar.inc.sidebar')
+            </div>
+        </div>
     </div>
 </section>

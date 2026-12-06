@@ -1,38 +1,80 @@
+/* Local tokens */
 .ParallaxHeaderPin {
+    --pp-text: #ffffff;
+    --pp-overlay: linear-gradient(100deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 25%));
+    --pp-sheet: 3rem;
+
+    position: relative;
+    isolation: isolate;
+    background-color: var(--xshop-secondary);
     background-size: cover;
-    background-attachment: fixed;
-    height: 270px;
-    color: var(--xshop-diff);
-    padding-top: 3rem;
+    background-position: center;
+    color: var(--pp-text);
 
-    h2{
-        opacity: .4;
-        margin-bottom: 3rem;
-        max-height: 2.1em;
-        overflow: hidden;
+    /* Dark overlay for readable text */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--pp-overlay);
     }
 
-    .fake-container{
+    &:dir(rtl)::before {
+        transform: scaleX(-1);
+    }
+
+    .pp-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .75rem;
+        padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+    }
+
+    .pp-accent {
+        inline-size: 2.5rem;
+        block-size: .25rem;
+        border-radius: 1rem;
+        background: var(--xshop-primary);
+    }
+
+    .pp-title {
+        margin: 0;
+        font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+        font-weight: 700;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    .pp-subtitle {
+        margin: 0;
+        max-inline-size: 36rem;
+        font-size: clamp(1rem, .95rem + .3vw, 1.125rem);
+        line-height: 1.6;
+        opacity: .85;
+    }
+
+    /* Rounded sheet the page content sits on */
+    .pp-sheet {
+        block-size: var(--pp-sheet);
+        border-start-start-radius: 1rem;
+        border-start-end-radius: 1rem;
         background: var(--xshop-background);
-        border-radius: var(--xshop-border-radius);
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
-        height: 100px;
-        position: relative;
-        &:after{
-            position: absolute;
-            left: 0;
-            right: 0;
-            content: ' ';
-            height: 10px;
-            bottom: -5px;
-            background: var(--xshop-background);
-        }
+        box-shadow: 0 -8px 24px rgb(0 0 0 / 12%);
     }
+}
 
-    + .content{
-        margin-top: -3rem;
-        position: relative;
-        z-index: 11;
+/* Fixed background only where it scrolls smoothly */
+@media (hover: hover) and (min-width: 992px) {
+    .ParallaxHeaderPin {
+        background-attachment: fixed;
+    }
+}
+
+/* Mobile: shorter sheet */
+@media (max-width: 767.98px) {
+    .ParallaxHeaderPin {
+        --pp-sheet: 1.5rem;
     }
 }

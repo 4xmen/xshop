@@ -1,48 +1,96 @@
+/* Local tokens */
 .SinaTextBg {
-    // scss
-    height: 90vh;
-    background-size: cover;
-    background-position: center;
+    --sina-accent: var(--xshop-primary);
+    --sina-ease: cubic-bezier(.2, 0, 0, 1);
 
-    .sina-box{
-        margin-top: 20vh;
-        background: #ffffff99;
-        backdrop-filter: blur(7px);
-        padding: 3rem;
-        height: 50vh;
-        border-radius: var(--xshop-border-radius);
-        position: relative;
-        padding-bottom: 50px;
-        .txt{
-            height: 38vh;
-            overflow: hidden;
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-block-size: clamp(24rem, 48vw, 36rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    isolation: isolate;
+    background: var(--sina-image, none) center / cover no-repeat, linear-gradient(135deg, var(--xshop-primary), var(--xshop-secondary));
+
+    /* Light wash so the card reads on any photo */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, rgb(0 0 0 / 35%), rgb(0 0 0 / 5%));
+    }
+
+    .sina-box {
+        max-inline-size: 34rem;
+        margin-inline: auto;
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        border: 1px solid rgb(255 255 255 / 60%);
+        border-radius: 1.5rem;
+        background: rgb(255 255 255 / 82%);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        color: #1f2328;
+        box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+        text-align: center;
+    }
+
+    /* Editor content */
+    .sina-text {
+        margin-block-end: 1.5rem;
+        line-height: 1.7;
+
+        h1, h2, h3 {
+            margin: 0 0 .75rem;
+            font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+            font-weight: 700;
+            line-height: 1.25;
         }
 
-        .btn{
-            position: absolute;
-            bottom: 1rem;
-            left: 50%;
-            transform: translateX(-50%);
-            min-width: 120px;
+        p {
+            margin: 0 0 .75rem;
+            opacity: .8;
         }
-        h1,h2,h3,h4{
-            font-weight: 400;
-            font-size: 20px;
-            text-transform: uppercase;
-            text-align: justify;
-        }
-        p{
-            text-align: justify;
+
+        > :last-child {
+            margin-block-end: 0;
         }
     }
 
-}
+    .sina-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-block-size: 3rem;
+        padding-inline: 1.5rem;
+        border-radius: 999px;
+        background: var(--sina-accent);
+        color: var(--xshop-diff, #fff);
+        font-weight: 600;
+        text-decoration: none;
+        transition: translate 200ms var(--sina-ease), box-shadow 200ms var(--sina-ease);
 
-/*-968px width*/
-@media (max-width: 968px) {
-   .sina-box{
-       h1,h2,h3,h4{
-           font-size: 20px !important;
-       }
-   }
+        &:hover {
+            translate: 0 -2px;
+            box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--sina-accent);
+            outline-offset: 3px;
+        }
+
+        i:dir(rtl) {
+            transform: scaleX(-1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sina-btn {
+            transition: none;
+
+            &:hover {
+                translate: none;
+            }
+        }
+    }
 }

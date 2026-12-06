@@ -1,56 +1,40 @@
 @cache('simple_footer'. cacheNumber(), 90)
-<section class='SimpleFooter  live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
-    <div class="content">
-        <div class="{{gfx()['container']}}">
-            <div class="row">
-                <div class="col-md-4">
+@php($key = $data->area_name.'_'.$data->part)
+<section class="SimpleFooter live-setting" data-live="{{$key}}">
+    <div class="{{gfx()['container']}}">
 
-                    <h3>
-                        {{getSetting($data->area_name.'_'.$data->part.'_title1')}}
-                    </h3>
-                    <ul>
-                    @foreach( getGroupPostsBySetting($data->area_name.'_'.$data->part.'_group1',5) as $post )
-                        <li>
-                            <a href="{{$post->webUrl()}}">
-                                {{Str::limit($post->title,40)}}
-                            </a>
-                        </li>
-                    @endforeach
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h3>
-                        {{getSetting($data->area_name.'_'.$data->part.'_title2')}}
-                    </h3>
-                    <ul>
-                        @foreach( getGroupPostsBySetting($data->area_name.'_'.$data->part.'_group2',5) as $post )
+        {{-- Link columns and extra text --}}
+        <div class="smf-grid">
+            @foreach([1, 2] as $i)
+                <div class="smf-col">
+                    <h3 class="smf-heading">{{getSetting($key.'_title'.$i)}}</h3>
+                    <ul class="smf-links">
+                        @foreach(getGroupPostsBySetting($key.'_group'.$i, 5) as $post)
                             <li>
-                                <a href="{{$post->webUrl()}}">
-                                    {{Str::limit($post->title,40)}}
-                                </a>
+                                <a href="{{$post->webUrl()}}">{{$post->title}}</a>
                             </li>
                         @endforeach
                     </ul>
                 </div>
-                <div class="col-md-4">
-                    {!! getSetting($data->area_name.'_'.$data->part.'_last') !!}
-                </div>
+            @endforeach
+            <div class="smf-last">
+                {!! getSetting($key.'_last') !!}
             </div>
         </div>
-        <div class="p2 text-center">
-            <ul class="social text-center">
-                @foreach(getSettingsGroup('social_')??[] as $k => $social)
-                    <li class="d-inline-block mx-2">
-                        <a href="{{$social}}">
+
+        {{-- Socials and copyright --}}
+        <div class="smf-bottom">
+            <p class="smf-copy">{{getSetting('copyright')}}</p>
+            <ul class="smf-social">
+                @foreach(getSettingsGroup('social_') ?? [] as $k => $social)
+                    <li>
+                        <a href="{{$social}}" aria-label="{{$k}}">
                             <i class="ri-{{$k}}-line"></i>
                         </a>
                     </li>
                 @endforeach
             </ul>
         </div>
-        <p class="text-center">
-            {{getSetting('copyright')}}
-        </p>
     </div>
 </section>
 @endcache

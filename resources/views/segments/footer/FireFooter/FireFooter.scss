@@ -1,92 +1,194 @@
+/* Local tokens */
 .FireFooter {
+    --ff-bg: var(--xshop-primary);
+    --ff-color: var(--xshop-diff, #fff);
+    --ff-muted: color-mix(in srgb, var(--ff-color) 78%, transparent);
+    --ff-line: color-mix(in srgb, var(--ff-color) 24%, transparent);
+    --ff-ease: cubic-bezier(.2, 0, 0, 1);
 
-    overflow: hidden;
-    padding-top: 7rem;
+    position: relative;
+    margin-block-start: clamp(4rem, 9vw, 7rem);
+    color: var(--ff-color);
 
-    .footer {
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
 
-        .social{
-            list-style: none;
-            i{
-                font-size: 25px;
-            }
-        }
+    /* Bubbles */
+    .ff-bubbles {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        block-size: 1rem;
+        background: var(--ff-bg);
+        filter: url('#ff-blob');
+    }
 
-        color: var(--xshop-diff);
+    .ff-bubble {
+        position: absolute;
+        left: var(--position, 50%);
+        border-radius: 50%;
+        background: var(--ff-bg);
+        transform: translate(-50%, 100%);
+        animation: ff-size var(--time, 4s) ease-in infinite var(--delay, 0s), ff-move var(--time, 4s) ease-in infinite var(--delay, 0s);
+    }
 
-        a,a:visited{
-            color: var(--xshop-diff);
-        }
-        z-index: 1;
-        --footer-background: var(--xshop-primary);
-        display: grid;
+    .ff-filter {
+        position: absolute;
+        overflow: hidden;
+    }
+
+    /* Content */
+    .ff-body {
         position: relative;
-        grid-area: footer;
-        min-height: 12rem;
+        padding-block: clamp(3rem, 7vw, 5rem) 0;
+        background: var(--ff-bg);
+    }
 
-        .bubbles {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1rem;
-            background: var(--xshop-primary);
-            filter: url("#blob");
+    .ff-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: clamp(1.5rem, 4vw, 3rem);
+    }
 
-            .bubble {
-                position: absolute;
-                left: var(--position, 50%);
-                background: var(--xshop-primary);
-                border-radius: 100%;
-                //-webkit-animation: bubble-size var(--time, 4s) ease-in infinite var(--delay, 0s), bubble-move var(--time, 4s) ease-in infinite var(--delay, 0s);
-                animation: bubble-size var(--time, 4s) ease-in infinite var(--delay, 0s), bubble-move var(--time, 4s) ease-in infinite var(--delay, 0s);
-                transform: translate(-50%, 100%);
+    .ff-heading {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+
+    .ff-brand p,
+    .ff-last {
+        margin: 0;
+        color: var(--ff-muted);
+        font-size: .9375rem;
+        line-height: 1.8;
+
+        p:last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    .ff-links {
+        display: flex;
+        flex-direction: column;
+        gap: .625rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: block;
+            overflow: hidden;
+            color: var(--ff-muted);
+            font-size: .9375rem;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            transition: color 120ms var(--ff-ease);
+
+            &:hover {
+                color: var(--ff-color);
             }
         }
+    }
 
-        .content {
-            padding: 6rem 1rem 2rem;
-            background: var(--xshop-primary);
-            z-index: 2;
+    /* Bottom bar */
+    .ff-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-block-start: clamp(2rem, 5vw, 3rem);
+        padding-block: 1.25rem;
+        border-block-start: 1px solid var(--ff-line);
+    }
+
+    .ff-copy {
+        margin: 0;
+        font-size: .875rem;
+    }
+
+    .ff-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: grid;
+            place-items: center;
+            inline-size: 2.5rem;
+            block-size: 2.5rem;
+            border: 1px solid var(--ff-line);
+            border-radius: 50%;
+            font-size: 1.125rem;
+            transition: background-color 120ms var(--ff-ease), color 120ms var(--ff-ease);
+
+            &:hover {
+                background: var(--ff-color);
+                color: var(--ff-bg);
+            }
+        }
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--ff-color);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 991.98px) {
+        .ff-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .ff-last {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .ff-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .ff-bottom {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ff-bubble {
+            animation: none;
+        }
+
+        * {
+            transition: none !important;
         }
     }
 }
 
-@-webkit-keyframes bubble-size {
+@keyframes ff-size {
     0%, 75% {
         width: var(--size, 4rem);
         height: var(--size, 4rem);
     }
+
     100% {
-        width: 0rem;
-        height: 0rem;
+        width: 0;
+        height: 0;
     }
 }
 
-@keyframes bubble-size {
-    0%, 75% {
-        width: var(--size, 4rem);
-        height: var(--size, 4rem);
-    }
-    100% {
-        width: 0rem;
-        height: 0rem;
-    }
-}
-
-@-webkit-keyframes bubble-move {
+@keyframes ff-move {
     0% {
         bottom: -4rem;
     }
-    100% {
-        bottom: var(--distance, 10rem);
-    }
-}
 
-@keyframes bubble-move {
-    0% {
-        bottom: -4rem;
-    }
     100% {
         bottom: var(--distance, 10rem);
     }

@@ -1,46 +1,306 @@
+/* Local tokens */
 .CompareProducts {
-    padding: 1rem 0;
-    h1{
-        font-size: 25px;
-        font-weight: 300;
-        text-align: center;
+    --cp-accent: var(--xshop-primary);
+    --cp-on-accent: var(--xshop-diff, #fff);
+    --cp-text: var(--xshop-text, #111);
+    --cp-surface: var(--compare-bg, #fff);
+    --cp-line: color-mix(in srgb, var(--cp-text) 10%, transparent);
+    --cp-muted: color-mix(in srgb, var(--cp-text) 60%, transparent);
+    --cp-tint: color-mix(in srgb, var(--cp-text) 3%, var(--cp-surface));
+    --cp-label: 11rem;
+    --cp-col: 15rem;
+    --cp-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+    color: var(--cp-text);
+
+    /* Head */
+    .cp-head {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        margin-block-end: 1.5rem;
     }
 
-    .compare{
-        background: var(--compare-bg);
-        border-radius: var(--xshop-border-radius);
-        h2{
-            font-weight: 300;
-            text-align: center;
-            background: var(--xshop-primary);
-            color: var(--xshop-diff);
-            padding: .5rem;
-            margin-bottom: 0;
+    .cp-title {
+        margin: 0;
+        font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -.02em;
+    }
+
+    .cp-count {
+        display: inline-grid;
+        place-items: center;
+        min-inline-size: 1.75rem;
+        block-size: 1.75rem;
+        padding-inline: .5rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--cp-accent) 12%, transparent);
+        color: var(--cp-accent);
+        font-size: .8125rem;
+        font-weight: 700;
+    }
+
+    .cp-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .75rem;
+        margin: 0;
+        padding: 3rem 1.5rem;
+        border: 1px dashed var(--cp-line);
+        border-radius: 1rem;
+        color: var(--cp-muted);
+        text-align: center;
+
+        i {
+            font-size: 2rem;
         }
-        img{
-            height: 30vh;
-            width: 100%;
+    }
+
+    /* Table */
+    .cp-scroll {
+        border: 1px solid var(--cp-line);
+        border-radius: 1rem;
+        background: var(--cp-surface);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+    }
+
+    .cp-table {
+        inline-size: max(100%, calc(var(--cp-label) + var(--cp-cols) * var(--cp-col)));
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: fixed;
+
+        th,
+        td {
+            padding: .875rem 1.25rem;
+            border-block-end: 1px solid var(--cp-line);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child > * {
+            border-block-end: 0;
+        }
+
+        td + td,
+        thead th + th + th {
+            border-inline-start: 1px solid var(--cp-line);
+        }
+
+        tbody th {
+            inline-size: var(--cp-label);
+            color: var(--cp-muted);
+            font-size: .875rem;
+            font-weight: 500;
+            text-align: start;
+        }
+
+        td {
+            font-size: .9375rem;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:nth-child(odd) > * {
+            background: var(--cp-tint);
+        }
+
+        tbody tr:hover > * {
+            background: color-mix(in srgb, var(--cp-accent) 5%, var(--cp-surface));
+        }
+    }
+
+    .cp-corner,
+    .cp-table tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        inline-size: var(--cp-label);
+        background: var(--cp-surface);
+        box-shadow: inset -1px 0 0 var(--cp-line);
+    }
+
+    [dir=rtl] & .cp-corner,
+    [dir=rtl] & .cp-table tbody th {
+        box-shadow: inset 1px 0 0 var(--cp-line);
+    }
+
+    .cp-none {
+        color: color-mix(in srgb, var(--cp-text) 30%, transparent);
+        font-weight: 400;
+    }
+
+    .meta-tag {
+        display: inline-block;
+        margin: .125rem;
+        padding: .125rem .5rem;
+        border-radius: .375rem;
+        background: color-mix(in srgb, var(--cp-text) 7%, transparent);
+        font-size: .8125rem;
+    }
+
+    /* Product */
+    .cp-table thead th {
+        padding: 1.25rem;
+        vertical-align: top;
+    }
+
+    .cp-product {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: .625rem;
+        text-align: start;
+    }
+
+    .cp-img {
+        display: block;
+        aspect-ratio: 1;
+        margin-block-end: .25rem;
+        border-radius: .75rem;
+        background: color-mix(in srgb, var(--cp-text) 4%, transparent);
+        overflow: hidden;
+
+        img {
+            inline-size: 100%;
+            block-size: 100%;
             object-fit: cover;
+            transition: transform 320ms var(--cp-ease);
         }
 
-        .top{
-            border-radius: var(--xshop-border-radius);
-            overflow: hidden;
+        &:hover img {
+            transform: scale(1.04);
+        }
+    }
+
+    .cp-name {
+        display: -webkit-box;
+        min-block-size: 2.8em;
+        overflow: hidden;
+        color: var(--cp-text);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.4;
+        text-decoration: none;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+
+        &:hover {
+            color: var(--cp-accent);
+        }
+    }
+
+    .cp-price {
+        font-size: 1.125rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .cp-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        block-size: 2.5rem;
+        padding-inline: 1rem;
+        border-radius: .5rem;
+        background: var(--cp-accent);
+        color: var(--cp-on-accent);
+        font-size: .875rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: filter 120ms var(--cp-ease), transform 120ms var(--cp-ease);
+
+        i {
+            font-size: 1.0625rem;
         }
 
-        ul{
-            padding-top: 1rem;
+        &:hover {
+            filter: brightness(1.08);
+            color: var(--cp-on-accent);
         }
-        li{
-            list-style: none;
-            padding: 7px;
 
-            .meta-tag{
-                background: #00000011 ;
-                padding: 3px;
-                border-radius: var(--xshop-border-radius);
+        &:active {
+            transform: scale(.98);
+        }
+    }
+
+    .cp-remove {
+        position: absolute;
+        inset-block-start: .5rem;
+        inset-inline-end: .5rem;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        inline-size: 2.25rem;
+        block-size: 2.25rem;
+        border-radius: 50%;
+        background: color-mix(in srgb, #fff 92%, transparent);
+        box-shadow: 0 2px 8px rgba(10, 12, 16, .12);
+        color: var(--cp-muted);
+        font-size: 1.125rem;
+        text-decoration: none;
+        transition: color 120ms var(--cp-ease), transform 120ms var(--cp-ease);
+
+        &:hover {
+            color: #d92d20;
+            transform: scale(1.08);
+        }
+    }
+
+    .cp-remove,
+    .cp-add,
+    .cp-name,
+    .cp-img {
+        &:focus-visible {
+            outline: 2px solid var(--cp-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        --cp-label: 7rem;
+        --cp-col: 10.5rem;
+
+        .cp-table {
+            th,
+            td {
+                padding: .75rem;
+            }
+
+            thead th {
+                padding: .875rem .75rem;
+            }
+
+            tbody th {
+                font-size: .8125rem;
+            }
+
+            td {
+                font-size: .875rem;
             }
         }
 
+        .cp-name {
+            font-size: .875rem;
+        }
+
+        .cp-price {
+            font-size: 1rem;
+        }
+
+        .cp-add {
+            block-size: auto;
+            min-block-size: 2.5rem;
+            padding: .375rem .5rem;
+            font-size: .8125rem;
+            line-height: 1.3;
+            white-space: normal;
+        }
     }
 }

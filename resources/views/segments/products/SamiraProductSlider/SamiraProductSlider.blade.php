@@ -1,44 +1,68 @@
-<section id='SamiraProductSlider' class='live-setting' data-live="{{$data->area_name.'_'.$data->part}}">
+@php
+    $key = $data->area_name.'_'.$data->part;
+    $products = getCategoryProductBySetting($key.'_category', getSetting($key.'_limit') ?: 4);
+    $pattern = 'upload/images/'.$data->area_name.'.'.$data->part.'.webp';
+@endphp
+<section class="SamiraProductSlider live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <div id="samira-container">
-            <div id="sam-nxt" class="sld-btn">
-                <i class="ri-arrow-right-line"></i>
-            </div>
-            <div id="sam-prv" class="sld-btn">
-                <i class="ri-arrow-left-line"></i>
-            </div>
-            <div id="samira-slider">
+        <div class="sm-stage"
+             @if(file_exists(public_path($pattern))) style="--sm-pattern: url('{{asset($pattern)}}')" @endif>
 
-                @foreach(getCategoryProductBySetting($part->area_name . '_' . $part->part.'_category',getSetting($part->area_name . '_' . $part->part.'_limit')) as $product)
-                    <div class="item slider-content">
+            {{-- Section title --}}
+            <h2 class="sm-title">{{getSetting($key.'_title')}}</h2>
 
-                        <div class="row">
-
-                            <div class="col-md-8 cloudy">
-                                <a href="{{$product->webUrl()}}">
-                                    <img src="{{$product->imgUrl()}}" alt="{{$product->name}}" loading="lazy">
-                                </a>
-                                <img src="{{asset('upload/images/index.SamiraProductSlider.webp')}}" alt="{{$product->name}}" class="bg">
-                                <img src="{{asset('upload/images/circle-3d-minify.svg')}}" alt="{{$product->name}}" class="circle">
-                            </div>
-                            <div class="col-md-4">
-                                <h4 class="mb-4">
-                                    {{$product->name}}
-                                </h4>
-
-                                <a href="{{$product->webUrl()}}" class="btn btn-outline-light">
+            {{-- Slides --}}
+            <div class="sm-track">
+                @foreach($products as $product)
+                    <div class="sm-slide">
+                        <div class="sm-grid">
+                            <div class="sm-text">
+                                <h3 class="sm-name">
+                                    <a href="{{$product->webUrl()}}">{{$product->name}}</a>
+                                </h3>
+                                @if(trim(strip_tags($product->excerpt)) != '')
+                                    <p class="sm-excerpt">{{strip_tags($product->excerpt)}}</p>
+                                @endif
+                                <div class="sm-price">
+                                    <span>{{$product->getPrice()}}</span>
+                                    @if($product->hasDiscount())
+                                        <del>{{$product->oldPrice()}}</del>
+                                    @endif
+                                </div>
+                                <a href="{{$product->webUrl()}}" class="sm-cta">
                                     {{__("View product")}}
-                                    &nbsp;
-                                    <i class="ri-arrow-right-circle-fill float-end"></i>
+                                    <i class="ri-arrow-right-line"></i>
                                 </a>
                             </div>
-
+                            <a class="sm-media" href="{{$product->webUrl()}}" tabindex="-1" aria-hidden="true">
+                                <img src="{{$product->imgUrl()}}" alt="" loading="lazy">
+                            </a>
                         </div>
-
                     </div>
                 @endforeach
             </div>
-        </div>
 
+            {{-- Thumbnails, counter and arrows --}}
+            @if($products->count() > 1)
+                <div class="sm-bar">
+                    <div class="sm-thumbs">
+                        @foreach($products as $i => $product)
+                            <button type="button" class="sm-thumb" aria-label="{{$product->name}}">
+                                <img src="{{$product->thumbUrl()}}" alt="" loading="lazy">
+                            </button>
+                        @endforeach
+                    </div>
+                    <div class="sm-nav">
+                        <span class="sm-count"><b class="sm-current">01</b> / {{str_pad($products->count(), 2, '0', STR_PAD_LEFT)}}</span>
+                        <button type="button" class="sm-prev" aria-label="{{__("Previous")}}">
+                            <i class="ri-arrow-left-s-line"></i>
+                        </button>
+                        <button type="button" class="sm-next" aria-label="{{__("Next")}}">
+                            <i class="ri-arrow-right-s-line"></i>
+                        </button>
+                    </div>
+                </div>
+            @endif
+        </div>
     </div>
 </section>

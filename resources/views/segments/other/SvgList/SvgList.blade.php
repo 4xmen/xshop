@@ -1,16 +1,20 @@
-<section class="SvgList live-setting" data-live="{{$data->area_name.'_'.$data->part}}" >
+@php($key = $data->area_name.'_'.$data->part)
+<section class="SvgList live-setting" data-live="{{$key}}">
     <div class="{{gfx()['container']}}">
-        <div class="row pt-4">
-            @for($i = 1 ; $i <= 4; $i++)
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <a href="{{getSetting($data->area_name.'_'.$data->part.'_link'.$i)}}">
-                    <img src="{{asset('upload/images/'.$data->area_name.'.'.$data->part. $i.'.svg')}}" alt="svg">
-                    <h3>
-                        {{getSetting($data->area_name.'_'.$data->part.'_title'.$i)}}
-                    </h3>
+        <ul class="svl-grid">
+            @for($i = 1; $i <= 4; $i++)
+                @php($icon = 'upload/images/'.$data->area_name.'.'.$data->part.$i.'.svg')
+                <li>
+                    <a class="svl-item" href="{{getSetting($key.'_link'.$i)}}">
+                        <span class="svl-icon">
+                            @if(file_exists(public_path($icon)))
+                                <img src="{{asset($icon)}}" alt="" loading="lazy">
+                            @endif
+                        </span>
+                        <h3 class="svl-title">{{getSetting($key.'_title'.$i)}}</h3>
                     </a>
-                </div>
+                </li>
             @endfor
-        </div>
+        </ul>
     </div>
 </section>

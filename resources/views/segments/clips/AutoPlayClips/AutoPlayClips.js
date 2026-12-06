@@ -1,19 +1,25 @@
-document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.autoplay-clip-item').forEach(function (el) {
-        el.addEventListener('mouseenter', function () {
-            try {
-                this.querySelector('video').play();
-                this.querySelector('i').style.display = 'none';
-            } catch {
-            }
+// Play the muted preview on hover or keyboard focus
+const apcToggle = (item, play) => {
+    const video = item.querySelector('video');
+    if (!video) {
+        return;
+    }
+    item.classList.toggle('is-playing', play);
+    if (play) {
+        video.play().catch(() => item.classList.remove('is-playing'));
+    } else {
+        video.pause();
+    }
+};
 
-        });
-        el.addEventListener('mouseleave', function () {
-            try {
-                this.querySelector('video').pause();
-                this.querySelector('i').style.display = 'block';
-            } catch {
-            }
-        });
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+    document.querySelectorAll('.AutoPlayClips .apc-item').forEach((item) => {
+        item.addEventListener('mouseenter', () => apcToggle(item, true));
+        item.addEventListener('mouseleave', () => apcToggle(item, false));
+        item.addEventListener('focusin', () => apcToggle(item, true));
+        item.addEventListener('focusout', () => apcToggle(item, false));
     });
 });

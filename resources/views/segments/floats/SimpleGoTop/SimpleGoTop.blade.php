@@ -1,5 +1,5 @@
 @cache('go_top'. cacheNumber())
-<a id='SimpleGoTop' href="#">
-    <i class="{{getSetting($data->area_name.'_'.$data->part.'_icon')}}"></i>
-</a>
+<button type="button" id="SimpleGoTop" aria-label="{{__("Go to top")}}" title="{{__("Go to top")}}">
+    <i class="{{getSetting($data->area_name.'_'.$data->part.'_icon') ?: 'ri-arrow-up-line'}}"></i>
+</button>
 @endcache

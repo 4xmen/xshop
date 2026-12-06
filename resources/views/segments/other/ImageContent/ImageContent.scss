@@ -1,11 +1,98 @@
+/* Local tokens */
 .ImageContent {
-    // scss
-    background-size: cover;
-    background-position: center;
-    .container,.container-fluid{
-        height: 60vh;
-        padding: 10vh;
-        color: var(--image-content-color);
+    --imc-color: var(--image-content-color, #fff);
+    --imc-accent: var(--xshop-primary);
+    --imc-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+
+    /* Photo banner with the text on a bottom scrim */
+    .imc-frame {
+        position: relative;
+        display: grid;
+        align-items: end;
+        min-block-size: clamp(22rem, 55vh, 34rem);
+        overflow: hidden;
+        border-radius: 1.5rem;
+        background: linear-gradient(135deg, var(--xshop-secondary), var(--xshop-primary));
+        isolation: isolate;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, transparent 30%, rgb(0 0 0 / 72%));
+        }
     }
 
+    .imc-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+    }
+
+    .imc-content {
+        max-inline-size: 40rem;
+        margin-inline: auto;
+        padding: clamp(1.5rem, 5vw, 3.5rem);
+        color: var(--imc-color);
+        text-align: center;
+    }
+
+    .imc-title {
+        margin: 0 0 .75rem;
+        font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+        font-weight: 700;
+        letter-spacing: -.01em;
+        line-height: 1.15;
+        text-wrap: balance;
+    }
+
+    .imc-text {
+        opacity: .9;
+        line-height: 1.7;
+
+        > :last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    .imc-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-block-size: 2.75rem;
+        margin-block-start: 1.5rem;
+        padding-inline: 1.5rem;
+        border-radius: 999px;
+        background: #fff;
+        color: #111;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 200ms var(--imc-ease), color 200ms var(--imc-ease);
+
+        &:hover {
+            background: var(--imc-accent);
+            color: #fff;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        i:dir(rtl) {
+            transform: scaleX(-1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .imc-btn {
+            transition: none;
+        }
+    }
 }

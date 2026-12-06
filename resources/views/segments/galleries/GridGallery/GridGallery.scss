@@ -1,46 +1,128 @@
+/* Local tokens */
 .GridGallery {
-    margin-top: 3rem;
-    // scss
-    .gallery-grid{
-        display: block;
-        position: relative;
-        overflow: hidden;
-        height: 25vh;
-        width: 100%;
-        border-radius: var(--xshop-border-radius);
-        img{
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: var(--xshop-border-radius);
-        }
-        h4{
-            transition: 400ms;
-            position: absolute;
-            left: 10%;
-            right: 10%;
-            top: 10%;
-            bottom: 10%;
-            background: #ffffff77;
-            z-index: 3;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(5px);
-            opacity: 0;
-            color: var(--xshop-text);
-            border-radius: var(--xshop-border-radius);
+    --ggl-text: var(--xshop-text);
+    --ggl-media: color-mix(in srgb, var(--xshop-text) 6%, var(--xshop-background, #fff));
+    --ggl-accent: var(--xshop-primary);
+    --ggl-ease: cubic-bezier(.2, 0, 0, 1);
+
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--ggl-text);
+
+    .ggl-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-block-end: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .ggl-title {
+        margin: 0;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+        font-weight: 700;
+    }
+
+    .ggl-more {
+        display: inline-flex;
+        align-items: center;
+        gap: .375rem;
+        color: var(--ggl-accent);
+        font-weight: 600;
+        text-decoration: none;
+
+        i {
+            transition: translate 200ms var(--ggl-ease);
         }
 
-        &:hover{
-            h4{
-                opacity: 1;
-            }
+        &:hover i {
+            translate: .25rem 0;
+        }
+
+        [dir='rtl'] & i {
+            scale: -1 1;
+        }
+
+        [dir='rtl'] &:hover i {
+            translate: -.25rem 0;
+        }
+    }
+
+    .ggl-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 1rem;
+    }
+
+    .ggl-item {
+        position: relative;
+        display: block;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: var(--ggl-media);
+        color: #fff;
+        text-decoration: none;
+
+        img {
+            position: absolute;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            transition: transform 320ms var(--ggl-ease);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / 78%));
+        }
+
+        &:hover img {
+            transform: scale(1.05);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--ggl-accent);
+            outline-offset: 3px;
+        }
+    }
+
+    .ggl-icon {
+        position: absolute;
+        inset-block-start: .75rem;
+        inset-inline-end: .75rem;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 24%);
+        font-size: 1.125rem;
+        backdrop-filter: blur(8px);
+    }
+
+    .ggl-name {
+        position: absolute;
+        inset-inline: 1rem;
+        inset-block-end: 1rem;
+        z-index: 1;
+        display: -webkit-box;
+        margin: 0;
+        overflow: hidden;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        line-height: 1.4;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
         }
     }
 }

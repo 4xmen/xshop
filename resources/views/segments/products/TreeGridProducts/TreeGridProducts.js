@@ -1,105 +1,75 @@
 import {tns} from "tiny-slider/src/tiny-slider";
 
-var treeSlider,treeSliderX, treeSliderY ;
+document.addEventListener('DOMContentLoaded', function () {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.addEventListener('DOMContentLoaded', () => {
-    console.log('3 slider 1');
-    document.querySelectorAll('.tree-grid .section-main')?.forEach(function (el) {
-        if (el.classList.contains('.tns-slider')){
-            console.log('ignore');
-            return 'ignore';
+    document.querySelectorAll('.TreeGridProducts').forEach(function (root) {
+
+        /* Main row: scroll one card at a time, mirrored in RTL */
+        const rail = root.querySelector('.tg-rail');
+        const arrows = root.querySelector('.tg-arrows');
+        const prev = root.querySelector('.tg-prev');
+        const next = root.querySelector('.tg-next');
+        if (rail && prev && next) {
+            const step = function (dir) {
+                const item = rail.querySelector('.tg-item');
+                const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+                const size = item ? item.getBoundingClientRect().width + gap : rail.clientWidth;
+                const rtl = getComputedStyle(rail).direction === 'rtl';
+                rail.scrollBy({left: size * dir * (rtl ? -1 : 1)});
+            };
+            prev.addEventListener('click', function () {
+                step(-1);
+            });
+            next.addEventListener('click', function () {
+                step(1);
+            });
+            const sync = function () {
+                const max = rail.scrollWidth - rail.clientWidth;
+                const pos = Math.abs(rail.scrollLeft);
+                arrows.classList.toggle('is-hidden', max < 2);
+                prev.disabled = pos < 2;
+                next.disabled = pos > max - 2;
+            };
+            rail.addEventListener('scroll', sync, {passive: true});
+            window.addEventListener('resize', sync);
+            sync();
         }
-        treeSlider = tns({
-            container: el,
-            items: 3,
-            autoplay: true,
-            autoplayButton: false,
-            // nextButton: false,
-            controls: false,
-            autoplayHoverPause: false,
-            mouseDrag: true,
-            gutter: 7,
-            slideBy: 1,
-            autoplayTimeout: 5000,
-            responsive:{
-                560:{
-                    items: 1,
-                },
-                768:{
-                    items: 2,
-                },
-                1000:{
-                    items: 3,
-                },
-                1400:{
-                    items: 3,
-                },
 
+        /* Promo boxes: fade between products */
+        root.querySelectorAll('.tg-promo').forEach(function (promo, n) {
+            const track = promo.querySelector('.tg-track');
+            if (!track || track.classList.contains('tns-slider') || track.children.length < 2) {
+                return;
             }
-            // speed:10000,
-        });
-        el.addEventListener('mouseenter', () => {
-            treeSlider.pause();
-        });
-
-        el.addEventListener('mouseleave', () => {
-            treeSlider.play();
-        });
-    });
-    document.querySelectorAll('.tree-grid .section-second')?.forEach(function (el) {
-        if (el.classList.contains('.tns-slider')){
-            console.log('ignore');
-            return 'ignore';
-        }
-        treeSliderX = tns({
-            container: el,
-            items: 1,
-            autoplay: true,
-            autoplayButton: false,
-            // nextButton: false,
-            controls: false,
-            autoplayHoverPause: false,
-            autoplayTimeout: 8000,
-            mouseDrag: true,
-            gutter: 7,
-            edgePadding: 60,
-            slideBy: 1,
-            // speed:10000,
-        });
-        el.addEventListener('mouseenter', () => {
-            treeSliderX.pause();
-        });
-
-        el.addEventListener('mouseleave', () => {
-            treeSliderX.play();
-        });
-    });
-    document.querySelectorAll('.tree-grid .section-third')?.forEach(function (el) {
-        if (el.classList.contains('.tns-slider')){
-            console.log('ignore');
-            return 'ignore';
-        }
-        treeSliderY = tns({
-            container: el,
-            items: 1,
-            autoplay: true,
-            autoplayTimeout: 7500,
-            autoplayButton: false,
-            // nextButton: false,
-            controls: false,
-            autoplayHoverPause: false,
-            mouseDrag: true,
-            gutter: 7,
-            edgePadding: 60,
-            slideBy: 1,
-            // speed:10000,
-        });
-        el.addEventListener('mouseenter', () => {
-            treeSliderY.pause();
-        });
-
-        el.addEventListener('mouseleave', () => {
-            treeSliderY.play();
+            const slider = tns({
+                container: track,
+                items: 1,
+                mode: 'gallery',
+                speed: 500,
+                controls: false,
+                nav: false,
+                autoplay: !still,
+                autoplayTimeout: 5000 + n * 1500,
+                autoplayHoverPause: true,
+                autoplayButtonOutput: false,
+                mouseDrag: true,
+            });
+            const dots = Array.from(promo.querySelectorAll('.tg-dot'));
+            const sync = function () {
+                const index = slider.getInfo().displayIndex - 1;
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle('is-active', i === index);
+                    dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+                });
+            };
+            slider.events.on('indexChanged', sync);
+            sync();
+            dots.forEach(function (dot, i) {
+                dot.addEventListener('click', function () {
+                    slider.goTo(i);
+                });
+            });
         });
     });
 });

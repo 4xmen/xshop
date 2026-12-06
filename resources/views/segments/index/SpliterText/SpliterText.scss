@@ -1,17 +1,54 @@
+/* Local tokens */
 .SpliterText {
-    // scss
-    padding: 1rem;
-    background: var(--xshop-background);
-    width: 700px;
-    max-width: 95%;
-    margin: -3.5rem auto;
-    height: 7rem;
-    border-radius: var(--xshop-border-radius);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    position: relative;
-    z-index: 7;
+    --spl-line: color-mix(in srgb, var(--xshop-text, #111) 14%, transparent);
+    --spl-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
 
-}
-.SpliterText + section{
-    padding-top: 5rem;
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+
+    .spl-row {
+        display: flex;
+        align-items: center;
+        gap: clamp(1rem, 3vw, 2rem);
+
+        &::before,
+        &::after {
+            content: '';
+            flex: 1;
+            min-inline-size: 1.5rem;
+            block-size: 1px;
+            background: var(--spl-line);
+        }
+    }
+
+    /* Pill-shaped text card in the middle */
+    .spl-text {
+        flex: 0 1 44rem;
+        padding: 1rem clamp(1.25rem, 3vw, 2rem);
+        border: 1px solid var(--spl-line);
+        border-radius: 1rem;
+        background: var(--spl-surface);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+        font-size: 1rem;
+        line-height: 1.65;
+        text-align: center;
+
+        > :last-child {
+            margin-block-end: 0;
+        }
+
+        a {
+            color: var(--xshop-primary);
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .spl-row {
+            gap: .75rem;
+
+            &::before,
+            &::after {
+                min-inline-size: .75rem;
+            }
+        }
+    }
 }

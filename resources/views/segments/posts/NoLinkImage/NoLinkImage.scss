@@ -1,30 +1,87 @@
+/* Local tokens */
 .NoLinkImage {
-    padding: 1rem 0;
-    // scss
-    .no-link-item{
-        transition: .4s;
-        background: #ffffff;
-        padding: 5px;
-        border-radius: var(--xshop-border-radius);
-        h3{
-            font-size: 20px;
-            margin-top: .4rem;
-        }
-        p{
-            color: gray;
-        }
-        img{
-            height: 64px;
-        }
-        &:hover{
-            filter: grayscale(1);
+    --nl-text: var(--xshop-text);
+    --nl-muted: color-mix(in srgb, var(--xshop-text) 62%, transparent);
+    --nl-line: color-mix(in srgb, var(--xshop-text) 10%, transparent);
+    --nl-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --nl-media: color-mix(in srgb, var(--xshop-primary) 10%, var(--nl-surface));
+
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+
+    /* Grid */
+    .nl-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        gap: clamp(.75rem, 2vw, 1.25rem);
+    }
+
+    /* Card */
+    .nl-item {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        padding: 1.25rem;
+        border: 1px solid var(--nl-line);
+        border-radius: 1rem;
+        background: var(--nl-surface);
+        color: var(--nl-text);
+
+        img {
+            inline-size: 3.5rem;
+            block-size: 3.5rem;
+            margin-block-end: .5rem;
+            border-radius: .75rem;
+            background: var(--nl-media);
+            object-fit: cover;
         }
     }
 
-    &.dark-mode{
-        .no-link-item{
-            background: #21252b;
-            color: whitesmoke;
+    .nl-title {
+        display: -webkit-box;
+        margin: 0;
+        overflow: hidden;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        line-height: 1.4;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    .nl-text {
+        display: -webkit-box;
+        margin: 0;
+        overflow: hidden;
+        color: var(--nl-muted);
+        font-size: .875rem;
+        line-height: 1.6;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+    }
+
+    /* Dark mode */
+    &.dark-mode {
+        --nl-text: #f1f3f5;
+        --nl-muted: rgb(241 243 245 / 65%);
+        --nl-line: rgb(255 255 255 / 8%);
+        --nl-surface: #21252b;
+        --nl-media: #2c313a;
+    }
+
+    @media (max-width: 575.98px) {
+        .nl-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .nl-item {
+            padding: 1rem;
+        }
+
+        .nl-title {
+            font-size: .9375rem;
+        }
+
+        .nl-text {
+            -webkit-line-clamp: 3;
         }
     }
 }

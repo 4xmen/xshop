@@ -1,8 +1,14 @@
-const scrollBreakpoint = window.innerHeight * 0.2;
-window.addEventListener('scroll',function () {
-    if (window.scrollY > scrollBreakpoint){
-        document.querySelector('#SimpleGoTop').classList.add('show')
-    }else{
-        document.querySelector('#SimpleGoTop').classList.remove('show')
+// Show after a short scroll, smooth scroll back to top
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('#SimpleGoTop');
+    if (!btn) {
+        return;
     }
+    const sync = () => btn.classList.toggle('show', window.scrollY > window.innerHeight * .2);
+    window.addEventListener('scroll', sync, {passive: true});
+    sync();
+    btn.addEventListener('click', () => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+    });
 });

@@ -1,53 +1,228 @@
+/* Local tokens */
 .ProductGridHiddenSidebar {
+    --pgh-accent: var(--xshop-primary);
+    --pgh-surface: color-mix(in srgb, var(--xshop-background, #fff) 30%, #fff);
+    --pgh-line: color-mix(in srgb, var(--xshop-text, #111) 10%, transparent);
+    --pgh-muted: color-mix(in srgb, var(--xshop-text, #111) 60%, transparent);
+    --pgh-ease: cubic-bezier(.2, 0, 0, 1);
 
+    padding-block: clamp(1.5rem, 4vw, 3rem);
 
+    /* Title row with the filter toggle */
+    .pgh-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-block-end: 1.5rem;
+        padding-block-end: 1rem;
+        border-block-end: 1px solid var(--pgh-line);
+    }
 
-    // scss
-    h1 {
-        font-size: 27px;
-        text-align: center;
-        background: var(--xshop-secondary);
-        color: var(--xshop-diff2);
-        margin: 1rem 0;
-        padding: .5rem;
-        font-weight: 200;
-        position: relative;
+    .pgh-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: .25rem 1rem;
+        min-inline-size: 0;
+    }
 
-        .btn {
-            position: absolute;
-            inset-inline-end: 0;
-            top: 0;
-            bottom: 0;
-            width: 75px;
-            i{
-                font-size: 25px;
+    .pgh-title {
+        margin: 0;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+        font-weight: 700;
+        letter-spacing: -.01em;
+    }
+
+    .pgh-count {
+        color: var(--pgh-muted);
+        font-size: .875rem;
+    }
+
+    .pgh-toggle {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        gap: .5rem;
+        block-size: 2.75rem;
+        padding-inline: 1.125rem;
+        border: 1px solid var(--pgh-line);
+        border-radius: 999px;
+        background: var(--pgh-surface);
+        color: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 200ms var(--pgh-ease), color 200ms var(--pgh-ease);
+
+        i {
+            font-size: 1.125rem;
+        }
+
+        &:hover {
+            border-color: var(--pgh-accent);
+            color: var(--pgh-accent);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pgh-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    /* Drawer */
+    #hidden-sidebar {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        background: rgb(0 0 0 / 0%);
+        transition: background-color 320ms var(--pgh-ease);
+
+        &[hidden] {
+            display: none;
+        }
+
+        &.is-open {
+            background: rgb(0 0 0 / 45%);
+
+            .pgh-panel {
+                transform: none;
             }
         }
     }
-    #hidden-sidebar{
-        background: #ffffff44;
-        backdrop-filter: grayscale(1);
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        top: 0;
-        display: none;
-        z-index: 999;
 
-        aside{
-            width: 300px;
-            max-width: 95%;
-            background: var(--xshop-background);
-            position: absolute;
-            inset-inline-start: 0;
-            padding: 1rem;
-            box-sizing: border-box;
-            top: 0;
-            bottom: 0;
-            overflow-y: auto;
-            padding-top: 3rem;
+    .pgh-panel {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        display: flex;
+        flex-direction: column;
+        inline-size: min(22rem, 90vw);
+        overflow-y: auto;
+        background: var(--xshop-background, #fff);
+        box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+        transform: translateX(-100%);
+        transition: transform 320ms var(--pgh-ease);
+
+        &:dir(rtl) {
+            transform: translateX(100%);
+        }
+    }
+
+    .pgh-panel-head {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        border-block-end: 1px solid var(--pgh-line);
+        background: inherit;
+
+        strong {
+            font-size: 1.125rem;
+        }
+    }
+
+    .pgh-close {
+        display: grid;
+        place-items: center;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--xshop-text, #111) 6%, transparent);
+        color: inherit;
+        font-size: 1.25rem;
+        cursor: pointer;
+
+        &:hover {
+            background: color-mix(in srgb, var(--xshop-text, #111) 12%, transparent);
         }
 
+        &:focus-visible {
+            outline: 2px solid var(--pgh-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    /* Meta filter, restyled from outside the vue component */
+    .pgh-filter {
+        padding: 1.25rem;
+    }
+
+    .pgh-filter #meta-filter ul {
+        display: grid;
+        gap: .75rem;
+        margin: 0 0 1rem;
+
+        li {
+            margin: 0;
+            padding: 0;
+            background: none;
+        }
+
+        label {
+            display: block;
+            margin: 0 0 .25rem;
+            color: var(--pgh-muted);
+            font-size: .8125rem;
+        }
+
+        .form-check label {
+            display: inline;
+            color: inherit;
+            font-size: .9375rem;
+        }
+
+        .form-control {
+            block-size: 2.75rem;
+            border-color: var(--pgh-line);
+            border-radius: .75rem;
+
+            &:focus {
+                border-color: var(--pgh-accent);
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--pgh-accent) 18%, transparent);
+            }
+        }
+    }
+
+    .pgh-filter #meta-filter .btn {
+        block-size: 2.75rem;
+        border: 0;
+        border-radius: 999px;
+        background: var(--pgh-accent);
+        color: #fff;
+        font-weight: 600;
+
+        &:hover {
+            filter: brightness(1.08);
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .pgh-toggle {
+            inline-size: 2.75rem;
+            padding: 0;
+            justify-content: center;
+
+            span {
+                position: absolute;
+                inline-size: 1px;
+                block-size: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pgh-toggle,
+        #hidden-sidebar,
+        .pgh-panel {
+            transition: none;
+        }
     }
 }
